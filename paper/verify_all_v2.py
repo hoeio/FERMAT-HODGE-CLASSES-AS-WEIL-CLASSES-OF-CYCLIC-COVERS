@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+# Runs the checks the paper relies on.  Run from the project root:  python3 paper/verify_all.py
+# A check passes only if the script exits 0 AND its output contains every required pattern the stated
+# number of times AND none of the forbidden ones.  So a script that prints a wrong conclusion fails here.
+# Entry: (label, script, args, [(regex, minimum count)], [forbidden regex]).   Needs numpy, mpmath, sympy; Lean 4 for the last two.
+import subprocess, sys, time, os, re, shutil
+T=r"True"
+checks=[
+ ("thm:map symbolic identity and recovery of the divisor","verify12.py",[],[(r"simplifies to 0",2)],[]),
+ ("thm:frob, 39 cases (floating point; e_n via functional equation)","det_exact.py",[],[(r"worst so far [0-9.]+e-1[2-9] \(cases so far: 39\)",1)],[]),
+ ("thm:frob, e_n by direct divisor sums; (KY) orientation and determinant sign, 40 digits","attack3/check5.py",[],[(r"rel\.err=[0-9.]+e-1[2-9]",5),(r"pos==h10 & neg==h01 at every unit: True",5),(r"signs seen \[1\]",5)],[r"signs seen \[(?!1\])"]),
+ ("thm:frob by point counts over extensions, 24 cases, 8 with a point at infinity","referee/c1_det.py",[],[(r"e_n\| = [0-9.]+e-1[0-9]",24),(r"inf=True",8)],[r"e_n\| = [0-9.]+e-0"]),
+ ("(KY): exact determinant identity, symbolic, n=2..5","attack1/kydet.py",[],[(r"^[2-5] 1$",4)],[]),
+ ("(KY): 4890 (character, unit) pairs, orientation","referee/c4_twisted.py",[],[(r"cases 4890 non-hermitian or degenerate: 0",1),(r"deviation of det A .*e-1[0-9]",1)],[]),
+ ("(KY) for the table characters","twisted_form.py",[],[(r"signature = Hodge numbers at every unit: True \| determinant formula: True",5)],[r"False"]),
+ ("thm:comp(1): lift of the rotation, 80 digits, ten cases","sigma_lift_general.py",[],[(r"a lift of order N exists: True",10)],[r"False"]),
+ ("free lifts on C_sym of E55 (numerical fibre labels)","tau_free.py",[],[(r"33 of the 55",1),(r"= 39",1)],[]),
+ ("free lifts, splitting with local degrees, enumeration conventions (exact)","attack3/check3.py",[],[(r"lifts of order 5: 55 ; fixed over infinity: 11 ; fixed over 0: 11 ; both: 0 ; free: 33 ; quotient genus 39",1),(r"E55 +2:split.*5:split.*11:split",1),(r"E68 +2:split.*3:split.*17:split",1),(r"deg33\(a\).*11:inert\(F/F\+ inert, locdeg 5",1),(r"E69.*23:inert\(F/F\+ inert, locdeg 11",1),(r"\(c\)84.*3:inert\(F/F\+ inert, locdeg 3",1),(r"2\*a55 in Lambda: True",1)],[]),
+ ("Hodge type, stabilisers, fields, dimensions of the table","weil_cm.py",[],[(r"carrier dimension 80 -> 16",1),(r"carrier dimension 60 -> 12",1),(r"carrier dimension 192 -> 24",1),(r"carrier dimension 220 -> 20",1)],[r"False"]),
+ ("tuples, orbits, fields, certificates (independent, exact)","attack3/check1.py",[],[(r"orbit\+fixed ok=True .*\(=<u>: True\).*-1 in H: False",10)],[r"=<u>: False|-1 in H: True|identity: False"]),
+ ("arithmetic of all cases (independent, exact)","attack1/arith.py",[],[],[r"FAIL|Traceback"]),
+ ("splitting of primes in the CM fields","split_type.py",[],[(r"E68 compressed.*\(2, 'split'\), \(3, 'split'\), \(17, 'split'\)",1)],[]),
+ ("split type with parity transfer","split_type2.py",[],[(r"NOT ESTABLISHED",3)],[]),
+ ("lattice (non-)membership, exact: E55, E68, E69, degree 33, examples; count 184","attack3/check2.py",[],[(r"a55 +hodge=True in surface lattice: False \| in standard lattice \(surf\+HD\): False \| 2x in std: True",1),(r"deg33 \(a\) +hodge=True in surface lattice: False .* False \| 2x in std: True",1),(r"E69 +hodge=True in surface lattice: False .* False \| 2x in std: True",1),(r"E68 +hodge=True in surface lattice: False .* False \| 2x in std: True",1),(r"\[a55\]-\[2b\]-\[24b\] in surface lattice of degree 110: True",1),(r"\[a68\]-\[3b\]-\[15b\] in surface lattice of degree 204: True",1),(r"outside: 184 distinct multisets: 184",1),(r"unit multiples of a55: True \(number of multiples: 8\)",1),(r"\((b|c|d)\) +hodge=True in surface lattice: True",3)],[]),
+ ("degree-110 enumeration, exact membership (second implementation)","referee3/symexact.py",[],[(r"candidates: 1542 .*\(5, False\): 184",1)],[]),
+ ("prop:count(a): all 184 congruent to a55 modulo Lambda","paper/congruent184.py",[],[(r"CONGRUENT to a55 mod Lambda: 184 of 184",1)],[]),
+ ("certificates of thm:ex through surface classes","paper/certificate.py",[],[(r"identity in G_m verified: True",5)],[r"no certificate|False"]),
+ ("certificates incl. [2a] in degree 66; prop:elliptic(a) (independent)","referee3/cert.py",[],[(r"hodge: True identity: True",4),(r"prop elliptic \(a\): True",1),(r"E68 \(a\) with -17\?  True",1)],[r"False"]),
+ ("elementary chains for the example tuples","paper/classical_proof.py",[],[(r"degree 110 .*chain with complementary pairs: none",1)],[]),
+ ("link E55 / threefold piece","paper/e55_link.py",[],[(r"t = 12 ",1)],[]),
+ ("link E68 / threefold piece","paper/e55_link.py",["68"],[(r"degree 204: .*lattice of surface classes: \[5, 29, 37, 41, 45, 57, 61, 65\]",1)],[]),
+ ("prop:elliptic(c): no curve character, m <= 440, with positive controls; exact minors for the 11-torsion configuration","attack3/check6.py",[],[(r"positive control: curve characters mod 39 .*\(1, 16, 22\)",1),(r"CM type of Q\(sqrt -55\): 0$",8),(r"all five 4x4 minors vanish exactly in Q\(zeta_11\): True",1)],[]),
+ ("quartic-field six-tuples: enumeration (free orbit of length 4..6, distinct entries)","weil_quartic.py",["200"],[(r"total tuples: 80 \| distinct \(degree, field\): 15",1)],[]),
+ ("rem:genuine, 60 digits: pair products, ratios, squareness of disc_p disc_q in K","attack3/check4.py",[],[(r"^\((a|b|c|d)\) .*any order<=600 [0-9.]+e-0[1-6]",12),(r"^ctl 25 .*any order<=600 [0-9.]+e-(5|6)[0-9]",3),(r"\((a|b|c|d)\) \d+ disc_p square.*\| disc_p\*disc_q square in K: \[\(\d+, \d+, False\), \(\d+, \d+, False\), \(\d+, \d+, False\)\]",4)],[]),
+ ("rem:genuine: pair products against all orders <= 120","attack1/prod.py",[],[(r"min dist [0-9.]+e-0[2-5]",12)],[]),
+ ("rem:genuine: traces not in an imaginary quadratic subfield","referee2/k0test.py",[],[(r"^\d+ \d+ \{",6)],[]),
+ ("rem:genuine: Frobenius irreducible over K, no root-of-unity ratios","referee3/irred.py",[],[(r"^(33|66|84|39) \d+ trace.*=> irreducible over K",12),(r"min over q<=600 of dist\(q\*arg/2pi, Z\): [0-9.]+e-0[4-7]",12)],[]),
+ ("rem:genuine: no root-of-unity ratios across embeddings","referee3/k0pow.py",[],[(r"q<=600: \['[0-9.]+e-0[4-6]', '[0-9.]+e-0[4-6]', '[0-9.]+e-0[4-6]'\]",9)],[]),
+]
+ok=True
+env=dict(os.environ); env['PYTHONPATH']='.'+os.pathsep+'attack3'
+for name,script,args,need,forbid in checks:
+    t=time.time()
+    r=subprocess.run([sys.executable,script]+args,capture_output=True,text=True,env=env)
+    why=[]
+    if r.returncode!=0: why.append("exit %d"%r.returncode)
+    for pat,k in need:
+        c=len(re.findall(pat,r.stdout,re.M))
+        if c<k: why.append("pattern %r found %d < %d"%(pat[:40],c,k))
+    for pat in forbid:
+        if re.search(pat,r.stdout,re.M): why.append("forbidden %r present"%pat)
+    ok&=not why
+    print("%-4s %-95s %4.0fs %s"%("FAIL" if why else "ok",name,time.time()-t,"; ".join(why)),flush=True)
+lean=shutil.which("lean") or os.path.expanduser("~/.elan/bin/lean")
+for f in ("lean/EleventhSession.lean","lean/ThirteenthSession.lean"):
+    r=subprocess.run([lean,f],capture_output=True,text=True)
+    print("%-4s %s"%("ok" if r.returncode==0 else "FAIL",f)); ok&=(r.returncode==0)
+print("ALL PASS" if ok else "SOME CHECKS FAILED")
+sys.exit(0 if ok else 1)
