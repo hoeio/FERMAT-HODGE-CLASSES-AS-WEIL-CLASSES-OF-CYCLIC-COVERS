@@ -72,6 +72,7 @@ def frobenius(m,a,p):
     assert all(c.degree()<=0 for c in Gc), "G not rational"
     co=[c.all_coeffs()[0] if not c.is_zero else sp.Integer(0) for c in Gc]; assert all(sp.Rational(v).q==1 for v in co)
     G=sp.Poly([int(v) for v in co],x,domain='ZZ'); assert G.degree()==4*len(reps)
+    frobenius.last=dict(E=(E1,E2,E3,E4),C=C,H=H,reps=reps,m=m,p=p,N=N)      # exact data for other scripts (does not affect the output)
     return G,len(reps),H
 def mm(A,B,l): return (A@B)%l                # entries < l < 2^26, so sums of <= 64 products stay below 2^63
 def charpoly_mod(M,l):                       # Faddeev-LeVerrier modulo a prime l > size
