@@ -74,6 +74,7 @@ def build(p):
             for j_,pj_ in enumerate(Pt): out[i_+j_]=C.add(out[i_+j_],C.mul(gi,pj_))
         Gc=out
     assert all(not any(c[1:]) for c in Gc), "G not rational"
+    build.last=dict(E=Es,C=C,H=H,reps=reps,m=m,p=p)
     return sp.Poly([int(c[0]) for c in Gc],x,domain='ZZ'),H,m
 if __name__=="__main__":
     Gs={}; good=[]
