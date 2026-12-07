@@ -1,9 +1,9 @@
-# Status of the project (6 December 2026)
+# Status of the project (7 December 2026)
 
 This file reviews what the project did, what holds, what was wrong along the way, and what is open.
-It is written for a reader who has not followed the work. The operator is Woobeen Back; the mathematics,
+It is written for a reader who has not followed the work. The mathematics,
 code and text were produced by an AI system (Claude; Mythos 5.2 in the main sessions, Fable 5.2 for
-internal reviews) under the operator's direction. No human mathematician has checked any of it.
+internal reviews) under a human operator's direction. No human mathematician has checked any of it.
 
 ## 1. One-paragraph summary
 
@@ -90,10 +90,24 @@ cohomology; the cycle span is the ℚ-span of fundamental classes of subvarietie
 abelian varieties of CM type. A textual scan of 1.28 million lines found no `sorry` or added axiom, and the
 formalised proof (about 190k lines in its main directory) follows the shape of the paper.
 
-What it did not check: whether the development compiles under Comparator (nothing was built); about 740
+What it did not check: whether the development compiles under Comparator. A Comparator run was attempted
+(Docker, Ubuntu arm64, Lean 4.34.1): the challenge-side build ran out of memory at module 4680 of 4758 under an
+8 GB VM and was abandoned. Also not checked: about 740
 imported modules outside the directory fetched; that the definitions duplicated on the solution side equal
 those of the challenge beyond spot checks. The operator has chosen to take the theorem as correct for
 planning purposes. This project has not verified it.
+
+## 5a. Rechecks of 6 December 2026
+
+- Split Weil type of paper 201, Thm 5 (b), (c), rechecked independently (`paper/recheck_split.py`): the
+  determinant identity (3.1) symbolically for sizes 2–5; K⁺ = ℚ(√33), resp. ℚ(√21), and √−3 ∈ K as fixed
+  fields; every factor of (3.1) a unit; local splitting at the primes dividing m; d_K = d_{K⁺}², so only
+  valuation parity at inert primes matters. Positive control: the degree-33 tuple is flagged, as the paper says.
+  The descent steps (ii) and the norm argument remain hand arguments, reread and found sound.
+- With Markman (arXiv:2509.23079v2), Lemma 9.2.3 and Lemma 11.1.2: the eightfolds A′ of Thm 5 (b), (c) are
+  isogenous to members of the same connected component Ω_{B,T} as X × X̂ (X a genus-4 Jacobian with real
+  multiplication by F), so his Thm 1.1.2 / Cor. 10.2.3 setting (§11.2.1, K = F(√−3)) applies to them; there the
+  algebraicity is left open, while here it holds unconditionally.
 
 ## 6. What is open, and an honest assessment
 

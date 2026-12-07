@@ -1,8 +1,8 @@
 # Hodge classes on Fermat varieties as Weil classes of cyclic covers of the line
 
 Code, manuscripts and notes of a project on the abelian varieties attached to Hodge classes of Fermat varieties
-by cyclic covers of the line with symmetric branch points. Operator: Woobeen Back. The mathematics, code and text
-were produced by an AI system (Claude, Anthropic) under the operator's direction and reviewed only by further
+by cyclic covers of the line with symmetric branch points. The mathematics, code and text
+were produced by an AI system (Claude, Anthropic) under a human operator's direction and reviewed only by further
 AI instances; no human mathematician has checked them.
 
 **Start with [`STATUS.md`](STATUS.md)**: what was proved, what was already known, the errors made, and what is open.
@@ -12,7 +12,8 @@ AI instances; no human mathematician has checked them.
 | Path | What |
 |---|---|
 | `STATUS.md` | review of the whole project and its present state |
-| `papers/` | the two manuscripts accepted on rStation (papers 201 and 206), as submitted |
+| `papers/` | the two manuscripts accepted on rStation (papers 201 and 206), as submitted (Markdown and PDF) |
+| `paper/recheck_split.py` | independent recheck of the split-type argument for paper 201, Thm 5 (b), (c) |
 | `paper/verify_all.py` | verification driver: runs the checks below and compares their printed conclusions with recorded patterns |
 | `paper/end_exact.py`, `paper/out/end_exact_all.txt` | exact Frobenius polynomials and endomorphism-algebra certificates (rank 4; the xi_55 carrier and four eightfolds) |
 | `paper/count3.c`, `paper/count6.py`, `paper/end6_stage2.py` | the same for the xi_68 carrier (rank 6; point counts over cubic extensions) |
