@@ -1,0 +1,17 @@
+=== controls on an abelian eightfold ===
+  ch = 1 (O_Y)                                   rank Xi =  28 / 120   ker =  92   blocks [w2T 0/28, T(x)Ob 0/64, w2Ob 28/28]
+  ch = exp(theta_t), t = (1,2): a line bundle    rank Xi =  28 / 120   ker =  92   blocks [w2T 28/28, T(x)Ob 28/64, w2Ob 28/28]
+=== quartic-CM Weil classes, split type ===
+  ch = w_{s1} (one embedding line)               rank Xi =  28 / 120   ker =  92   blocks [w2T 1/28, T(x)Ob 12/64, w2Ob 15/28]
+  ch = w_{s1} + w_{s1bar}                        rank Xi =  50 / 120   ker =  70   blocks [w2T 2/28, T(x)Ob 24/64, w2Ob 24/28]
+  ch = sum of all four w_sigma  (w_c, c = 1)     rank Xi =  80 / 120   ker =  40   blocks [w2T 4/28, T(x)Ob 48/64, w2Ob 28/28]
+  ch = w_c, c generic in K^+                     rank Xi =  80 / 120   ker =  40   blocks [w2T 4/28, T(x)Ob 48/64, w2Ob 28/28]
+  ch = 1 + w                                     rank Xi =  80 / 120   ker =  40   blocks [w2T 4/28, T(x)Ob 48/64, w2Ob 28/28]
+  ch = 4 + w_c                                   rank Xi =  80 / 120   ker =  40   blocks [w2T 4/28, T(x)Ob 48/64, w2Ob 28/28]
+  ch = exp(theta) + w_c                          rank Xi = 104 / 120   ker =  16   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+=== twist invariance (tensoring by L is an autoequivalence) and the maximum 112 ===
+  ch = e^theta (1 + w_c)  [= twist of 1 + w_c]   rank Xi =  80 / 120   ker =  40   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  ch = e^th1 + e^th2 + w_c                       rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  ch = e^th + theta . w_c                        rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  ch = e^th + w_c + w_c^2                        rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+ALL ASSERTIONS PASS

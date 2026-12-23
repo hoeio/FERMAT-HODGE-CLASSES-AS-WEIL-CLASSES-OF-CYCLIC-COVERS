@@ -1,0 +1,10 @@
+random flat characters (Weil part in ch_2 nonzero):
+  #0: rank Xi = 112 (mod two primes), ker = 8, inside H^1(T): True
+  #1: rank Xi = 112 (mod two primes), ker = 8, inside H^1(T): True
+  #2: rank Xi = 112 (mod two primes), ker = 8, inside H^1(T): True
+  #3: rank Xi = 112 (mod two primes), ker = 8, inside H^1(T): True
+  #4: rank Xi = 112 (mod two primes), ker = 8, inside H^1(T): True
+  dim of the span of all five kernels = 8  (8 means one common forced kernel)
+  the hand-picked 112-characters have the same kernel: True
+  candidate 'maps V_sigma^(1,0)* -> V_sigmabar^(0,1)' : 16 tensors; span with the forced kernel = 16
+ALL ASSERTIONS PASS

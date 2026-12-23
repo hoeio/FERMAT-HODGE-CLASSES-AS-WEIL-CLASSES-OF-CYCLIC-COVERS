@@ -1,0 +1,12 @@
+(1) Ext^2_R(I,I) = I / (x1,x2,x3,x4) I = I/mI, dim = number of minimal generators of I = 4
+(2)/(3) obstruction vector C for each basis bivector d_a ^ d_b:
+   d1^d2  [pure ]   C = [0, 0, 0, 0]   -> lifts
+   d1^d3  [mixed]   C = [0, 0, 0, -1]   -> obstructed
+   d1^d4  [mixed]   C = [0, 0, 1, 0]   -> obstructed
+   d2^d3  [mixed]   C = [0, 1, 0, 0]   -> obstructed
+   d2^d4  [mixed]   C = [-1, 0, 0, 0]   -> obstructed
+   d3^d4  [pure ]   C = [0, 0, 0, 0]   -> lifts
+   rank of (mixed block of beta) -> C  =  4  (onto Ext^2 = C^4: True)
+control: I = (x1), locally free of rank 1: Ext^2 = 0, no obstruction for any beta (nothing to check).
+control: I = (x1,x2) (one smooth surface), pd 1: Ext^2_R(I,I) = 0, every beta lifts.
+ALL ASSERTIONS PASS

@@ -97,6 +97,10 @@ def run(path, which):
     return order, rel
 
 if __name__ == '__main__':
+    if len(sys.argv) < 3:
+        sys.exit("usage (run from o_scripts/): glue_H4_general.py ../../../lattice_Aprime_X.json {sat|img}...\n"
+                 "  the quartic minimum: python3 -c \"from glue_H4_general import quartic_min; "
+                 "quartic_min('<json>', 'sat')\"")
     path = sys.argv[1]
     for which in sys.argv[2:]: run(path, which)
     print("ALL ASSERTIONS PASS")

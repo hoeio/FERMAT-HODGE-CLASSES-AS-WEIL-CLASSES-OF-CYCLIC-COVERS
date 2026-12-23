@@ -1,0 +1,16 @@
+two components crossing transversally, times a smooth factor:
+  k1=2 k2=2 m=0 (ambient 4, resolution length 2): rule CONFIRMED on all 6 basis bivectors
+  k1=2 k2=2 m=1 (ambient 5, resolution length 2): rule CONFIRMED on all 10 basis bivectors
+  k1=2 k2=2 m=2 (ambient 6, resolution length 2): rule CONFIRMED on all 15 basis bivectors
+  k1=3 k2=2 m=0 (ambient 5, resolution length 3): rule CONFIRMED on all 10 basis bivectors
+  k1=2 k2=3 m=1 (ambient 6, resolution length 3): rule CONFIRMED on all 15 basis bivectors
+  k1=3 k2=3 m=0 (ambient 6, resolution length 4): rule CONFIRMED on all 15 basis bivectors
+  k1=1 k2=2 m=1 (ambient 4, resolution length 1): rule CONFIRMED on all 6 basis bivectors
+  k1=1 k2=3 m=0 (ambient 4, resolution length 2): rule CONFIRMED on all 6 basis bivectors
+  k1=4 k2=2 m=0 (ambient 6, resolution length 4): rule CONFIRMED on all 15 basis bivectors
+a single smooth component of codimension k (k2 = 0):
+  k1=2 k2=0 m=2 (ambient 4, resolution length 1): rule CONFIRMED on all 6 basis bivectors
+  k1=3 k2=0 m=1 (ambient 4, resolution length 2): rule CONFIRMED on all 6 basis bivectors
+  k1=3 k2=0 m=0 (ambient 3, resolution length 2): rule CONFIRMED on all 3 basis bivectors
+  k1=4 k2=0 m=0 (ambient 4, resolution length 3): rule CONFIRMED on all 6 basis bivectors
+ALL ASSERTIONS PASS

@@ -1,0 +1,13 @@
+=== on the RM fourfold X (dim HH^2 = 28) ===
+  alpha_0 = Theta - (q/6)Theta^3, q = 2:      rank Xi = 12  blocks [6, 6, 6]   (Theta-line secant: expect 12)
+  alpha_0 = Theta - (q/6)Theta^3, q = 3:      rank Xi = 12  blocks [6, 6, 6]   (Theta-line secant: expect 12)
+  beta', (l1, l2, q) = (4, 1/4, 2):        rank Xi = 20  blocks [6, 10, 6]   (post 64: 20)
+  beta', (l1, l2, q) = (9, 1/9, 3):        rank Xi = 20  blocks [6, 10, 6]   (post 64: 20)
+  beta', (l1, l2, q) = (25, 1/25, 3):        rank Xi = 20  blocks [6, 10, 6]   (post 64: 20)
+  beta', (l1, l2, q) = (4, 1/4, 3):        rank Xi = 20  blocks [6, 10, 6]   (post 64: 20)
+  beta' at l1 = l2 = 1 (excluded by f^2 != 1):  rank Xi = 12  blocks [6, 6, 6]
+=== Markman's eightfold object, via X x X (coordinates 0..3 | 4..7) ===
+  alpha_0 [x] beta', (l1,l2,q) = (4,1/4,3)             rank Xi =  96/120  ker =  24   blocks [w2T 28, T(x)Ob 48/64, w2Ob 28]
+  alpha_0 [x] beta', (l1,l2,q) = (9,1/9,3)             rank Xi =  96/120  ker =  24   blocks [w2T 28, T(x)Ob 48/64, w2Ob 28]
+  alpha_0 [x] beta', (l1,l2,q) = (4,1/4,2)             rank Xi =  96/120  ker =  24   blocks [w2T 28, T(x)Ob 48/64, w2Ob 28]
+ALL ASSERTIONS PASS

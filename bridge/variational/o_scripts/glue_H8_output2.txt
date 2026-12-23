@@ -9,3 +9,14 @@
     disc sat V = 1673742487824 = {2: 4, 3: 10, 11: 6}   (V: the definite part)
     disc sat W_E = 42618442977 = {3: 7, 11: 7}
     disc L8 = 924570867518836123389896146501947506688 = {2: 14, 3: 27, 11: 21};  check disc(U)disc(U^perp)/g_out^2 = disc L8: True
+  glue generators mod Z  [U(5) | V(4) | Sym^2W-perp(4)]:
+      ['1/13', '6/13', '8/13', '5/13', '12/13'] | ['0', '0', '0', '0'] | ['0', '2/13', '1/13', '12/13']
+  products w_i w_j of integral Weil classes NOT in sat U (+) sat U^perp: 0 of 10
+  glue reaches V (the definite W.theta^2 part): False;  reaches Sym^2 W cap U^perp: True
+=== carrier d:  g_outer = [L8 : sat U (+) sat U^perp] = 13 = {13: 1}
+    g_inner = [sat U^perp : sat V (+) sat W_E] = 1 = {}
+    disc sat U = 926197314581799936 = {2: 10, 3: 8, 13: 10}
+    disc sat V = 1113217926180048 = {2: 4, 3: 8, 13: 9}   (V: the definite part)
+    disc sat W_E = 302875106592253 = {13: 13}
+    disc L8 = 1847823916948104845309667759805472766072078336 = {2: 14, 3: 16, 13: 30};  check disc(U)disc(U^perp)/g_out^2 = disc L8: True
+ALL ASSERTIONS PASS
