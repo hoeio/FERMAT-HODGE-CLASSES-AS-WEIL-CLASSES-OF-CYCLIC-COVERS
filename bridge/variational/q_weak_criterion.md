@@ -243,3 +243,15 @@ is the HKR/Kontsevich normalization (td = 1 locally); the identification of a bi
 deformation with the Moyal product (its antisymmetric Hochschild cocycle); Künneth for `Ext` of external
 products over `C[x1,x2] ⊗ C[x3,x4]`; and the compatibility of equivalences with `HH^*`, `HH_*` and `ch`
 (Căldăraru).
+
+## 7. Markman's printed object for Question 11.2.2 (Ex. 11.2.7, F₂ = E′): the glued curve fails the at-condition
+
+Scripts: `q_rm_markman.py` (ranks) and `q_node_curve.py` (local obstructions). Both exit 0, ALL ASSERTIONS PASS.
+
+- **Ranks.** β′ gives rank Ξ = **20**, with blocks [6,10,6], for (l1,l2,q) = (4,1/4,2), (9,1/9,3), (25,1/25,3), (4,1/4,3). This confirms forum post 64. The kernel is 8-dim. Its projection to ∧²T has rank 2, with image span{d0∧d1, d2∧d3}, the ∧² of each RM eigenspace. Its projection to H²(O) has rank 2. For comparison, α₀ (q = 3) gives rank 12, ker 16, and the projection to ∧²T is onto all 6 bivectors. The eightfold object α₀⊠β′ has rank **96**, ker 24 (three parameter sets). That is the box-product bound, below the maximum of 112.
+- **Local obstructions** (graded Moyal lifting, exact). The obstructed bivectors are ∧²N_C, i.e. the x,y,z legs, in each of these cases:
+  - O_C = R/(x,y,z) with C = {x=y=z=0} a curve;
+  - the gluing point O_{D∪C} = R/(wx,wy,wz).
+
+  For O_D, which has pd 1, nothing is obstructed. So the divisor part and the gluing are harmless, and **the curve C′ is the source**.
+- **Verdict.** A bivector u∧v is killed by ∧²N_C at p ∈ C′ only if T_pC′ ⊂ span(u,v). So a non-zero element of span{d0∧d1, d2∧d3} survives in ∧²N_{C′} at a general point of C′, unless C′ is everywhere tangent to an RM eigenspace V₀ or V₁. That would force C′ into a translate of an abelian subvariety with tangent space inside V_i, which a simple A does not have. The local obstruction is a non-zero section of Ext²-sheaf, and it injects into the H⁰(Ext²) piece of the local-to-global filtration. So ev_{E′} ≠ 0 on ker Ξ_{E′}: **E′ fails the at-condition of Question 11.2.2**, and the failure comes from the glued curve, as post 64 says. This is an independent check of post 64's claim; it adds nothing new to it. It is also B–B `cor:markmanquarticfails`(i), by the same mechanism (`r_prior_semireg.md` §1.4): E′ fails if the glued curve C′ is reduced. The new parts here are only the machine check of the local obstruction, the exact gerby image, and the rank 96 of α₀⊠β′, which is consistent with B–B's bound of ≤ 104 for Orlov products.

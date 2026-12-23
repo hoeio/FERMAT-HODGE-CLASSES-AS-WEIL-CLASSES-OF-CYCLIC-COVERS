@@ -128,10 +128,13 @@ deformation theory. Because the bounded-degree locus is Zariski closed and the S
 irreducible, a Euclidean germ around that one point would give `(V)` on the whole family. So for those
 two carriers the remaining gap is not a general theorem but one explicit question on one explicit
 eightfold: **is there any perfect complex on `A_0` with the Chern character of the Weil class whose
-Buchweitz-Flenner obstruction map is injective?** (Our anchor is a K-theory class with minus signs, not a
-subvariety, so Bloch's subscheme form of semiregularity does not apply to it and the naive representative
-is decomposable -- see the correction at the end of that file.) Lines K and M were both re-pointed at
-this.
+Buchweitz-Flenner obstruction map is injective?** (I wrote here that the anchor is a K-theory class with
+minus signs, not a subvariety. Withdrawn 23:02: the signs are notation, and a reduced effective `Z` with
+`[Z] = w + N h^2` exists by linkage, so Bloch's subscheme form applies too; nobody has `Z` explicitly. See the
+last section of `anchor_reduction.md`.) Lines K and M were both re-pointed at this. Status at 23:00: the chi
+window is closed by proof (`p_window_proof.md`); the weak criterion of Markman's Question 11.4 is, for every
+flat `ch` of maximal rank, first-order lifting along the family (`q_xi_eightfold.md`), so it helps only if
+Q11.4 holds.
 
 ## Why the motivic routes may all have stopped: a strong hypothesis, not yet an explanation
 
@@ -173,7 +176,7 @@ being checked (with Gordon, Trans. AMS c. 1993, on the Hodge structure of Kuga f
 then every "not of abelian type" verdict here carries the explicit hypothesis "`MT(V_f)` is not a torus for
 non-CM `f`".**
 
-**Prior-art check, 20:50 KST (second session; a sub-agent wrote `o_prior_art_weil_T.md` and the session
+**Prior-art check, 20:50 KST (second session; a agent wrote `o_prior_art_weil_T.md` and the session
 checked its quotations).** Three things change the statement.
 
 1. **The conditional statement is classical.** Milne 1994, Prop. 1.12, Thm 1.27, Cor. 1.35; Totaro

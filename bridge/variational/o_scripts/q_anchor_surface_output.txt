@@ -1,0 +1,7 @@
+  [S] = w th^4 + th^6                            rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  + ch7 = th^7 + w th^5                          rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  + ch8 = th^8                                   rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  [S] = w th^2 th'^2 + th^3 th'^3                rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  [S] = w^2 th^2 + th^6 (w^2 part)               rank Xi = 100 / 120   ker =  20   blocks [w2T 28/28, T(x)Ob 44/64, w2Ob 28/28]
+  control: [pt] = th^8 only                      rank Xi =  28 / 120   ker =  92   blocks [w2T 28/28, T(x)Ob 0/64, w2Ob 0/28]
+ALL ASSERTIONS PASS

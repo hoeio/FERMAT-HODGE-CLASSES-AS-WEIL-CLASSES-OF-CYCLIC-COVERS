@@ -1,0 +1,4 @@
+  O_C  = R/(x,y,z)           (curve C, tangent d/dw): obstructed = ['dx^dy', 'dx^dz', 'dy^dz']  -> rule CONFIRMED
+  O_{D u C} = R/(wx,wy,wz)   (gluing point)        : obstructed = ['dx^dy', 'dx^dz', 'dy^dz']  -> rule CONFIRMED
+  O_D  = R/(w)               (divisor, pd 1)       : obstructed = []  -> rule CONFIRMED
+ALL ASSERTIONS PASS

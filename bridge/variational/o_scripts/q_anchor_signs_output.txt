@@ -1,0 +1,4 @@
+66 identity and all-plus form hold: [(1, 25, 44, 62), (64, 33, 31, 4), (2, 37, 44, 49), (55, 33, 22, 22)]
+84 identity and all-plus form hold: [(1, 42, 43, 82), (2, 25, 67, 74), (79, 42, 37, 10)]
+39 identity and all-plus form hold: [(1, 14, 27, 36), (3, 16, 29, 30), (35, 22, 12, 9)]
+ALL ASSERTIONS PASS

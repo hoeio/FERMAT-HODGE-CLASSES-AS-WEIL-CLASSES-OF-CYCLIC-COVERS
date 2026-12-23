@@ -108,6 +108,9 @@ would spend the rest of the night.
 
 ## Correction, 19:43 KST, same evening: the anchor is a K-theory class, not a subvariety
 
+*Withdrawn 23:02 KST, see "The minus signs are notation" at the end: the reason given here is wrong, and an
+effective subscheme carrying the Weil class exists.*
+
 I wrote the above and then read our own Theorem 5 again. **The anchor is not an effective cycle.** Paper
 201 section 4 proves algebraicity through an identity in the character group
 `Z[Z/m \ {0}]/([x]+[-x])`, and the identities carry MINUS SIGNS -- verbatim from the paper, for the
@@ -505,3 +508,18 @@ So for our carriers the semiregularity route needs, beyond Q11.4 (probably false
 whose obstructions vanish to all orders along the family, which is full semiregularity again. The weak
 route helps only if Question 11.4 holds (about 15% on line K's estimate), and then it needs a first-order lift
 of a specific object, which nobody has constructed.
+
+## The minus signs are notation; an effective subscheme carries the Weil class (correction of 19:43)
+
+*23 December 2026, 23:02 KST.* Hodge6, `q_anchor_cycles.md`, `o_scripts/q_anchor_signs.py` and
+`q_anchor_sheaf.py` (both rerun here, exit 0). In `Z[Z/m∖0]/([x]+[-x])` one has `-[b] = [-b]`, and `-b` is the
+conjugate character, again a Hodge character of the Fermat surface; so every identity of Theorem 5 has an
+all-plus form, e.g. at `m = 39`: `-[4,17,27,30] = [35,22,12,9]` (I checked the negation and the cancellation
+`27+12 = 36+3 = 30+9 = 39` by hand). My 19:43 inference "minus signs, hence a K-theory class, not a subvariety"
+was wrong. Independently: Hg(A′) is the generic Hodge group of the Weil family (206 Thm B), so every Hodge class
+of A′ is flat, and by generic linkage there is a reduced effective `Z ⊂ A′` with `[Z] = w + N h^2`, `w ≠ 0`
+(not explicit). Since `∫ w h^6 = 0` for every NS class `h`, the `NS^2` part is forced nonzero, so `ch(O_Z)` is
+Hodge on the 8-dim polarized family only, which is the case Bhattacharjee–Bhattacharya's pure-form no-go
+leaves open. For such `ch`, `rank Xi = 112` (the maximum, no bivector kernel), so the node lemma is silent
+and the weak criterion is first-order lifting of `O_Z` along the family. Bloch's form of semiregularity is
+back on the table, for a subscheme nobody has written down.

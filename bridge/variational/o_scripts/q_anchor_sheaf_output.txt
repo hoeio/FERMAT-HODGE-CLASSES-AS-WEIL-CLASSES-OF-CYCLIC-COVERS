@@ -1,0 +1,10 @@
+  control ch = 1                                 rank Xi =  28 / 120   ker =  92   blocks [w2T 0/28, T(x)Ob 0/64, w2Ob 28/28]
+  control e^theta + w_c                          rank Xi = 104 / 120   ker =  16   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  ch2 = w + theta^2                              rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  w + theta^2 + theta w                          rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  w + theta^2 + theta w + w^2                    rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  w + th^2 + th3 + th w + th^4 + th^2 w + w^2    rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  w + th^2 + th' w + w^2 (two NS classes)        rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+  w + th th' + th w + th' w + w^2                rank Xi = 112 / 120   ker =   8   blocks [w2T 28/28, T(x)Ob 56/64, w2Ob 28/28]
+max over structure-sheaf ch: 112
+ALL ASSERTIONS PASS
