@@ -1,0 +1,7 @@
+rank Z = 6, rank U = 5, rank U+Z = 9
+  W_L for L = Q(sqrt-3)  : rank 2;  rank(Z + W_L) = 6 (= 6 iff W_L in Z);  rank(U + W_L) = 7 (= 5 iff W_L Lefschetz)
+  W_L for L = Q(sqrt-99) : rank 2;  rank(Z + W_L) = 6 (= 6 iff W_L in Z);  rank(U + W_L) = 7 (= 5 iff W_L Lefschetz)
+  W_L for L = Q(sqrt33)  : rank 2;  rank(Z + W_L) = 6 (= 6 iff W_L in Z);  rank(U + W_L) = 5 (= 5 iff W_L Lefschetz)
+rank of W_Q(sqrt-3) + W_Q(sqrt-11) + W_Q(sqrt33) = 6   (= rank Z = 6 iff they span Z)
+ALL ASSERTIONS PASS:  image of Sym^2(W_K) in H^8  =  W_Q(sqrt-3) (+) W_Q(sqrt-11) (+) W_K+,
+                      the last Lefschetz, the first two genuine Weil classes of (A', L)

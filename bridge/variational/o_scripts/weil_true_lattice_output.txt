@@ -1,0 +1,35 @@
+=== b (m = 66): disc O_K = 1089, polarization type [10, 10, 10, 10, 30, 30, 30, 30]
+  int theta^8 = 326592000000000 = 8! * 8100000000   (Pfaffian = 8100000000)
+  int w theta^6 on the integral Weil basis: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+  Gram int w w' theta^4 on Z-basis of d_K^-1:
+       ['997920000', '-213840000', '213840000', '-498960000']
+       ['-213840000', '285120000', '-142560000', '71280000']
+       ['213840000', '-142560000', '285120000', '-142560000']
+       ['-498960000', '71280000', '-142560000', '855360000']
+  det Gram = 28112446624289955840000000000000000  = {2: 28, 3: 18, 5: 16, 11: 6}
+  int w^4 on that basis = [Fraction(104544, 1), Fraction(26136, 1), Fraction(26136, 1), Fraction(235224, 1)];  N(c) = ['4/1089', '1/1089', '1/1089', '1/121'];  kappa = {Fraction(1185921, 1)}
+  Gram positive definite: True
+  c = 1      : q = 9408960000, int w^4 = 28462104, 105 q^2/(Q T) = 1 (balanced)
+  c = dual_0 : q = 997920000, int w^4 = 104544, 105 q^2/(Q T) = 49/16 
+  c = dual_1 : q = 285120000, int w^4 = 26136, 105 q^2/(Q T) = 1 (balanced)
+  c = dual_2 : q = 285120000, int w^4 = 26136, 105 q^2/(Q T) = 1 (balanced)
+  c = dual_3 : q = 855360000, int w^4 = 235224, 105 q^2/(Q T) = 1 (balanced)
+  min of q over coefficient box [-2,2]^4: 285120000 at (0, -1, -1, 0)   (q(w) = int w^2 theta^4)
+=== d (m = 39): disc O_K = 2197, polarization type [6, 6, 6, 6, 6, 6, 18, 18]
+  int theta^8 = 609499054080 = 8! * 15116544   (Pfaffian = 15116544)
+  int w theta^6 on the integral Weil basis: [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+  Gram int w w' theta^4 on Z-basis of d_K^-1:
+       ['63078912', '-15769728', '-15769728', '15769728']
+       ['-15769728', '31539456', '15769728', '-15769728']
+       ['-15769728', '15769728', '31539456', '-15769728']
+       ['15769728', '-15769728', '-15769728', '31539456']
+  det Gram = 803970590900263795935651299328  = {2: 28, 3: 24, 13: 9}
+  int w^4 on that basis = [Fraction(474552, 1), Fraction(158184, 1), Fraction(158184, 1), Fraction(52728, 1)];  N(c) = ['9/2197', '3/2197', '3/2197', '1/2197'];  kappa = {Fraction(4826809, 1)}
+  Gram positive definite: True
+  c = 1      : q = 820025856, int w^4 = 115843416, 105 q^2/(Q T) = 1 (balanced)
+  c = dual_0 : q = 63078912, int w^4 = 474552, 105 q^2/(Q T) = 13/9 
+  c = dual_1 : q = 31539456, int w^4 = 158184, 105 q^2/(Q T) = 13/12 
+  c = dual_2 : q = 31539456, int w^4 = 158184, 105 q^2/(Q T) = 13/12 
+  c = dual_3 : q = 31539456, int w^4 = 52728, 105 q^2/(Q T) = 13/4 
+  min of q over coefficient box [-2,2]^4: 31539456 at (0, -1, 0, -1)   (q(w) = int w^2 theta^4)
+ALL ASSERTIONS PASS

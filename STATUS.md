@@ -117,14 +117,13 @@ independent proof checker was run; the theorem is not a statement about Fermat v
 ## 5b. The bridge from the CM theorem to our results (23 December 2026)
 
 Each step was refereed by a separate AI instance told to look for gaps, then reread and partly recomputed in the
-main session. None is formalised and no human mathematician has checked them. The reports cited below are private
-working notes and are not in this repository.
+main session. None is formalised and no human mathematician has checked them. Files: `bridge/` (see its README).
 
 | Step | Verdict | Inputs |
 |---|---|---|
-| CM theorem ⇒ Hodge conjecture for every Fermat variety (and every product of Fermat varieties of one degree) | proved with stated inputs | blow-up formula; semisimplicity of polarizable Hodge structures; Shioda–Katsura map (re-derived) |
-| Fermat class algebraic ⇔ Weil classes on the cyclic-cover Jacobian, at every configuration of distinct points; folding to A′ | proved with stated inputs, both directions | Poincaré's formula and Lieberman's theorem; the lift σ |
-| Weil classes algebraic ⇒ Hodge conjecture for all powers of A′ | proved with stated inputs | first fundamental theorem for GL; Lefschetz (1,1); Hodge group (paper 206, Thm B) |
+| CM theorem ⇒ Hodge conjecture for every Fermat variety (and every product of Fermat varieties of one degree) | proved with stated inputs, `bridge/step2/report.md` | blow-up formula; semisimplicity of polarizable Hodge structures; Shioda–Katsura map (re-derived) |
+| Fermat class algebraic ⇔ Weil classes on the cyclic-cover Jacobian, at every configuration of distinct points; folding to A′ | proved with stated inputs, both directions, `bridge/step4/report.md` | Poincaré's formula and Lieberman's theorem; the lift σ |
+| Weil classes algebraic ⇒ Hodge conjecture for all powers of A′ | proved with stated inputs, `bridge/step5/report.md` | first fundamental theorem for GL; Lefschetz (1,1); Hodge group (paper 206, Thm B) |
 
 The induction in the first step must run over products of Fermat varieties, not single ones. The implication is
 not new: it is close to Deligne–Milne, *Tannakian categories*, Prop. 6.26, and a Zenodo record (Bhattacharjee,
@@ -141,7 +140,7 @@ Hodge classes on abelian powers"), which gives all powers of A′, and of A′ �
 against the statement; its proof was not read.
 
 The corrected texts are `papers/201_v3_quartic_eightfolds_and_symmetric_carrier_of_xi55.md` and
-`papers/206_v3_hodge_groups_and_all_powers.md` (23 December 2026). 201 v3 was accepted on rStation the same day, with a new title that puts
+`papers/206_v3_hodge_groups_and_all_powers.md`, list of changes in `papers/v3_changes.md` (23 December 2026). 201 v3 was accepted on rStation the same day, with a new title that puts
 the unconditional eightfolds first; 206 v3 was accepted at 21:10 KST (version 3, submission `dYkFG7HDE7VD2OBL`),
 the review asking only for optional local changes (qualify "independent" for [14], gather the CM-hypothesis
 remarks in one place, write "[3, Corollary 4]").

@@ -1,0 +1,235 @@
+# Step 2 referee report: (H) for CM abelian varieties => Hodge conjecture for all Fermat varieties
+
+Date: 2026-12-23. Script: `check_hodge_chars.py` (same directory). No Lean build was run; no existing file modified.
+
+## Verdict
+
+**Proved with stated inputs.** The claim follows from (H). The proof below uses only standard
+theorems (listed in section 3); the one Fermat-specific geometric input (the Shioda-Katsura map
+and its base locus) is re-derived here in full, so nothing rests on a statement I could not check.
+
+Two points where a careless version of the argument does fail, and how they are closed:
+
+1. **Induction over single Fermat varieties is not enough.** The blow-up has centre
+   X^{r-1} x X^{s-1} and source X^r x X^s, so the induction hypothesis must cover *products*.
+   The statement that inducts is P(m): "HC holds for every finite product
+   X^{n_1}_m x ... x X^{n_k}_m (n_i >= 0)".
+2. **Products of curves vs. products of Jacobians.** (H) speaks about abelian varieties; the base
+   of the induction is a product of Fermat curves. The passage needs surjectivity of f^* on *Hodge
+   classes*, which uses semisimplicity of polarizable Q-Hodge structures, not just surjectivity on
+   cohomology.
+
+Notation: X^n_m = {x_0^m + ... + x_{n+1}^m = 0} in P^{n+1}; C_m = X^1_m; HC(V) = rational Hodge
+conjecture in all codimensions for a smooth projective (possibly disconnected) complex variety V,
+i.e. componentwise.
+
+## 1. Proof
+
+### 1.1 General lemmas (V, W smooth projective over C, not necessarily connected)
+
+**L1 (disjoint unions).** HC(V ⊔ W) <=> HC(V) and HC(W). Cohomology, Hodge classes and cycle
+classes all split as direct sums.
+
+**L2 (domination; Hodge classes pulled back, cycles pushed forward).** Let g: V' -> V be a
+surjective morphism, V connected, every component of V' of dimension dim V and at least one
+dominating; more simply here V' irreducible and g generically finite of degree d >= 1.
+Then HC(V') => HC(V).
+Proof: for a Hodge class a on V, g^*a is Hodge (g^* is a morphism of Hodge structures), so
+g^*a = sum q_i [Z_i] by HC(V'). Projection formula: g_*g^*a = d a. And g_*[Z_i] =
+deg(Z_i/g(Z_i)) [g(Z_i)] (or 0) is algebraic. So a = (1/d) sum q_i g_*[Z_i].
+Direction: Hodge classes go *up* (V -> V'), algebraic cycles come *down* (V' -> V).
+
+**L3 (blow-up along a smooth centre of codimension 2).** Let B ⊂ Y be a smooth closed subvariety,
+every component of codimension 2, b: Z = Bl_B Y -> Y, E the exceptional divisor,
+p: E -> B, j: E -> Z. Then HC(Y) and HC(B) => HC(Z).
+Proof: the blow-up formula (Voisin, Hodge Theory and Complex Algebraic Geometry I, Thm 7.31) gives
+an isomorphism of Hodge structures
+  H^k(Y,Q) ⊕ H^{k-2}(B,Q)(-1) -> H^k(Z,Q),  (a, c) |-> b^*a + j_*p^*c.
+For codimension 2 there is exactly one exceptional summand. Being an isomorphism of Hodge
+structures it identifies Hdg^q(Z) with Hdg^q(Y) ⊕ Hdg^{q-1}(B). b^* (pull-back of cycle classes
+between smooth varieties), p^* (flat pull-back) and j_* (proper push-forward) all send algebraic
+classes to algebraic classes.
+
+**L4 (P^1 factor).** HC(V) => HC(P^1 x V): H^k(P^1 x V) = H^k(V) ⊕ H^{k-2}(V)(-1) via
+pr^* and h·pr^*, both preserving algebraic classes.
+
+**L5 (curves -> Jacobians).** Let C_1,...,C_k be smooth projective connected curves of genus >= 1
+with base points, A = J(C_1) x ... x J(C_k), f = product of Abel-Jacobi maps:
+C_1 x ... x C_k -> A. Then HC(A) => HC(C_1 x ... x C_k).
+Proof. (i) f^*: H^*(A,Q) -> H^*(prod C_i,Q) is surjective: by Kunneth it is the tensor product of
+the maps Lambda^* H^1(C_i) -> H^*(C_i), which are isomorphisms in degrees 0, 1 and the cup product
+Lambda^2 H^1(C_i) -> H^2(C_i) in degree 2, surjective because g_i >= 1.
+(ii) f^* in degree 2q is a surjective morphism of polarizable Q-Hodge structures of weight 2q.
+That category is semisimple (Deligne, Hodge II, 4.2.3; Voisin I, Lemma 7.26), so ker f^* has a
+complementary sub-Hodge structure and f^* is surjective on (q,q)-rational classes.
+(iii) So a Hodge class on prod C_i is f^*b with b Hodge on A; b is algebraic by HC(A); f^* of an
+algebraic class is algebraic.
+Without (ii) the step is a gap: a rational (q,q) class in the image need not a priori have a
+rational (q,q) preimage.
+
+### 1.2 The Shioda-Katsura map (re-derived)
+
+Fix m >= 1, r, s >= 1, eps with eps^m = -1. Define on Y = X^r_m x X^s_m
+  phi(x, y) = (x_0 y_{s+1} : ... : x_r y_{s+1} : eps x_{r+1} y_0 : ... : eps x_{r+1} y_s).
+
+(a) *Lands on X^{r+s}_m:* sum_{i<=r} x_i^m y_{s+1}^m - x_{r+1}^m sum_{j<=s} y_j^m
+    = (-x_{r+1}^m) y_{s+1}^m - x_{r+1}^m (-y_{s+1}^m) = 0. (Also checked in the script.)
+
+(b) *Base scheme.* phi is given by the sections x_i y_{s+1}, x_{r+1} y_j of O(1,1). If
+    y_{s+1} != 0 at a base point then all x_i = 0 (i <= r), hence x_{r+1}^m = 0: impossible.
+    So y_{s+1} = 0 and by symmetry x_{r+1} = 0. Conversely these vanish there. Near a base point
+    some x_{i0} != 0 (i0 <= r) and some y_{j0} != 0 (j0 <= s); in that chart the base ideal
+    contains y_{s+1} and x_{r+1} and is generated by multiples of them, so it equals
+    (x_{r+1}, y_{s+1}), the *reduced* ideal of B = {x_{r+1} = y_{s+1} = 0} = X^{r-1}_m x X^{s-1}_m.
+    B is smooth of codimension 2 (each hyperplane section is the smooth Fermat variety one
+    dimension down; for r = 1 it is m reduced points since m is invertible). Therefore the single
+    blow-up b: Z = Bl_B Y -> Y resolves phi: psi = phi∘b: Z -> X^{r+s}_m is a morphism.
+    No further centres are needed for this argument. (Shioda-Katsura additionally divide Z by
+    mu_m and blow down onto Bl_{X^{r-1} ⊔ X^{s-1}} X^{r+s}; that finer statement is NOT used.)
+
+(c) *Dominant of degree m.* Given z in X^{r+s}_m with c := sum_{i<=r} z_i^m != 0 (generic),
+    take x_i = z_i, x_{r+1}^m = -c, y_j = z_{r+1+j}, y_{s+1} = eps x_{r+1} (then y_{s+1}^m = c =
+    -sum y_j^m). phi(x,y) = y_{s+1}·z. The m choices of x_{r+1} give the fibre. Z is irreducible
+    (Y is, as r, s >= 1), X^{r+s}_m is connected, so L2 applies with d = m.
+
+(d) *Extra factor.* For any smooth projective W: Bl_{B x W}(Y x W) = Z x W and
+    psi x id: Z x W -> X^{r+s}_m x W is generically finite of degree m on every component.
+
+### 1.3 Induction
+
+For a product V = X^{n_1}_m x ... x X^{n_k}_m put mu(V) = sum_i max(n_i - 1, 0).
+
+*mu = 0.* All n_i in {0,1}. X^0_m is m reduced points, so V is a disjoint union of copies of
+C_m^a (a = number of curve factors); by L1 it suffices to treat C_m^a.
+ - m <= 2: C_m ≅ P^1 (line, resp. smooth conic); HC((P^1)^a) by L4 (or trivially).
+ - m >= 3: genus (m-1)(m-2)/2 >= 1; A = J(C_m)^a is an abelian variety of CM type (section 2),
+   HC(A) is (H), and L5 gives HC(C_m^a). a = 0 is a point.
+
+*mu > 0.* Reorder so that n := n_1 >= 2 and write V = X^n_m x W. Apply 1.2 with r = 1, s = n-1:
+ - HC(Z x W) => HC(V) by L2 (via 1.2(c),(d), componentwise in W).
+ - HC(X^1 x X^{n-1} x W) and HC(X^0 x X^{n-2} x W) => HC(Z x W) by L3.
+ - mu(X^1 x X^{n-1} x W) = mu(V) - 1; mu(X^0 x X^{n-2} x W) = mu(V) - (n-1) + max(n-3,0) < mu(V).
+Both are again products of Fermat varieties of degree m, so induction on mu closes. In particular
+HC(X^n_m) for all n >= 0, m >= 1. QED.
+
+Edge cases checked: n = 0 (finite set); m = 1 (X^n_1 ≅ P^n, covered by the induction with
+C_1 ≅ P^1); m = 2 (quadrics; X^0_2 two points, C_2 a conic); n = 2 (r = s = 1, centre = m^2 points);
+disconnected centres X^0 x X^{n-2} (L1, L3 allow disconnected B); d = m >= 1 so 1/d makes sense.
+
+## 2. CM hypothesis of the Lean theorem for A = J(C_m)^a  (m >= 3)
+
+Lean (`CM.lean`): `CMH1Data X` = a number `factors`, CM number fields K_i, a Q-linear iso
+`model: H^1(X;Q) ≃ prod K_i`, and for every a in prod K_i the transported multiplication
+(`diagonalAction`), extended C-linearly, preserves F^1 H^1_dR (`hodgeFiltrationComplexSubmodule X 1 1`,
+i.e. the image of hypercohomology of forms of degree >= 1; `h1Comparison` is z ⊗ v |-> z·comp(v)).
+The theorem needs X integral, smooth, projective, a group object. A is all of these.
+
+Verification for J = J(C_m):
+ - G = mu_m^3/diag ≅ (Z/m)^2 acts on C_m. H^1(C_m,C) = ⊕ V(a), a = (a_0,a_1,a_2), a_i != 0 mod m,
+   a_0+a_1+a_2 = 0, each V(a) of dimension 1 (classical; Shioda 1979 Thm I(i), Shioda 1981 §1-2;
+   count (m-1)(m-2) = 2g confirmed by the script). V(a) is of type (1,0) iff <a_0>+<a_1>+<a_2> = m.
+ - Let R = image of Q[G] in End_Q H^1(C_m,Q). R is a product of fields K_S = Q(zeta_{d_S}), one per
+   (Z/m)^*-orbit S of characters, d_S = m/gcd(m,a_0,a_1,a_2). Multiplicity one over C forces
+   H^1(C_m,Q) to be free of rank one over R (each K_S-isotypic part has K_S-dimension <= 1 by
+   multiplicity one and >= 1 by faithfulness).
+ - d_S >= 3 always: d = 1 means a = 0; d = 2 forces a_i = m/2 for all i, sum = 3m/2 != 0 mod m.
+   (Exhaustively confirmed for m <= 60, 110, 204 by the script.) So every K_S is a CM field.
+ - Every element of R is a Q-linear combination of g^* for automorphisms g of C_m. These act on J
+   by functoriality, compatibly with H^1(J,Q) = H^1(C_m,Q), with the Betti-de Rham comparison and
+   with F^1 (pull-back by a morphism preserves the Hodge filtration); F^1 is a C-subspace, so
+   Q-combinations preserve it.
+ - Choose a generator v; model^{-1}(a) = a·v. Then `diagonalAction` a = action of a in R.
+For A = J^a: H^1(A,Q) = ⊕_j pr_j^* H^1(J,Q), acted on by R^a ⊂ End(A) ⊗ Q (endomorphisms acting
+factorwise; coordinate projections/inclusions are morphisms of varieties). factors = a·#orbits.
+
+Independent confirmation in the literature (opened): Shioda 1981 §2 states J(X^1_m) is isogenous to
+prod_S A_S with dim A_S = phi(m')/2 and CM by Z[zeta_{m'}], m' = m/GCD(a,b,c).
+
+Result: **the hypothesis is satisfied**, with the following caveat on what "checked" means: this is
+a mathematical verification against the text of the Lean definition. It was not formalised, and the
+identification of Lean's `H^1(X;ℚ)`/`H_dR^1` functoriality with the classical one is assumed.
+Also note `Challenge.lean` states the theorem with `sorry`; (H) is a hypothesis of this step.
+
+## 3. External inputs and how each was checked
+
+| # | Input | Used in | How checked |
+|---|-------|---------|-------------|
+| 1 | Projection formula g_*g^* = deg; push-forward of cycle classes | L2 | standard (Fulton; Voisin I ch. 11); not re-derived |
+| 2 | Blow-up formula as iso of Hodge structures (Voisin I, Thm 7.31) | L3 | standard; cited from memory, book not opened this session |
+| 3 | Semisimplicity of polarizable Q-HS (Deligne Hodge II 4.2.3) | L5 | standard; cited from memory, not opened |
+| 4 | H^*(J(C)) = Lambda^* H^1(C), Abel-Jacobi iso on H^1 | L5 | standard |
+| 5 | Shioda-Katsura rational map, base locus, degree | 1.2 | re-derived by hand in 1.2; identity (a) also in script; statement matches Shioda-Katsura Lemma 1.1 and Deligne-Milne proof of 6.26 (both opened) |
+| 6 | Character decomposition of H^1(C_m), multiplicity one, Hodge type | 2 | classical (Weil, Katz, Shioda Thm I); numerical consistency checks in script; Shioda 1981 §2 opened |
+| 7 | Q(zeta_d), d >= 3, is a CM field | 2 | elementary |
+| 8 | (H) itself | base case | hypothesis, not checked |
+
+Not used: Shioda-Katsura Thm I parts 2)-3) (quotient by mu_m, blow-down), Shioda's Theorem II
+character bookkeeping, condition (P^n_m). (Shioda 1981 says its appendix contains a counterexample
+to (P^n_m); irrelevant here.)
+
+## 4. Script results (`python3 check_hodge_chars.py`, exact Fractions, Python 3.8)
+
+```
+a55 mod 110 sum = 330 = 3*m units checked: 40 HODGE: True
+a68 mod 204 sum = 816 = 4*m units checked: 64 HODGE: True
+ctrl_A (1,1,1,1,1,105) mod 110 HODGE: False | first failing t, value: (1, Fraction(1, 1))
+ctrl_B a55 perturbed (..,70,56) HODGE: False | first failing t, value: (31, Fraction(4, 1))
+ctrl_C a68 perturbed (..,170,184) HODGE: False | first failing t, value: (31, Fraction(5, 1))
+Fermat curve H^1 character checks OK for m = 1..60, 110, 204 (count, d>=3, orbit sizes, CM-type balance)
+Shioda-Katsura map identity OK
+```
+a55 = (1,31,81,91,71,55) mod 110 (n = 4, required sum 3) and a68 = (1,13,53,77,157,161,169,185)
+mod 204 (n = 6, required sum 4) are Hodge characters: all entries nonzero, sum 0 mod m, and
+sum_j <t a_j/m> = (n+2)/2 for all 40, resp. 64, units t. Three negative controls fail as required.
+
+## 5. Literature
+
+No opened refereed source states verbatim "HC for CM abelian varieties implies HC for all Fermat
+varieties". The implication is the algebraic-cycle reading of a published motivic statement and of
+Shioda's lemmas. Cite it as a consequence of (i)+(ii) below rather than as a quoted theorem.
+
+Opened and read (text extracted this session):
+- (i) P. Deligne, J. S. Milne, *Tannakian categories* (LNM 900, 1982; TeXed version of 2012 from
+  jmilne.org/math/xnotes/tc.pdf). Prop. 6.16 (motive of X^n_d via X^{n-1}_d x X^1_d, "See Shioda and
+  Katsura 1979, 2.5"), Prop. 6.26(c): h(X) lies in M^av (generated by abelian varieties and Artin
+  motives) if X is a Fermat hypersurface; its proof is exactly the blow-up/domination induction of
+  section 1 (via their 6.9 and 6.12). Stated for motives for absolute Hodge cycles; the
+  correspondences used are algebraic. Closest citable statement. CM type is not mentioned there.
+- (ii) T. Shioda, *The Hodge conjecture for Fermat varieties*, Math. Ann. 245 (1979) 175-184
+  (GDZ scan, OCR text). Theorem II c1): a class in the first summand is algebraic on X^r x X^s
+  iff its image is algebraic on X^n. Theorem IV and its Corollary go in the *opposite* direction
+  (HC for X^r_m for all r => HC for products, and for abelian varieties isogenous to products of
+  Jacobians of curves dominated by X^1_m).
+- (iii) T. Shioda, *Algebraic cycles on abelian varieties of Fermat type*, Math. Ann. 258 (1981)
+  65-80 (GDZ OCR). §2: J(X^1_m) ~ prod A_S, A_S with CM by Z[zeta_{m'}]. Lemma 4.1:
+  V(a_1) ⊗ ... ⊗ V(a_k) algebraic on X^{r_1} x ... x X^{r_k} iff V(a_1 * ... * a_k) algebraic on
+  X^n_m, n = sum r_i + 2(k-1).
+- (iv) T. Shioda, T. Katsura, *On Fermat varieties*, Tohoku Math. J. 31 (1979) 97-115 (J-STAGE
+  PDF, OCR; formulas partly lost in extraction). Theorem I, Lemma 1.1 (rational map of degree m),
+  base locus x_{r+1} = y_{s+1} = 0, blow-up along the non-singular centre, Lemmas 1.2-1.4.
+- (v) P. Deligne (notes by Milne), *Hodge cycles on abelian varieties* (jmilne.org, 2018 version).
+  Only an endnote listing a seminar topic: "the motives of Fermat hypersurfaces and K3-surfaces are
+  contained in the category generated by abelian varieties".
+- (vi) G. da Silva Jr., *Known cases of the Hodge conjecture*, arXiv:2105.04695; and *Notes on the
+  Hodge conjecture for Fermat varieties*, arXiv:2101.04739. Only the converse direction
+  (Thm 2.30 of the former, attributed to Shioda).
+- (vii) M. Miranda, H. Movasati, L. Rufino, R. Villaflor, *Lengths of Hodge characters in Fermat
+  varieties*, arXiv:2609.27301; R. Jumagulov, *The Hodge conjecture for Fermat fourfolds of odd
+  degree at most 199*, arXiv:2608.18134. Neither states the implication. The first has tables with
+  entries for q = 55 at degree 110 and q = 68 at degree 204 (context for a55, a68; I did not match
+  the tuples).
+
+Opened only as a record page, PDF not consulted:
+- D. Bhattacharjee, *On the Hodge conjecture for Fermat varieties*, Zenodo record 23401546
+  (v1.8.0, 15 Oct 2026; a newer version exists). The description says it "proves the conjecture
+  for every Fermat variety under the recently claimed Hodge conjecture for CM abelian varieties".
+  Unrefereed; this is the only place found that states the implication in so many words.
+
+Do not cite as support:
+- T. Terasoma, *Algebraicity of cyclotomic Weil Hodge cycles*, arXiv:math/0211150. v1 claims
+  "Corollary 6.8. The Hodge conjecture holds for Fermat hypersurfaces"; **v2 is a withdrawal**
+  ("brief explanation of error in previous version").
+
+Not consulted (could not open or did not try): Voisin's book; Deligne, Hodge II; Shioda,
+"What is known about the Hodge conjecture?" (Adv. Stud. Pure Math. 1); Aoki's papers; Project
+Euclid copy of Shioda-Katsura (blocked; J-STAGE copy used instead).

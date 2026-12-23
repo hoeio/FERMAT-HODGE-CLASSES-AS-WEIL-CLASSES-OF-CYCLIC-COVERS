@@ -1,0 +1,10 @@
+H^0  x H^16:   1 x  32 spanning, rank   1, expected   1  OK
+H^2  x H^14:   2 x  32 spanning, rank   2, expected   2  OK
+H^4  x H^12:   7 x  65 spanning, rank   7, expected   7  OK
+H^6  x H^10:  12 x  34 spanning, rank   8, expected   8  OK
+H^8  x H^8 :  27 x  27 spanning, rank  13, expected  13  OK
+H^10 x H^6 :  34 x  12 spanning, rank   8, expected   8  OK
+H^12 x H^4 :  65 x   7 spanning, rank   7, expected   7  OK
+H^14 x H^2 :  32 x   2 spanning, rank   2, expected   2  OK
+H^16 x H^0 :  32 x   1 spanning, rank   1, expected   1  OK
+ALL ASSERTIONS PASS: the flat Hodge table is reproduced in every degree by a second method

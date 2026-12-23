@@ -1,0 +1,7 @@
+=== carrier b: [Sym^2 NS_sat-products : saturation] = 4,  glue order = 1
+  glue group TRIVIAL: every integral flat class in H^4 is (integral Lefschetz) + (integral Weil),
+  so the Weil part of any integral ch_2 is w_c with c in d_K^{-1}, and min int w^4 = 24|d_K| stands.
+=== carrier d: [Sym^2 NS_sat-products : saturation] = 4,  glue order = 1
+  glue group TRIVIAL: every integral flat class in H^4 is (integral Lefschetz) + (integral Weil),
+  so the Weil part of any integral ch_2 is w_c with c in d_K^{-1}, and min int w^4 = 24|d_K| stands.
+ALL ASSERTIONS PASS

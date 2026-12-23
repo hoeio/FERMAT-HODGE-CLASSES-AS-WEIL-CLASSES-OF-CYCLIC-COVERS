@@ -1,0 +1,7 @@
+=== carrier c lattice = sat:  [Lef : products] = 16,  glue order = 1,  covolume of a' relative to O_K = 1/441  (d_K^-1 would be 1/441)
+    sat: a' O_K-stable: True;  kappa' = 194481;  N(a') (covolume) = 1/441;  24 kappa' N(a') = 10584;  min int w^4 over box [-2,2]^4 of a' = 74088 at (-2, 1, -1, 0);  int theta^8 = 2457500186050560
+=== carrier c lattice = img:  [Lef : products] = 4,  glue order = 1,  covolume of a' relative to O_K = 1/7056  (d_K^-1 would be 1/441)
+    img: a' O_K-stable: True;  kappa' = 3111696;  N(a') (covolume) = 1/7056;  24 kappa' N(a') = 10584;  min int w^4 over box [-2,2]^4 of a' = 74088 at (-2, 1, -1, 0);  int theta^8 = 39320002976808960
+=== carrier b lattice = sat:  [Lef : products] = 4,  glue order = 1,  covolume of a' relative to O_K = 1/1089  (d_K^-1 would be 1/1089)
+    sat: a' O_K-stable: True;  kappa' = 1185921;  N(a') (covolume) = 1/1089;  24 kappa' N(a') = 26136;  min int w^4 over box [-2,2]^4 of a' = 26136 at (-2, 2, 2, 1);  int theta^8 = 326592000000000
+ALL ASSERTIONS PASS

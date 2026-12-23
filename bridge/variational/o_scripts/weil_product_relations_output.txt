@@ -1,0 +1,15 @@
+kernel of (Sym^2 W (+) Sym^4 NS) -> H^8 has dimension 6  (expected 10 + 5 - 9 = 6)
+  relations sum a_ij w_i w_j = 0 :  4   (expected 4)
+     0 = (1) w1*wst + (1) ws*wt
+     0 = (1) w1*wt + (1/33) ws*wst
+     0 = (-1) w1*ws + (1/3) wt*wst
+     0 = (-1) w1*w1 + (-1/33) ws*ws + (1/3) wt*wt + (1/99) wst*wst
+  identities  (Weil product) = (polynomial in divisors), modulo the pure relations:
+     number of independent identities: 2   (expected 2)
+     (-216) w1*ws
+         = (1/33) t1^1 ts^3 + (1) t1^3 ts^1
+     (-432) w1*w1 + (-144/11) ws*ws
+         = (1/1089) t1^0 ts^4 + (2/11) t1^2 ts^2 + (1) t1^4 ts^0
+  embedding prediction: pure relations kill all 6 components; Lefschetz identities kill exactly the
+  4 non-conjugate ones and survive on the 2 conjugate pairs  ->  CONFIRMED
+ALL ASSERTIONS PASS

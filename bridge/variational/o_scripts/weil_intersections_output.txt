@@ -1,0 +1,40 @@
+
+=== CONTROL 1  (abelian surface):  K = Q(sqrt(-1)), n = 2, dim_Q H_1 = 4, dim A = 2 ===
+  theta: 2 terms;  Weil basis forms: [2, 2] terms
+  int theta^2 = -8   (must be nonzero: Poincare duality / nondegeneracy)
+  int w_c ^ theta^1 for c in a Q-basis of K:  [Fraction(0, 1), Fraction(0, 1)]
+  Gram of (c,c') |-> int w_c ^ w_c' ^ theta^0 on the basis ['1', 's']:
+       [Fraction(8, 1), Fraction(0, 1)]
+       [Fraction(0, 1), Fraction(8, 1)]
+  q(c) = L(Nm_(K/K+)(c)) with L on the basis ['1'] equal to [Fraction(8, 1)]  [checked on 40 random c]
+
+=== CONTROL 2  (Weil abelian fourfold):  K = Q(sqrt(-1)), n = 4, dim_Q H_1 = 8, dim A = 4 ===
+  theta: 4 terms;  Weil basis forms: [8, 8] terms
+  int theta^4 = 384   (must be nonzero: Poincare duality / nondegeneracy)
+  int w_c ^ theta^2 for c in a Q-basis of K:  [Fraction(0, 1), Fraction(0, 1)]
+  Gram of (c,c') |-> int w_c ^ w_c' ^ theta^0 on the basis ['1', 's']:
+       [Fraction(32, 1), Fraction(0, 1)]
+       [Fraction(0, 1), Fraction(32, 1)]
+  q(c) = L(Nm_(K/K+)(c)) with L on the basis ['1'] equal to [Fraction(32, 1)]  [checked on 40 random c]
+
+=== CONTROL 2b (Weil abelian fourfold, q = 3):  K = Q(sqrt(-3)), n = 4, dim_Q H_1 = 8, dim A = 4 ===
+  theta: 4 terms;  Weil basis forms: [8, 8] terms
+  int theta^4 = 31104   (must be nonzero: Poincare duality / nondegeneracy)
+  int w_c ^ theta^2 for c in a Q-basis of K:  [Fraction(0, 1), Fraction(0, 1)]
+  Gram of (c,c') |-> int w_c ^ w_c' ^ theta^0 on the basis ['1', 's']:
+       [Fraction(288, 1), Fraction(0, 1)]
+       [Fraction(0, 1), Fraction(864, 1)]
+  q(c) = L(Nm_(K/K+)(c)) with L on the basis ['1'] equal to [Fraction(288, 1)]  [checked on 40 random c]
+
+=== TARGET     (quartic eightfold of paper 201):  K = Q(sqrt 33, sqrt(-(3+0 sqrt 33))), n = 4, dim_Q H_1 = 16, dim A = 8 ===
+  theta: 8 terms;  Weil basis forms: [64, 64, 64, 64] terms
+  int theta^8 = 20560148699409285120   (must be nonzero: Poincare duality / nondegeneracy)
+  int w_c ^ theta^6 for c in a Q-basis of K:  [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+  Gram of (c,c') |-> int w_c ^ w_c' ^ theta^4 on the basis ['1', 's', 't', 'st']:
+       [Fraction(5439192777621504, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]
+       [Fraction(0, 1), Fraction(179493361661509632, 1), Fraction(0, 1), Fraction(0, 1)]
+       [Fraction(0, 1), Fraction(0, 1), Fraction(16317578332864512, 1), Fraction(0, 1)]
+       [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(538480084984528896, 1)]
+  q(c) = L(Nm_(K/K+)(c)) with L on the basis ['1', 's'] equal to [Fraction(5439192777621504, 1), Fraction(0, 1)]  [checked on 40 random c]
+
+[56.7s]

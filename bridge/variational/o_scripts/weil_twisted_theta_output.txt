@@ -1,0 +1,4 @@
+u = 1 + 1 s :  Gram = const * Tr((u')^4 c cbar') ?  YES   const = 1359798194405376
+u = 2 + -1 s :  Gram = const * Tr((u')^4 c cbar') ?  YES   const = 1359798194405376
+u = 5 + 1 s :  Gram = const * Tr((u')^4 c cbar') ?  YES   const = 1359798194405376
+ALL ASSERTIONS PASS

@@ -1,0 +1,18 @@
+K = Q(sqrt 33, sqrt(-(3+0 sqrt 33))), dim A = 8;  theta has 8/8 terms, Weil forms [64, 64, 64, 64]
+
+H^4 (7 spanning) x H^12 (27 spanning): rank = 7   [flat Hodge number h^4 = h^12 = 7 -> MATCHES]
+  Sym^2(NS) x Sym^6(NS) block (3 x 7), rank 3
+  W x Sym^6(NS) block (4 x 7): all zero
+
+H^8: 27 spanning classes (5 theta-monomials + 12 w*theta^2 + 10 w.w)
+  rank of the middle intersection form on them = 13   [flat Hodge number h^8 = 13 -> MATCHES]
+  block ranks:  (theta^4,theta^4) 5   (theta^4, w.theta^2) 0 (orthogonal)   (theta^4, w.w) 2
+                (w.theta^2, w.theta^2) 4   (w.theta^2, w.w) 0 (orthogonal)   (w.w, w.w) 6
+  the form  (w_i t1^2, w_j t1^2) |-> int w_i w_j theta_1^4,  as ratios:
+       ['1', '0', '0', '0']
+       ['0', '33', '0', '0']
+       ['0', '0', '3', '0']
+       ['0', '0', '0', '99']
+  [= Tr_(K/Q)(c cbar)/2 on the basis 1, s, t, st of K, i.e. diag(1,33,3,99)]
+
+ALL ASSERTIONS PASS   [57.9s]

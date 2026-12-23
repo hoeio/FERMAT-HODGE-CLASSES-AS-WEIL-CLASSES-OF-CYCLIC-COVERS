@@ -1,0 +1,12 @@
+End(H^1(A)) weights {Fraction(0, 1): 2, Fraction(1, 1): 1, Fraction(-1, 1): 1} -> in {-1,0,1}: True
+K3-type rank  3: so(T) weights [Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1)] -> abelian-type test: True
+K3-type rank  5: so(T) weights [Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1)] -> abelian-type test: True
+K3-type rank 22: so(T) weights [Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1)] -> abelian-type test: True
+h20=2 weight-2, full SO: [Fraction(-2, 1), Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1), Fraction(2, 1)] -> False
+V_f, form weight 2 (Hodge weight 1): sl2 weights [Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1)] -> abelian-type test: True
+V_f, form weight 3 (Hodge weight 2): sl2 weights [Fraction(-2, 1), Fraction(0, 1), Fraction(2, 1)] -> abelian-type test: False
+V_f, form weight 4 (Hodge weight 3): sl2 weights [Fraction(-3, 1), Fraction(0, 1), Fraction(3, 1)] -> abelian-type test: False
+V_f, form weight 5 (Hodge weight 4): sl2 weights [Fraction(-4, 1), Fraction(0, 1), Fraction(4, 1)] -> abelian-type test: False
+V_f, form weight 6 (Hodge weight 5): sl2 weights [Fraction(-5, 1), Fraction(0, 1), Fraction(5, 1)] -> abelian-type test: False
+V_f, form weight 7 (Hodge weight 6): sl2 weights [Fraction(-6, 1), Fraction(0, 1), Fraction(6, 1)] -> abelian-type test: False
+ALL ASSERTIONS PASS

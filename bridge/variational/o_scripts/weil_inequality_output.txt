@@ -1,0 +1,15 @@
+--- untwisted (model):  int theta^8 = 20560148699409285120
+    c = 1   : 105 q^2/(Q T) = 1  = 1.000000   EQUALITY
+    c = s   : 105 q^2/(Q T) = 1  = 1.000000   EQUALITY
+    c = u   : 105 q^2/(Q T) = 1  = 1.000000   EQUALITY
+    c = u'  : 105 q^2/(Q T) = 1  = 1.000000   EQUALITY
+    c = 1+t : 105 q^2/(Q T) = 1  = 1.000000   EQUALITY
+    minimum over tested c: 1
+--- twist u = 2 + s/3:  int theta^8 = 2284460966601031680
+    c = 1   : 105 q^2/(Q T) = 529  = 529.000000   
+    c = s   : 105 q^2/(Q T) = 529  = 529.000000   
+    c = u   : 105 q^2/(Q T) = 1  = 1.000000   EQUALITY
+    c = u'  : 105 q^2/(Q T) = 1117249  = 1117249.000000   
+    c = 1+t : 105 q^2/(Q T) = 529  = 529.000000   
+    minimum over tested c: 1
+inequality q^2 >= Q T / 105 holds in every tested case;  ALL ASSERTIONS PASS
