@@ -1,0 +1,8 @@
+D=33 principal q=3                       base min 24     min over neighbours/walks 24
+D=33 Psi=x1y1/s+x2y2 q=3                 base min 132    min over neighbours/walks 132
+D=33 principal q=eps                     base min 24     min over neighbours/walks 24
+D=33 Psi=x1y1/s+x2y2 q=eps               base min 132    min over neighbours/walks 132
+lattices tested: 8044 ; global minimum of chi: 24 (even 72, odd 24) at D=33 principal q=3
+smallest values seen (value: count): [(Fraction(24, 1), 307), (Fraction(48, 1), 1023), (Fraction(56, 1), 1), (Fraction(72, 1), 897), (Fraction(96, 1), 34), (Fraction(132, 1), 2), (Fraction(144, 1), 19), (Fraction(192, 1), 72)]
+SCAN PASSED: theorem assertions hold on every lattice; no chi <= 6
+exit 0

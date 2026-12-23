@@ -13,7 +13,6 @@ Not included:
 - the project's running notebook `REPORT.md` and snapshots of it, cited in a few notes;
 - copies of third-party papers that were read (copyright); each note cites its sources;
 - files in a session scratchpad (`<session scratchpad>`) or a local build directory, which were not kept;
-- `variational/p_window_proof.md`, still being written at the time of upload.
 
 The scripts use Python 3.8 with SymPy. Scripts in `variational/o_scripts/` import one another and must be
 run from that folder.

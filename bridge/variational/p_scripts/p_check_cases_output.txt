@@ -1,0 +1,4 @@
+even part: smallest (n1+n2, n1, n2) not excluded:  D=13 (13, 0, 13)   D=21 (5, 1, 4)   D=33 (6, 3, 3)
+odd part: min Tr(theta):  D=13: 13   D=21: 5   D=33: 6
+lower bounds  4*min(n1+n2, Tr theta):  D=13: 52   D=21: 20   D=33: 24
+CASE ANALYSIS PASSED

@@ -1,0 +1,6 @@
+D=13 principal q=(13+3s)/2               base min 52     min over neighbours/walks 52
+D=13 Psi=x1y1/s+x2y2 q=(13+3s)/2         base min 52     min over neighbours/walks 52
+lattices tested: 4022 ; global minimum of chi: 52 (even 52, odd 52) at D=13 principal q=(13+3s)/2
+smallest values seen (value: count): [(Fraction(52, 1), 2), (Fraction(104, 1), 1020), (Fraction(156, 1), 1200), (Fraction(312, 1), 1), (Fraction(416, 1), 79), (Fraction(624, 1), 93), (Fraction(676, 1), 1200), (Fraction(936, 1), 63)]
+SCAN PASSED: theorem assertions hold on every lattice; no chi <= 6
+exit 0

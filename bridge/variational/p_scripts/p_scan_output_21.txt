@@ -1,0 +1,8 @@
+D=21 principal q=3                       base min 24     min over neighbours/walks 24
+D=21 Psi=x1y1/s+x2y2 q=3                 base min 84     min over neighbours/walks 84
+D=21 principal q=eps                     base min 20     min over neighbours/walks 20
+D=21 Psi=x1y1/s+x2y2 q=eps               base min 84     min over neighbours/walks 56
+lattices tested: 8044 ; global minimum of chi: 20 (even 72, odd 20) at D=21 principal q=eps
+smallest values seen (value: count): [(Fraction(20, 1), 1), (Fraction(24, 1), 306), (Fraction(40, 1), 511), (Fraction(48, 1), 512), (Fraction(56, 1), 1), (Fraction(60, 1), 595), (Fraction(72, 1), 302), (Fraction(80, 1), 1)]
+SCAN PASSED: theorem assertions hold on every lattice; no chi <= 6
+exit 0

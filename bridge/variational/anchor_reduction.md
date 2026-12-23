@@ -280,6 +280,12 @@ three carriers** -- *scope added 21:27 KST:* as a proof only for the rank-one di
 `O_F e1 + c1 f1 + O_F e2 + c2 f2`; for the rest of `B` the minima 20/24/52 are scan results (560 lattices
 for `Q(sqrt 13)`), and lattices stable only under non-maximal orders were not covered
 (`m_dim4_semiregularity.md`, lines 274 and 335). A proof for all of `B` is being sought (`p_window_proof.md`).
+**Update 22:05 KST: proved.** For every full Z-lattice (any order, any polarization type) and every `q` giving
+the carrier's `K`, `chi(v,v) >= 20, 24, 52` on `B ∩ H^ev(X,Z)` for `Q(sqrt 21), Q(sqrt 33), Q(sqrt 13)`, all
+attained; so the scan minima were the true minima and the window is closed by proof. (For other `K`, e.g.
+`F(i)`, the minimum can be 8.) The quantity is `chi(E,E)`, not `int ch_4`. I reran `p_check_formula.py`,
+`p_check_cases.py`, `p_check_T.py`: all exit 0. The proof's formula reproduces the earlier scan numbers, which
+were computed by a different agent and not derived from it.
 Only Question 11.4 could use these classes.
 
 ## What does survive, mine, verified: the rank makes the `H^2(O)` obstruction free

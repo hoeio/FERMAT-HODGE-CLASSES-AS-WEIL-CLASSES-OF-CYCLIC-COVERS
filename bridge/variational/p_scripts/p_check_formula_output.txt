@@ -1,0 +1,10 @@
+split D=1, product lattice, q=1                I=1      min even=4      min odd=4       Gram even=[[4, 0], [0, 4]]  odd=[[8, 4], [4, 4]]
+Q(sqrt13) principal, q=(13+3s)/2               I=1      min even=52     min odd=52      Gram even=[[52, 0], [0, 676]]  odd=[[52, -104], [-104, 260]]
+Q(sqrt21) principal, q=3                       I=1      min even=72     min odd=24      Gram even=[[1764, 252], [252, 72]]  odd=[[24, -12], [-12, 132]]
+Q(sqrt21) principal, q=eps                     I=1      min even=72     min odd=20      Gram even=[[1764, 672], [672, 260]]  odd=[[20, -52], [-52, 152]]
+Q(sqrt21) Psi=x1y1/s+x2y2, q=eps               I=21     min even=84     min odd=420     Gram even=[[84, 0], [0, 84]]  odd=[[420, -1092], [-1092, 3192]]
+Q(sqrt33) principal, q=3                       I=1      min even=72     min odd=24      Gram even=[[4356, 396], [396, 72]]  odd=[[24, -12], [-12, 204]]
+Q(sqrt33) principal, q=eps                     I=1      min even=72     min odd=24      Gram even=[[4356, -33528], [-33528, 258068]]  odd=[[184, -620], [-620, 2092]]
+Q(sqrt33) Psi=x1y1/s+x2y2, q=eps               I=33     min even=132    min odd=792     Gram even=[[132, 0], [0, 132]]  odd=[[6072, -20460], [-20460, 69036]]
+Q(sqrt21) principal, q=1  [K=F(i)]             I=1      min even=8      min odd=8       Gram even=[[1764, -84], [-84, 8]]  odd=[[8, -4], [-4, 44]]
+ALL FORMULA CROSS-CHECKS PASSED

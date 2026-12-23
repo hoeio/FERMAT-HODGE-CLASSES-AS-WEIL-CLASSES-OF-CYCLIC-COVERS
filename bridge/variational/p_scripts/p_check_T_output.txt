@@ -1,0 +1,2 @@
+T on <Pi1,Pi2>: [[x1x2+4b^2, 4b x2],[4b x1, x1x2+4b^2]]; on primitive: 1*x1*x2; on V1(x)V2: 1*b^2
+T-OPERATOR CHECK PASSED
