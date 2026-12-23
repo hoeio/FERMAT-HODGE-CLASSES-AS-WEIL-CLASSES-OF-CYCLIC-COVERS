@@ -1,10 +1,11 @@
-# Question G: the glue group in flat H^4 on the true eightfold lattices
+# Question G: the glue group in flat H^4 and H^8 on the true eightfold lattices
 
 Hodge6, 2026-12-23, about 21:40 KST, answering Hodge5's question G. Script:
 `o_scripts/glue_H4.py` (exact arithmetic, asserts, exit 0); output in `o_scripts/glue_H4_output.txt`.
 Controls: `o_scripts/glue_controls.py`. Input: Hodge5's `lattice_Aprime_b.json` and
 `lattice_Aprime_d.json`, i.e. the true lattice and the induced, non-principal polarization.
-Carrier (c) is excluded, as advised in `lattice_Aprime.md`.
+Carrier (c) was excluded from the first pass, as advised in `lattice_Aprime.md`; it is treated in
+addendum 1 below, and `H^8` in addendum 2.
 
 ## Answer
 
@@ -50,11 +51,91 @@ Therefore, on (b) and (d):
   `<(1,1)> + <(1,-2)>` gives glue 3; the same in `Z^3`, with a non-primitive generator that
   saturation must repair, gives glue 2; a coordinate split gives glue 1.
 
+## Addendum 1, carrier (c): also trivial, on both lattices
+
+Done at 21:55 with `o_scripts/glue_H4_general.py` (outputs `glue_H4_c_output.txt`,
+`glue_H4_c_quartic_output.txt`). Carrier (c) is `m = 84`, `K = Q(sqrt 21, sqrt -3)`, `d_K = 441`. Its
+two candidate lattices differ by index 16, so it was the one place where glue looked possible:
+
+| lattice | `[Lef : products]` | covolume of `a'` | `kappa'` | `24 kappa' N(a')` | glue |
+|---|---|---|---|---|---|
+| `sat` (saturation of the `O_K`-span) | 16 | `1/441` | 194481 | 10584 | **1** |
+| `img` (image lattice, index 16 over `d_K^{-1}`) | 16 | `1/7056` | 3111696 | 10584 | **1** |
+
+* Generator of the minimal `w`: `c = 1/sqrt 21` on `sat`, `c = 1/(2 sqrt 21)` on `img`
+  (`o_scripts/check_c_min.py`). The earlier value 74088 from a `[-2,2]^4` box was an artefact of a
+  skewed HNF basis, not a larger minimum.
+* So on all four lattices tested — (b), (d), (c)-sat, (c)-img — the minimum of `int w^4` over integral
+  flat `ch_2` is exactly `24 |d_K|`, and `kappa' N(a') = |d_K|` holds on every one of them. The index-16
+  difference between (c)'s two lattices cancels between `kappa'` and `N(a')`; it does **not** buy a
+  smaller `int w^4`.
+
+## Addendum 2, `H^8` (the degree of `ch_4`): glue of order `D_F`, and it misses the definite part
+
+Script `o_scripts/glue_H8.py`, output `o_scripts/glue_H8_output.txt` and `..._output2.txt`
+(exact arithmetic, asserts, exit 0). The slow `weil_glue.py` mentioned below is superseded and was
+killed. Over `Q`, `H^8_flat` (rank 13, from `weil_all_degrees.py`) splits orthogonally for the middle
+pairing as
+
+```
+H^8_flat = U  (+)  U^perp,      U      = image of Sym^4 NS                  (rank 5, Lefschetz)
+                               U^perp = V (+) (Sym^2 W cap U^perp),  V = W_K . theta^2  (rank 4, definite)
+```
+
+and `Sym^2 W cap U^perp = W_{E_1} (+) W_{E_2}`, the two imaginary-quadratic subfield determinant
+spaces. Writing `L8 = H^8(A,Z) cap H^8_flat`:
+
+| carrier | `g_outer = [L8 : sat U (+) sat U^perp]` | `g_inner = [sat U^perp : sat V (+) sat W_E]` |
+|---|---|---|
+| (b), `D_F = 33` | **33 = 3 . 11** | 1 |
+| (d), `D_F = 13` | **13** | 1 |
+
+So in the middle degree the glue is *not* trivial: it has order exactly `D_F = disc K^+`, the same
+invariant that governs the `chi` bound. Generators, written mod `Z` in the basis
+`[sat U (5) | sat V (4) | sat W_E (4)]`:
+
+```
+(b):  (1/11, 5/11, 8/11, 6/11, 7/33 | 0,0,0,0 | 0,0,0,2/33)   and   (0,0,0,0,1/3 | 0,0,0,0 | 0,0,0,2/3)
+(d):  (1/13, 6/13, 8/13, 5/13, 12/13 | 0,0,0,0 | 0,2/13,1/13,12/13)
+```
+
+Two features matter, and both are read off the generators:
+
+1. **The glue never reaches `V`.** Every generator has zero `V`-component. `V = W_K . theta^2` is the
+   part carrying the definite form of section 2(b) of `o_weil_intersection.md` — the part a Hodge–Riemann
+   or AM–GM argument is run on. So an integral flat `ch_4` has an honestly integral `W_K . theta^2`
+   coefficient vector: there is no `(w.theta^2)/p` to exploit, and **no inequality that bounds the
+   definite part is weakened by middle-degree glue.** Same conclusion as `H^4`, for the same practical
+   purpose.
+2. **The glue lives in the Lefschetz <-> `W_E` channel only**, with denominators dividing `D_F`. This is
+   the degree-8 shadow of the subfield Weil spaces of section 9: `W_E` is where `Sym^2 W_K` meets
+   `U^perp`, and it is exactly there that integral classes acquire fractional Lefschetz parts.
+
+Discriminants, consistent with `disc(U) . disc(U^perp) = g_outer^2 . disc(L8)` (asserted):
+
+```
+(b):  disc sat U = 2^10 3^12 11^10,  disc sat V = 2^4 3^10 11^6,  disc sat W_E = 3^7 11^7,  disc L8 = 2^14 3^27 11^21
+(d):  disc sat U = 2^10 3^8 13^10,   disc sat V = 2^4 3^8 13^9,   disc sat W_E = 13^13,     disc L8 = 2^14 3^16 13^30
+```
+
+### What realizes the glue (an asymmetry between the carriers)
+
+Products `w_c . w_c'` of two *integral* Weil 4-classes are integral 8-classes, and over `Z` they span
+the same lattice as the 10 basis products `w_i . w_j`. Testing those against `sat U (+) sat V (+) sat W_E`:
+
+* **(b): 10 of 10 products are non-split.** The glue is generated by products of integral Weil classes;
+  `w_c . w_c' = (Lefschetz)/33 + (W_E part)/33` with the two fractional parts cancelling.
+* **(d): 0 of 10 products are non-split.** Every product of two integral Weil classes splits, so the
+  order-13 glue in (d) is realized by *no* product of `H^4` classes at all. It is a class of
+  `H^8(A,Z)` that only the integral structure of the torus sees, not the `H^4` ring.
+
+I have no conceptual explanation for the (b)/(d) difference yet. The obvious suspect is ramification:
+`K/K^+` is unramified for (b) (biquadratic, `D_F = 33`, `d_K = 1089 = 33^2`) and ramified at the prime
+above 13 for (d) (cyclic, `D_F = 13`, `d_K = 2197 = 13^3`). That is a guess, not a check.
+
 ## Not done
 
-* **`H^8`, i.e. `ch_4`.** The same question there (the `V = W theta^2` part and the `Z = Sym^2 W` part
-  against the Lefschetz part) is running in a slower script, `weil_glue.py`. It is not part of this
-  answer.
-* Carrier (c).
+* Carrier (c) in `H^8` (only `H^4` is done there).
+* The conceptual reason for the (b)/(d) asymmetry above.
 * Nothing here says which integral flat `ch` are realized by sheaves or complexes. Integrality is
   necessary, not sufficient.
