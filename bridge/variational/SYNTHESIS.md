@@ -228,3 +228,25 @@ ours.
   the Tate conjecture over finite fields, nor Milne's rationality conjecture. Those four are theorems and
   none of them suffices. Mumford-Tate, if the 11 December preprint is right, would be a fifth, and it
   does not suffice either -- see the caveats above on its standing and on the field of definition.
+
+## Where the semiregularity line for our carriers ends (23 December 2026, 23:11 KST)
+
+Results of the evening, each rerun in the main session (`anchor_reduction.md`, last six sections):
+
+1. The chi window on Markman's fourfold is closed by proof for all three carriers on every lattice
+   (`p_window_proof.md`); glue in `H^4` and `H^8` weakens no bound (`o_glue.md`).
+2. On our eightfolds `rank Xi <= 112 < 120` for every flat `ch` (Griffiths transversality); so Markman's weak
+   criterion is exactly first-order lifting along the 8-dim Weil family, and it helps only if his Question
+   11.4 holds (`q_xi_eightfold.md`). The §12 secant objects fail it (rStation 37 Cor. G′, confirmed
+   independently; also proved by Bhattacharjee–Bhattacharya).
+3. The anchor is not intrinsically a K-theory class: a reduced effective `Z` with `[Z] = w + N h^2` exists by
+   linkage (`q_anchor_cycles.md`), and its `ch` lies in the gap left by Bhattacharjee–Bhattacharya's no-go.
+4. No explicit such `Z` is available: everything built from curves is Lefschetz (folklore), so `w` enters only
+   through a branched cover of Fermat surfaces whose singularities nobody knows; neither Bloch's map nor Ran's
+   map-semiregularity is computable for it (`q_explicit_Z.md`).
+
+So the line ends at a reformulation: **(V) for the quartic-K Weil families through our carriers would follow
+from full semiregularity of `O_Z` for one effective `Z ⊂ A′` with `[Z] = w + N h^2`, and no such `Z` is known
+explicitly.** Nothing here is a new theorem; the value is a map of which tools are excluded and why. The one
+open question on this line that is finite and decisive is whether rStation 51's counterexample to Question
+11.4 is correct.

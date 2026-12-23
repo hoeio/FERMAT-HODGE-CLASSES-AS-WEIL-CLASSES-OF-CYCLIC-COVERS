@@ -26,3 +26,25 @@ for m, (a, terms) in DATA.items():
     assert red(m, [(1, a)]) == red(m, terms) == red(m, pos)
     print(m, "identity and all-plus form hold:", [t for _, t in pos])
 print("ALL ASSERTIONS PASS")
+
+
+# Which surface characters are of the two standard explicit types?
+#   cubic (3 | m, k = m/3):  {a, a+k, a+2k, -3a}      quadratic (2 | m, h = m/2): {a, h, a+h, -2a}
+def types(m, b):
+    S, out = sorted(x % m for x in b), []
+    for a in range(1, m):
+        if m % 3 == 0 and sorted([a, (a + m // 3) % m, (a + 2 * m // 3) % m, (-3 * a) % m]) == S:
+            out.append(f"cubic a={a}")
+        if m % 2 == 0 and sorted([a, m // 2, (a + m // 2) % m, (-2 * a) % m]) == S:
+            out.append(f"quadratic a={a}")
+    return out or ["neither"]
+
+
+TYPES = {}
+for m, (a, terms) in DATA.items():
+    pos = [tuple((-x) % m for x in t) if s < 0 else t for s, t in terms]
+    TYPES[m] = [types(m, t) for t in pos]
+    for t, ty in zip(pos, TYPES[m]):
+        print(f"  m={m} {t}: {ty}")
+assert all(ty != ["neither"] and ty[0].startswith("cubic") for ty in TYPES[39])
+print("ALL ASSERTIONS PASS (types)")

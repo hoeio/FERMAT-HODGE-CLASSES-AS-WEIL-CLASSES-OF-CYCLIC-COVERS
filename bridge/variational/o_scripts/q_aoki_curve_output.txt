@@ -1,0 +1,2 @@
+m = 39: D_eta lies on the Fermat surface (exact identity); 13 curves D_eta, one per eta with eta^13 = -3
+ALL ASSERTIONS PASS

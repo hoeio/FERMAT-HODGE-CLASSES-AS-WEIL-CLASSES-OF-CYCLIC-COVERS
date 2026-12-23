@@ -2,3 +2,14 @@
 84 identity and all-plus form hold: [(1, 42, 43, 82), (2, 25, 67, 74), (79, 42, 37, 10)]
 39 identity and all-plus form hold: [(1, 14, 27, 36), (3, 16, 29, 30), (35, 22, 12, 9)]
 ALL ASSERTIONS PASS
+  m=66 (1, 25, 44, 62): ['neither']
+  m=66 (64, 33, 31, 4): ['quadratic a=31', 'quadratic a=64']
+  m=66 (2, 37, 44, 49): ['neither']
+  m=66 (55, 33, 22, 22): ['quadratic a=22', 'quadratic a=55']
+  m=84 (1, 42, 43, 82): ['quadratic a=1', 'quadratic a=43']
+  m=84 (2, 25, 67, 74): ['neither']
+  m=84 (79, 42, 37, 10): ['quadratic a=37', 'quadratic a=79']
+  m=39 (1, 14, 27, 36): ['cubic a=1', 'cubic a=14', 'cubic a=27']
+  m=39 (3, 16, 29, 30): ['cubic a=3', 'cubic a=16', 'cubic a=29']
+  m=39 (35, 22, 12, 9): ['cubic a=9', 'cubic a=22', 'cubic a=35']
+ALL ASSERTIONS PASS (types)
