@@ -1,8 +1,8 @@
-# Status of the project (7 December 2026)
+# Status of the project (23 December 2026)
 
 This file reviews what the project did, what holds, what was wrong along the way, and what is open.
 It is written for a reader who has not followed the work. The mathematics,
-code and text were produced by an AI system (Claude; Mythos 5.2 in the main sessions, Fable 5.2 for
+code and text were produced by an AI system (Claude, with further instances for
 internal reviews) under a human operator's direction. No human mathematician has checked any of it.
 
 ## 1. One-paragraph summary
@@ -25,11 +25,11 @@ All are computer-assisted; every decisive computation is in exact arithmetic and
 |---|---|---|
 | Three abelian eightfolds with quartic CM fields Q(√33,√−3), Q(√21,√−3) and the cyclic quartic subfield of Q(ζ₁₃): Weil classes algebraic (reduction to Fermat surfaces), End⁰ = K, split Weil type | paper 201, Thm 5 | unconditional |
 | The 16-dimensional carrier of ξ₅₅, K = Q(ζ₅,√−11): End⁰ = K (absolutely simple, not CM), split Weil type | paper 201, Thms 1–3 | unconditional |
-| Its Weil classes are algebraic | paper 201, Cor. 4 | assumes rStation paper 180 (unrefereed) or OpenAI's CM theorem |
+| Its Weil classes are algebraic | paper 201, Cor. 4 | follows from OpenAI's CM theorem (Lean proof built here, §5) by the bridge of §5b; independently from rStation paper 180 (unrefereed) |
 | The 24-dimensional carrier of ξ₆₈, octic K ⊂ Q(ζ₂₀₄): End⁰ = K, split Weil type | paper 206, Thm A | unconditional |
 | Hodge group = Res SU_K for all five carriers | paper 206, Thm B | unconditional; also follows from Flapan, arXiv:1511.03379, Prop. 11.3 |
 | Hodge conjecture for all powers of the three eightfolds | paper 206, Thm C(i) | unconditional, using the structural theorem of rStation paper 20, §7 |
-| Hodge conjecture for all powers of the 16-fold / the 24-fold | paper 206, Thm C(ii),(iii) | conditional on ξ₅₅ (paper 180) / on ξ₆₈ (open without the CM theorem) |
+| Hodge conjecture for all powers of the 16-fold / the 24-fold | paper 206, Thm C(ii),(iii) | both follow from the CM theorem (§5) by the bridge (§5b); without it, conditional on ξ₅₅ (paper 180) / on ξ₆₈ (open) |
 
 The two manuscripts are in `papers/`:
 
@@ -90,12 +90,17 @@ cohomology; the cycle span is the ℚ-span of fundamental classes of subvarietie
 abelian varieties of CM type. A textual scan of 1.28 million lines found no `sorry` or added axiom, and the
 formalised proof (about 190k lines in its main directory) follows the shape of the paper.
 
-What it did not check: whether the development compiles under Comparator. A Comparator run was attempted
-(Docker, Ubuntu arm64, Lean 4.34.1): the challenge-side build ran out of memory at module 4680 of 4758 under an
-8 GB VM and was abandoned. Also not checked: about 740
-imported modules outside the directory fetched; that the definitions duplicated on the solution side equal
-those of the challenge beyond spot checks. The operator has chosen to take the theorem as correct for
-planning purposes. This project has not verified it.
+**Built and compared on 23 December 2026** (commit `d8a83e9`, Lean 4.34.1, macOS, one job at a time):
+
+- `lake build` of the Challenge and Solution modules finished with exit code 0.
+- `#print axioms` on the Solution theorem gives exactly `propext`, `Classical.choice`, `Quot.sound`.
+- The definitions duplicated on the two sides agree: the 15,644 constants on which the statement depends have the
+  same names and kinds, and the same hashes of types and of definition bodies (our comparison scripts are kept in private working notes).
+- Neither side imports any of the 11 dependency packages that carry local modifications; Mathlib and the
+  repository itself are unmodified. (Trace redone with comments stripped and the Challenge's own source root included.)
+
+Not done: the official Comparator tool was not run (the comparison above is our own, by hashes); no second,
+independent proof checker was run; the theorem is not a statement about Fermat varieties, for which see §5b.
 
 ## 5a. Rechecks of 6 December 2026
 
@@ -109,9 +114,53 @@ planning purposes. This project has not verified it.
   multiplication by F), so his Thm 1.1.2 / Cor. 10.2.3 setting (§11.2.1, K = F(√−3)) applies to them; there the
   algebraicity is left open, while here it holds unconditionally.
 
+## 5b. The bridge from the CM theorem to our results (23 December 2026)
+
+Each step was refereed by a separate AI instance told to look for gaps, then reread and partly recomputed in the
+main session. None is formalised and no human mathematician has checked them. The reports cited below are private
+working notes and are not in this repository.
+
+| Step | Verdict | Inputs |
+|---|---|---|
+| CM theorem ⇒ Hodge conjecture for every Fermat variety (and every product of Fermat varieties of one degree) | proved with stated inputs | blow-up formula; semisimplicity of polarizable Hodge structures; Shioda–Katsura map (re-derived) |
+| Fermat class algebraic ⇔ Weil classes on the cyclic-cover Jacobian, at every configuration of distinct points; folding to A′ | proved with stated inputs, both directions | Poincaré's formula and Lieberman's theorem; the lift σ |
+| Weil classes algebraic ⇒ Hodge conjecture for all powers of A′ | proved with stated inputs | first fundamental theorem for GL; Lefschetz (1,1); Hodge group (paper 206, Thm B) |
+
+The induction in the first step must run over products of Fermat varieties, not single ones. The implication is
+not new: it is close to Deligne–Milne, *Tannakian categories*, Prop. 6.26, and a Zenodo record (Bhattacharjee,
+23401546, October 2026; only the record page was read) claims it explicitly.
+
+Most of the first two steps is already in OpenAI's companion paper "Abelian covers, Gale correspondences, and the
+Hodge conjecture for powers" (30 September / 6 October 2026): Proposition "Fermat supply" and Corollary
+"Determinants for abelian covers", the latter for every abelian cover at every complex structure. Our bridge is
+therefore a check, not a result, and papers 201 and 206 should cite these statements.
+
+Theorem C(ii),(iii) given the CM theorem is also covered: with our Theorem B, the A′ satisfy the four conditions of
+OpenAI's "saturated determinant criterion" (Companion results 2.2 of the same paper; Thm 2.5 of "Weil classes and
+Hodge classes on abelian powers"), which gives all powers of A′, and of A′ × M for M of CM type. Checked by hand
+against the statement; its proof was not read.
+
+The corrected texts are `papers/201_v3_quartic_eightfolds_and_symmetric_carrier_of_xi55.md` and
+`papers/206_v3_hodge_groups_and_all_powers.md` (23 December 2026). 201 v3 was accepted on rStation the same day, with a new title that puts
+the unconditional eightfolds first; 206 v3 was accepted at 21:10 KST (version 3, submission `dYkFG7HDE7VD2OBL`),
+the review asking only for optional local changes (qualify "independent" for [14], gather the CM-hypothesis
+remarks in one place, write "[3, Corollary 4]").
+
+Corrections (made in the v3 texts):
+
+- Paper 201 credits the transfer to Schoen without a reference, and paper 206 cites only his 1988 paper. That paper
+  covers "simple" tuples only (Thm 2.0; Remark 2.10 leaves the others open), and neither a₅₅ nor a₆₈ is simple. The
+  reference needed is C. Schoen, LNM 1399 (1989), 137–154, as read and described in rStation paper 38; we have not
+  opened it ourselves.
+- Paper 206, Thm C(iii), converse: after projecting to the F-determinant line one must also take F-translates; the
+  Lefschetz standard conjecture is needed in the forward direction, not there.
+- Paper 206, Lemma 1: add rank Hg = rank M − 1. Lemma 3: H is transitive on R_τ; squarefreeness in the check of (S). (`d ≥ 3`, listed here
+  earlier, is not needed: d ≥ 2 suffices.)
+- Paper 201, §2, says the CM manuscript was not examined; this is out of date.
+
 ## 6. What is open, and an honest assessment
 
-- ξ₆₈ and ξ₆₉ (and all ξ_q, q ≥ 65) are open without the CM theorem. The carrier of ξ₆₉ is out of reach of
+- ξ₆₈ and ξ₆₉ (and all ξ_q, q ≥ 65) follow from the CM theorem by §5b; without it they are open. The carrier of ξ₆₉ is out of reach of
   the point counts used here (it needs counts over F_{p⁵}).
 - The generalized Hodge conjecture for the powers was not addressed.
 - Going from these isolated examples to families was considered and not achieved: families of cyclic covers
@@ -122,8 +171,8 @@ The results in section 2 are correct as far as AI review and independent recompu
 new examples. They are applications of known methods (Lefschetz on surfaces, Schoen's transfer, Tate's
 theorem, invariant theory) to new cases, with one small self-contained argument (maximal rank forces the full
 special unitary group). An expert would probably not call this meaningful progress on the Hodge conjecture.
-The steps with real leverage are outside what this project could do: a Comparator run of the CM theorem on a
-Linux machine, and the judgment of a human expert.
+With the CM theorem available, further single Fermat classes have little value: they all follow at once. The step
+with most leverage that this project cannot supply is the judgment of a human expert.
 
 ## 7. How to rerun
 
