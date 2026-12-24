@@ -1,0 +1,7 @@
+identities: [d,K] = 0, K^2 + [d,K2] = 0, [d,K_a] = -4p F0F1 on 40 random monomials; K^2 != 0 without K2; K Leibniz on Q (1s)
+kappa_s: O_1 = K Q has 720 monomials, D_0 O_1 = 0 (1s)
+kappa_s: D_0 Q_1 = -O_1 exactly, endpoint-regular; Q_1 540 monomials (1s)
+kappa_a: closed O_1 with curvature sign 1 (2s)
+kappa_a (control): NO first lift (inconsistent equation; 12900 equations, 100 unknowns)
+ALL ASSERTIONS PASS (787s)
+exit 0

@@ -1,0 +1,13 @@
+u = (B,0,pi) kills ch(F_1) and ch(V): PASS (B = 15 y1 y2; doubling B fails)
+u* = +1 u  -> {('xi', 'x1', 'x*2'): '1', ('xi', 'y*1', 'y2'): '-15', ('xi', 'x2', 'x*1'): '-1', ('xi', 'y*2', 'y1'): '15', ('b', 'y1', 'y2'): '15', ('b', 'x*1', 'x*2'): '1', ('pi', 'x1', 'x2'): '2', ('pi', 'y*1', 'y*2'): '30'}
+u* = -1 u  -> {('xi', 'x1', 'x*2'): '-1', ('xi', 'y*1', 'y2'): '-15', ('xi', 'x2', 'x*1'): '1', ('xi', 'y*2', 'y1'): '15', ('b', 'y1', 'y2'): '15', ('b', 'x*1', 'x*2'): '-1'}
+u + u* -> (b, xi, 0), xi != 0, checked on 12 further random forms of all parities: PASS
+   N = {'x1': {'x*2': '-1'}, 'y*1': {'y2': '-15'}, 'x2': {'x*1': '1'}, 'y*2': {'y1': '15'}}
+N Lambda = 0 for Lambda = 15 theta + theta^ (14 and -15 fail): PASS
+eta^2 = -15 and eta N = N eta: PASS
+N=4: rank G = 120 = 120N^2-1800; (b,xi,0) kills ch(G); xi kills kappa(G) but not ch(G); b'=0; HH^2-rank on ch(Q), ch(G), kappa(G) = 70, 70, 70; dim{xi in H^1(T): xi.kappa=0} = 23
+N=5: rank G = 1200 = 120N^2-1800; (b,xi,0) kills ch(G); xi kills kappa(G) but not ch(G); b'=0; HH^2-rank on ch(Q), ch(G), kappa(G) = 70, 70, 70; dim{xi in H^1(T): xi.kappa=0} = 23
+N=7: rank G = 4080 = 120N^2-1800; (b,xi,0) kills ch(G); xi kills kappa(G) but not ch(G); b'=0; HH^2-rank on ch(Q), ch(G), kappa(G) = 70, 70, 70; dim{xi in H^1(T): xi.kappa=0} = 23
+rank 70 = 12 + 8*6 + 10, the Kuenneth count of Section 6.6: PASS
+Hilbert functions of (17), (19); v^2 = 120, moduli 122, fixed determinant 120 > 4: PASS
+ALL ASSERTIONS PASS

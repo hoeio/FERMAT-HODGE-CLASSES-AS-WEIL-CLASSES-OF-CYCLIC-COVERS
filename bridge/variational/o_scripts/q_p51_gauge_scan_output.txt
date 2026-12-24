@@ -1,0 +1,7 @@
+u: Q_1 80001 monomials, D_0 Q_1 = -O_1 (98s)
+entry (0, 0) n01=-3 x23=0: Delta 18 monomials; P_D dO_2 20 monomials; cocycle True; rank 1818 -> 1819; Psi = 0 (115s)
+Traceback (most recent call last):
+  File "q_p51_gauge.py", line 122, in <module>
+    assert coc and rk == r0 and ps == 0, "RED FLAG: gauge-equivalent first lift changes the second-order class"
+AssertionError: RED FLAG: gauge-equivalent first lift changes the second-order class
+exit 1

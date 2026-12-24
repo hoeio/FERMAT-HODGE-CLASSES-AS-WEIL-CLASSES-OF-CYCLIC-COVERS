@@ -1,0 +1,7 @@
+weights -5 -> -3: (a), (b), (c), (d) hold in all form degrees
+weights -3 -> 1: (a), (b), (c), (d) hold in all form degrees
+weights 1 -> -1: (a), (b), (c), (d) hold in all form degrees
+weights -1 -> -1: (a), (b), (c), (d) hold in all form degrees
+control: changing the coefficient m_t - m_s in d_2 by 1 breaks (c) in 20 cases
+(e) change of the second-order ambient coefficient: action, Leibniz rule, curvature shift hold (wrong sign fails)
+ALL ASSERTIONS PASS

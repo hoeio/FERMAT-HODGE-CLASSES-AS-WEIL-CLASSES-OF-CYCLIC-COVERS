@@ -1,0 +1,6 @@
+curvature diag(m^2+15)F1F2: sigma-odd (32 monomials)
+d1(Q): sigma-odd (480 monomials)
+mu1(Q,Q): sigma-odd (440 monomials)
+O1: sigma-odd (952 monomials)
+control: (F1 D2 + F2 D1) Q is sigma-even, not odd
+ALL ASSERTIONS PASS

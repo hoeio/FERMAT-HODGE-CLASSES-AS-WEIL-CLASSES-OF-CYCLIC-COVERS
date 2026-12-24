@@ -161,7 +161,15 @@ Corrections (made in the v3 texts):
 
 - ξ₆₈ and ξ₆₉ (and all ξ_q, q ≥ 65) follow from the CM theorem by §5b; without it they are open. The carrier of ξ₆₉ is out of reach of
   the point counts used here (it needs counts over F_{p⁵}).
-- The generalized Hodge conjecture for the powers was not addressed.
+- The generalized Hodge conjecture for all powers of the five carriers follows from Abdulali's theorem; the hypotheses
+  match, but for K of degree 4 or 8 the published proof is a short sketch (`bridge/variational/abdulali.md`).
+- The variational/semiregularity route (Markman's programme) for our eightfolds was examined on 23-24 December
+  (`bridge/variational/SYNTHESIS.md`, last section). It ends at a reformulation: the variational Hodge conjecture for
+  the quartic-CM Weil families through them would follow from full semiregularity of one effective subscheme Z
+  with [Z] = w + N h², and no such Z is known explicitly. Markman's weak criterion (Question 11.4) would help, but
+  rStation paper 51 claims a negative answer to it. The arithmetic of that paper was re-implemented here and
+  holds at two curves; its comparison of a curved model with genuine deformations was checked by hand arguments and
+  local models only (`bridge/variational/q_paper51.md`, with an unfinished draft in `p51_comparison_note.tex`).
 - Going from these isolated examples to families was considered and not achieved: families of cyclic covers
   are too small to dominate a Weil locus (Schoen's dimension count); density of CM points gives nothing
   without a uniform bound on the degrees of cycles; the compressed carriers for a fixed field are finite in number.

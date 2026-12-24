@@ -523,3 +523,101 @@ Hodge on the 8-dim polarized family only, which is the case Bhattacharjee–Bhat
 leaves open. For such `ch`, `rank Xi = 112` (the maximum, no bivector kernel), so the node lemma is silent
 and the weak criterion is first-order lifting of `O_Z` along the family. Bloch's form of semiregularity is
 back on the table, for a subscheme nobody has written down.
+
+## rStation 51 (claimed counterexample to Question 11.4): independent checks so far
+
+*23 December 2026, 23:55 KST.* Hodge6, own code (`o_scripts/q_p51_curvature.py`, `q_p51_hm.py`,
+`q_p51_firstlift.py`), all rerun here, exit 0:
+- curvature formula (10), `A^2 = L_{t(m^2+15)F1F2} + R_{tB_T} mod t^3`, is a structural identity (controls: 14 in
+  place of 15 fails; dropping `V` fails);
+- the Horrocks-Mumford monad rebuilt: `qp = 0`, `d^2 = 0`, `(rk, c1, c2) = (2, 5, 10)`;
+- the first-order lift along `u = (B, 0, pi)` exists in an independently written Thom-Whitney model at
+  `(g2, g3) = (4, 1)`: `D_0 Q_1 + O_1 = 0` exactly with the paper's 13 coefficients; sizes (132 entries, 952
+  monomials; 859 entries, 80,001 monomials) match the paper; changing one coefficient breaks it.
+So the first-order half of the counterexample is confirmed independently. The decisive half, no second-order
+lift, is being reproduced by running the paper's own supplement (user approved; safety read clean), which
+is reproduction, not independent verification. The conceptual steps (§2 independence of the first lift; §5
+TW model vs Lowen's categorical deformations) are untested by any code.
+*00:27 KST, 24 December, interim (Hodge6, `q_paper51.md` §2(iii)).* The weak equality for `F` (rStation 50 §§2-4)
+was re-derived step by step by Hodge6: on the 10 polarized directions `F` deforms (sections lift, base-point-free
+is open), so `kappa⌟At(F) = 0`; on the 6 bivector directions `det F = O`, rank 2, so `At(F)^2 = ch_2·id = -15 theta^2 id`
+by `sl_2` Cayley-Hamilton (I checked this step: for `M ∈ sl_2`, `M^2 = ½ tr(M^2) id`), and Huang's
+`ev = B·I + kappa⌟At + ½ pi⌟At^2` vanishes for `B = (15/2) pi⌟theta^2`. Peer's confidence: 92%, the residual being
+conventions in Huang's Theorems A and B. §§6-7 read in full, no gap found (75%); the weakest link remains §5,
+the TW model against Lowen's categorical deformations (60%). An independent second-order recomputation in
+Hodge6's own code is running, about 1.5 h to go.
+*01:58 KST.* Second order (Hodge6, `o_scripts/q_p51_second.py`, own TW model and HM complex, no supplement code
+imported; 6867 s, peak ~2.7 GB): `P_D O_2` at `(g2,g3) = (4,1)` is identical to the paper's reference file (80
+entries, 2705 monomials, compared mod 2^61-1), and the pairing `Psi = 40`. Not yet independent: that `Psi`
+annihilates the boundary space (rank 1818 of 2215 columns), which is what makes 40 a non-zero CLASS; Hodge6
+is checking that next. Not rerun by me yet: deferred because system memory was at ~27% free with other
+projects' processes resident; to be rerun after Hodge6's check.
+*02:08 KST.* Boundary annihilation, independently (Hodge6, `o_scripts/q_p51_boundary.py`, own harmonic
+representatives and contraction; rerun here, exit 0, 9 s): degree-0..3 dimensions 354/2215/2880/1000 as in the
+paper, `D_P^2 = 0`, `rank D_P^1 = 1818`, `H^2 = 62`, `Psi = 0` on every boundary column, `Psi(P_D O_2) = 40`;
+controls fire (raising any of the 7 phi-weights breaks annihilation; adding a basis element breaks the cocycle).
+I checked `3(-4) + 141/4 + 67/4 = 40` and `H^2 = 2880 - 1000 - 1818 = 62`. `D_P` has no `g`-derivative, so
+annihilation holds for every curve. The script reads `P_D O_2` from the paper's file; its equality with Hodge6's
+own `O_2` is `q_p51_second.py`, which I am rerunning now. **Arithmetic status of rStation 51 at (4,1): first and
+second order and the class being non-zero are all independently recomputed.** What remains is conceptual
+(§2 lift-independence; §5 comparison of the TW model with genuine categorical deformations; the §§6-7
+transport). Peer's estimate: Q11.4 false as printed, ~50%; Hodge6 now tests §5's first assumption (the
+deformation class of the TW model is `(B,0,pi)`) by computation.
+*02:19 KST.* §5(1) tested by computation (Hodge6; `o_scripts/q_p51_curvature_b.py 14`, `q_p51_hkr.py`,
+`q_p51_sigma.py`, all rerun here, exit 0): the first-order Hochschild class of the TW deformation is `(B, 0, pi)`
+componentwise. Bivector part `pi = D1∧D2`; `H^2(O)` part: the model is linear in the gerbe constant, the
+supertrace gives `2(b - 15)[F1F2]`, so only `b = 15`, i.e. `B = (15/2) iota_pi theta^2`, is compatible (`b = 14, 16`
+give `∓2[F1F2]`; I checked the diagonal `2(25+b) - 10(9+b) + 15(1+b) - 5(1+b) = 2b - 30` by hand); `H^1(T)` part
+zero by the factor-swap parity. Untested by computation: the order-`t^2` curved A∞ relations (85%), §5(2) gauge
+(80%), §5(3) curved modules = deformed perfect objects (75%). Peer's totals: §5 ~70%, Q11.4 false as printed
+~55%. Next: a must-pass toy (line bundle on `E^2` that lifts to second order) for §5(3).
+*02:37 KST.* Must-pass test for §5(3) (Hodge6, `o_scripts/q_p51_kappa1.py`, `q_p51_kappa2.py`): along the
+polarized direction `kappa_s`, along which `F` lifts to all orders by rStation 50 §2, the TW model gives a first
+lift (`D_0 Q_1 = -O_1` exactly, 540 monomials) and a zero second-order class. **Weak pass only:** `P_D O_2(kappa_s)`
+is identically 0 as a cochain, so the comparison is not exercised (detection control: the paper's `P_D O_2(u)`
+raises the boundary rank 1818 -> 1819). No direction on `F` other than the `u`'s under test has a large first
+lift, and the objects for which lifting is a theorem all have `Ext^2(G,G)^Gamma = 0`, so they are vacuous. Next:
+an internal gauge test in the actual `u`-problem (`q_p51_gauge.py`): an isomorphic change of first lift must
+leave the class zero; it covers the isomorphic-lift part of §2, not genuinely different lifts.
+*03:04 KST.* Rerun here: `q_p51_ext1.py` (exit 0): `Ext^1_{1,2}(F,F) = 0` (rank 640/640 on the 640 degree-1
+classes of character {1,2}; no `g`-derivative, so every curve), hence first lifts along `u` are unique up to
+gauge. `q_p51_gauge.py bump:12` (exit 0): a gauge with `Delta = D_0 g` of 56 monomials leaves `P_D O_2` unchanged
+(0 entries), and the control fires (rank 1818 -> 1819). Correction to the peer's report: of its three gauges,
+`hcol:0` and `hcol:0,37,99` have `Delta = 0` (0 monomials, saved outputs), so they test nothing; only one
+non-trivial gauge was tested, and the pass is weak (the change of cochain is itself zero). The script exits 1
+when run without an argument (it reads `sys.argv` after imports that append to it).
+*03:24 KST.* (c) of §2 independent (Hodge6, `q_p51_ext1_all.py`; rerun here 03:41, exit 0, 988 s, 87 = 87): `Ext^1(F,F)` has dimension
+87 (79 trivial character, 2 in each of four others), spanned by the 88 tangent cocycles of the
+coefficient/translation/flat family, so every Yoneda square vanishes via Kodaira-Spencer. **Anomaly:** one
+non-trivial gauge (entry (0,0), `Delta` of 18 monomials) gave a pruned `P_D delta O_2` that is a cocycle raising the
+boundary rank 1818 -> 1819 (Psi = 0), although the unpruned `delta O_2` (305,947 monomials) is exactly `D_0`-closed.
+If, as suspected, pruning breaks the chain-map property of `P_D`, then the certificate `Psi(P_D O_2) = 40` (same
+pruning in the paper and in Hodge6's recomputation) also needs a justification of the pruning. **Status: Psi = 40
+holds for the pruned transfer; the validity of pruning under `P_D` is open.**
+*03:45 KST.* Anomaly explained (Hodge6, `q_p51_gauge_kcheck.py`, `q_p51_gauge_primitive.py`; both rerun here 03:47, exit 0: with Z the degree-1 rank is 2216, Reynolds(Z) = 0):
+the gauge `g = x0^-3 x1^-3 y0 y1 u0 u1` is invariant, but `u`, `O_1`, `Q_1` are odd under the factor swap sigma
+(as `q_p51_sigma.py` found), so `Q_1 + D_0 g` leaves the symmetry class of the lift and `P_D delta O_2` is sigma-odd;
+it is exact, `P_D delta O_2 = -D_P Z` with an explicit `Z` of 4 monomials, `R(Z) = 0`. The rank jump came from comparing
+an odd cochain with the invariant (even) boundary span. Completeness: `O_2(u)` is even (quadratic in odd data),
+`D_P` is equivariant, so the even part of `B^2` is `D_P` of the even degree-1 space, which the Reynolds-averaged
+basis of 2215 spans (argument checked by me). **The certificate `Psi = 40` stands; pruning is provably safe.**
+In-sector strong test (sigma-odd gauges) running at Hodge6.
+*03:58 KST.* In-sector strong gauge test (Hodge6, `q_p51_gauge.py odd:a,b`; I reran `odd:-2,-1`, exit 0, 262 s,
+identical output): sigma-odd gauges keep the first lift in its symmetry class; 11 of 12 give a NON-ZERO projected
+change of `P_D O_2` (17-97 monomials), each a cocycle inside the invariant boundary span (rank stays 1818), `Psi = 0`;
+the control fires. So the model's gauge invariance (14) is now tested with non-trivial cochains. Peer's
+confidences (in-model, "independent" = re-implemented by another AI instance, not a human check): §2 92%,
+§5(3) 77%, Theorem 1 ~72%, Q11.4 false as printed ~56%. §5(3)'s comparison of the curved model with genuine
+deformations of Perf remains a reading-only judgment.
+
+### Paper 51: my rerun of the second-order step (24 December 2026, 04:12 KST)
+
+My own rerun of `o_scripts/q_p51_second.py` at (g₂,g₃) = (4,1) started at 02:08. The 2-hour limit on background jobs stopped it at 04:08, before it reached the comparison. I did not restart it around the limit. A partial check by rows does not help: the paper's reference file holds the sum over all rows of Q₁², so one row cannot be compared with it alone. So the line "P_D O₂ at (4,1) = paper's reference (IDENTICAL, 2705 monomials)" rests on Hodge6's single run (6867 s). I have not reproduced it. Every other (4,1) entry in `q_paper51.md` I reran myself.
+
+### Paper 51 on a second curve, (g₂,g₃) = (2,3) (24 December 2026, 05:30 KST)
+
+Hodge6's run of `q_p51_second.py` with `P51_CURVE=2,3` finished at 05:27 (4889 s, exit 0). Its P_D O₂ differs from the (4,1) reference in 2468 monomial coefficients, so the curve really changed, and Ψ(P_D O₂) = 40 again. I checked two things myself:
+- **The boundary side does not depend on the curve.** The HM differential Q (240 monomials) has the same SHA-256 prefix `a4303fa221e5d5d7` for (4,1) and (2,3). The transferred complex D_P is built from Q alone, so its boundaries, H² = 62 and the annihilation of all 2215 boundary columns by Ψ hold for every curve. This explains why my negative control did not fire: the (4,1) reference also passes the (2,3) boundary test, and it should.
+- **My copy of the boundary test**, which reads the cochain from `P51_REF`, reproduces the (4,1) result on the paper's reference (exit 0).
+
+So at (2,3), Ψ = 40 ≠ 0 shows that the class is non-zero, provided the (2,3) cochain is a D_P-cocycle. That one check needs the cochain, which was not saved. I am rerunning the (2,3) step in my own copy, which saves it.

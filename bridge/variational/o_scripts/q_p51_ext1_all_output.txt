@@ -1,0 +1,26 @@
+  character y=0000: deg0 354, deg1 4080, rank D_P^0 353, rank D_P^1 3648 -> Ext^1 79 (30s)
+  character y=0001: deg0 0, deg1 674, rank D_P^0 0, rank D_P^1 672 -> Ext^1 2 (72s)
+  character y=0010: deg0 0, deg1 674, rank D_P^0 0, rank D_P^1 672 -> Ext^1 2 (110s)
+  character y=0011: deg0 0, deg1 640, rank D_P^0 0, rank D_P^1 640 -> Ext^1 0 (174s)
+  character y=0100: deg0 0, deg1 674, rank D_P^0 0, rank D_P^1 672 -> Ext^1 2 (221s)
+  character y=0101: deg0 0, deg1 640, rank D_P^0 0, rank D_P^1 640 -> Ext^1 0 (285s)
+  character y=0110: deg0 0, deg1 640, rank D_P^0 0, rank D_P^1 640 -> Ext^1 0 (345s)
+  character y=0111: deg0 0, deg1 1280, rank D_P^0 0, rank D_P^1 1280 -> Ext^1 0 (435s)
+  character y=1000: deg0 0, deg1 674, rank D_P^0 0, rank D_P^1 672 -> Ext^1 2 (478s)
+  character y=1001: deg0 0, deg1 640, rank D_P^0 0, rank D_P^1 640 -> Ext^1 0 (540s)
+  character y=1010: deg0 0, deg1 640, rank D_P^0 0, rank D_P^1 640 -> Ext^1 0 (601s)
+  character y=1011: deg0 0, deg1 1280, rank D_P^0 0, rank D_P^1 1280 -> Ext^1 0 (692s)
+  character y=1100: deg0 0, deg1 640, rank D_P^0 0, rank D_P^1 640 -> Ext^1 0 (761s)
+  character y=1101: deg0 0, deg1 1280, rank D_P^0 0, rank D_P^1 1280 -> Ext^1 0 (847s)
+  character y=1110: deg0 0, deg1 1280, rank D_P^0 0, rank D_P^1 1280 -> Ext^1 0 (939s)
+  character y=1111: deg0 0, deg1 2560, rank D_P^0 0, rank D_P^1 2560 -> Ext^1 0 (1083s)
+Ext^1 by character: {'0000': 79, '0001': 2, '0010': 2, '0100': 2, '1000': 2}  total 87
+88 tangent cocycles transferred; all D_P-closed (1084s)
+  character 0000: tangents span 79 of Ext^1 = 79
+  character 0001: tangents span 2 of Ext^1 = 2
+  character 0010: tangents span 2 of Ext^1 = 2
+  character 0100: tangents span 2 of Ext^1 = 2
+  character 1000: tangents span 2 of Ext^1 = 2
+tangent span 87 = dim Ext^1 87
+ALL ASSERTIONS PASS: Ext^1(F,F) = 87 with no {1,2} part, spanned by genuine family tangents (so every Yoneda square vanishes) (1084s)
+exit 0

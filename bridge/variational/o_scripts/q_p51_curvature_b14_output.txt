@@ -1,0 +1,6 @@
+[b=14] A^2 = L_{t(m^2+b)F1F2} + R_{tB_T}  mod t^3  on section with degrees [0]
+[b=14] A^2 = L_{t(m^2+b)F1F2} + R_{tB_T}  mod t^3  on section with degrees [1]
+[b=14] A^2 = L_{t(m^2+b)F1F2} + R_{tB_T}  mod t^3  on section with degrees [2]
+controls: constant b-1 = 13 fails; dropping V fails
+ALL ASSERTIONS PASS
+exit 0

@@ -1,0 +1,9 @@
+A^2 = L_{t(m^2+15)F1F2} + R_{tB_T}  mod t^3  on section with degrees [0]
+A^2 = L_{t(m^2+15)F1F2} + R_{tB_T}  mod t^3  on section with degrees [1]
+A^2 = L_{t(m^2+15)F1F2} + R_{tB_T}  mod t^3  on section with degrees [2]
+controls: wrong constant (14) fails; dropping V fails
+ALL ASSERTIONS PASS
+(A) gauge step to (13): PASS; control (old differential, new curvature) fails as it should
+(B) identity (14): PASS on 3 random pairs, right side non-zero each time
+    control: a module with a different gerbe potential is not first-order flat
+ALL ASSERTIONS PASS

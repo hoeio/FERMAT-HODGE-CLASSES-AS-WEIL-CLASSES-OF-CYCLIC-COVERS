@@ -1,0 +1,15 @@
+invariant small-model dims (deg 0..3): {0: 354, 1: 2215, 2: 2880, 3: 1000} (paper: 354, 2215, 2880, 1000)
+  degree 1: 2205 ordinary section classes + 10 top-row classes (paper: 2205 + 10)
+D_P computed on degrees 0,1,2 (5s)
+D_P^2 = 0 on degrees 0 -> 2 and 1 -> 3
+ranks: D_P^0 353, D_P^1 1818 (paper: 1818), D_P^2 1000; dim Z^2 = 1880 (paper: 1880), dim H^2 = 62 (paper: 62); dim H^1 = 44
+Psi on the 2215 boundary columns D_P(basis_1): 0 nonzero
+  phi_(12, 1) alone: nonzero on 0 boundary columns
+  phi_(26, 1) alone: nonzero on 1 boundary columns
+  phi_(18, 0) alone: nonzero on 1 boundary columns
+  top-row (d5) columns: nonzero entries of their images: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+control: Psi with one phi-weight raised by 1 (7 variants): nonzero on [5, 5, 18, 5, 13, 13, 18] boundary columns
+P_D O_2 is a D_P-cocycle; Psi(P_D O_2) = 40 ; single entries phi_(12,1), phi_(26,1), phi_(18,0) = [-4, '141/4', '-67/4']
+control: reference + one random degree-2 basis element is a cocycle: False
+ALL ASSERTIONS PASS (8s)
+exit 0

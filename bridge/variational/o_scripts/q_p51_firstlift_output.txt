@@ -1,0 +1,7 @@
+self-tests: contraction identity, dH = DF, Q^2 = 0  OK
+O_1: 132 entries, 952 monomials, D_0 O_1 = 0  (0s)
+Q_1(0) = I_D(-h O_1): 0 monomials; residual 952 (0s)
+paper's 13-coefficient C in OUR model: Q_1 has 859 entries, 80001 monomials; D_0 Q_1 + O_1 = 0: True; endpoint-regular: True  (77s)
+control: coefficient (1,30,-4,-4) changed 2 -> 1 breaks the equation  (144s)
+ALL ASSERTIONS PASS (first-order equation verified with the paper's coefficients; run --solve for the full ansatz)
+exit 0

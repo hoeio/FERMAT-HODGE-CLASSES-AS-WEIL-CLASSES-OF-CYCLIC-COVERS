@@ -1,0 +1,4 @@
+degree-1 harmonic classes of character {1,2}: 640; (target in 2-block, du) kinds: [(True, 15)]
+rank of D_P on them: 640 / 640 (63s)
+K-invariant first-lift ansatz: rank 100 / 100
+ALL ASSERTIONS PASS: Ext^1_{1,2}(F,F) = 0 (every curve), so first lifts in character {1,2} are unique up to D_0-exact changes

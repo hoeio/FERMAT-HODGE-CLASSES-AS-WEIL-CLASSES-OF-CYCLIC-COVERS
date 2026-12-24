@@ -1,0 +1,11 @@
+Delta monomials 18 ; D0 Delta = 0: True ; new lift solves: True (135s)
+  d1 Delta: 578 monomials; D0 = 0: False
+  mu1(Q,Delta): 1752 monomials; D0 = 0: False
+  mu1(Delta,Q): 0 monomials; D0 = 0: True
+  Q1 Delta: 115956 monomials; D0 = 0: False
+  Delta Q1: 218421 monomials; D0 = 0: False
+  Delta^2: 280 monomials; D0 = 0: True
+full dO_2: 305947 monomials; D_0 dO_2 = 0: True (0 monomials) (457s)
+D0(d1 Delta) + D0(mu1 sum) == 0: False
+D0(d1 Delta + mu1 sum + Q1 Delta + Delta Q1) == 0: True
+exit 0

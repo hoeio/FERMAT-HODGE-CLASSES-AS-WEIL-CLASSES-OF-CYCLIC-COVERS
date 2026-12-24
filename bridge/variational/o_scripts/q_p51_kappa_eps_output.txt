@@ -1,0 +1,19 @@
+13 D_0-closed tangents (0s)
+translation 0: P_D dO_2 0 monomials (1s)
+flat twist 0: P_D dO_2 0 monomials (1s)
+translation 1: P_D dO_2 0 monomials (1s)
+flat twist 1: P_D dO_2 0 monomials (1s)
+translation 2: P_D dO_2 0 monomials (1s)
+flat twist 2: P_D dO_2 0 monomials (1s)
+translation 3: P_D dO_2 0 monomials (1s)
+flat twist 3: P_D dO_2 0 monomials (1s)
+coef a=0 eps=(0, 0, 0, 0): P_D dO_2 0 monomials (1s)
+coef a=1 eps=(1, 0, 0, 0): P_D dO_2 0 monomials (1s)
+coef a=2 eps=(0, 1, 1, 0): P_D dO_2 0 monomials (1s)
+coef a=3 eps=(1, 1, 1, 1): P_D dO_2 0 monomials (1s)
+coef a=4 eps=(0, 0, 1, 1): P_D dO_2 0 monomials (1s)
+    [character 0000: degree-1 dim 4080, boundary rank 3648 (28s)]
+detection control: reference P_D O_2(u) in character 0000 raises rank 3648 -> 3649
+non-zero projected changes: 0 of 13; failures: []
+ALL ASSERTIONS PASS (29s)
+exit 0

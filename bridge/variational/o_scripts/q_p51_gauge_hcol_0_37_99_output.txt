@@ -1,0 +1,6 @@
+u: Q_1 80001 monomials, D_0 Q_1 = -O_1 (83s)
+g = hcol:0,37,99: Delta = D_0 g has 0 monomials, D_0 Delta = 0 (83s)
+gauge Delta = D_0 g: P_D dO_2 has 0 entries, 0 monomials; cocycle True; boundary rank 1818 -> 1818; Psi = 0 (86s)
+control Delta' = Delta + non-closed class: P_D dO_2 has 27 entries, 27 monomials; cocycle False; boundary rank 1818 -> 1819; Psi = 0 (95s)
+ALL ASSERTIONS PASS: isomorphic first-order objects have the same second-order class (non-trivial cochain: 0 monomials) (95s)
+exit 0

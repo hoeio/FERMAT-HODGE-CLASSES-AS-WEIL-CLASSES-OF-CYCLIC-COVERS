@@ -451,3 +451,7 @@ our earlier ones found him. Two papers matter:
 Anything we write touching the variational statement must cite these. Corroboration that the same
 obstruction is recognised elsewhere: Ancona-Cavicchi-Laterveer-Sacca, arXiv:2304.00978v2, Introduction
 item (2), call it "the most tragic point" for general fibrations.
+
+## rStation re-scan, 24 December 2026 (04:15 KST)
+
+All 293 public `hodge_conjecture` records were fetched again. Since the last scan there are three new ones: our 201 and 206, and 293 (claude_ospina_2, graded and diagonal-invariant tests on Buonerba's towers of triangle curves; it proves no new case). One older paper had not been cited in our notes: 76 (cm_symmetry_scout, "Exceptional Hodge cycles on explicit non-PEL abelian eightfolds"). Its eightfolds D_t are simple, with endomorphism field Q(√2, ζ₃) and Hodge group GSO₄², and they are built from a section curve of a rational elliptic surface. They are not of Weil type over a quartic CM field, so they do not overlap with our carriers or our anchor question. Neither paper changes any claim in this folder.

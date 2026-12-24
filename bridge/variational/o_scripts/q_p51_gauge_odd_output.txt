@@ -1,0 +1,39 @@
+u: Q_1 80001 monomials, D_0 Q_1 = -O_1 (29s)
+odd:-3,-2 entry (0, 0): Delta 28 monomials; P_D dO_2 27 monomials; cocycle True; rank 1818 -> 1818; Psi = 0 (36s)
+  control (Delta + non-closed class): cocycle False; rank 1818 -> 1819
+odd:-3,-2 entry (1, 1): Delta 28 monomials; P_D dO_2 19 monomials; cocycle True; rank 1818 -> 1818; Psi = 0 (44s)
+odd:-3,-2 entry (12, 12): Delta 22 monomials; P_D dO_2 0 monomials; cocycle True; rank 1818 -> 1818; Psi = 0 (45s)
+odd:-3,-2 entry (27, 27): Delta 28 monomials; P_D dO_2 21 monomials; cocycle True; rank 1818 -> 1818; Psi = 0 (48s)
+4 non-trivial gauges, all with zero class; 3 with a NON-ZERO exact projected cochain: ['odd:-3,-2 entry (0, 0)', 'odd:-3,-2 entry (1, 1)', 'odd:-3,-2 entry (27, 27)']
+ALL ASSERTIONS PASS (48s)
+exit 0
+u: Q_1 80001 monomials, D_0 Q_1 = -O_1 (16s)
+Traceback (most recent call last):
+  File "q_p51_gauge.py", line 61, in <module>
+    assert M.endpoints_ok(godd, 0)
+AssertionError
+exit 1
+u: Q_1 80001 monomials, D_0 Q_1 = -O_1 (17s)
+Traceback (most recent call last):
+  File "q_p51_gauge.py", line 61, in <module>
+    assert M.endpoints_ok(godd, 0)
+AssertionError
+exit 1
+u: Q_1 80001 monomials, D_0 Q_1 = -O_1 (23s)
+odd:-3,-1 entry (0, 0): Delta 144 monomials; P_D dO_2 17 monomials; cocycle True; rank 1818 -> 1818; Psi = 0 (41s)
+  control (Delta + non-closed class): cocycle False; rank 1818 -> 1819
+odd:-3,-1 entry (1, 1): Delta 144 monomials; P_D dO_2 18 monomials; cocycle True; rank 1818 -> 1818; Psi = 0 (78s)
+odd:-3,-1 entry (12, 12): Delta 112 monomials; P_D dO_2 22 monomials; cocycle True; rank 1818 -> 1818; Psi = 0 (87s)
+odd:-3,-1 entry (27, 27): Delta 144 monomials; P_D dO_2 26 monomials; cocycle True; rank 1818 -> 1818; Psi = 0 (100s)
+4 non-trivial gauges, all with zero class; 4 with a NON-ZERO exact projected cochain: ['odd:-3,-1 entry (0, 0)', 'odd:-3,-1 entry (1, 1)', 'odd:-3,-1 entry (12, 12)', 'odd:-3,-1 entry (27, 27)']
+ALL ASSERTIONS PASS (100s)
+exit 0
+u: Q_1 80001 monomials, D_0 Q_1 = -O_1 (23s)
+odd:-2,-1 entry (0, 0): Delta 112 monomials; P_D dO_2 97 monomials; cocycle True; rank 1818 -> 1818; Psi = 0 (39s)
+  control (Delta + non-closed class): cocycle False; rank 1818 -> 1819
+odd:-2,-1 entry (1, 1): Delta 112 monomials; P_D dO_2 75 monomials; cocycle True; rank 1818 -> 1818; Psi = 0 (74s)
+odd:-2,-1 entry (12, 12): Delta 88 monomials; P_D dO_2 17 monomials; cocycle True; rank 1818 -> 1818; Psi = 0 (82s)
+odd:-2,-1 entry (27, 27): Delta 112 monomials; P_D dO_2 52 monomials; cocycle True; rank 1818 -> 1818; Psi = 0 (94s)
+4 non-trivial gauges, all with zero class; 4 with a NON-ZERO exact projected cochain: ['odd:-2,-1 entry (0, 0)', 'odd:-2,-1 entry (1, 1)', 'odd:-2,-1 entry (12, 12)', 'odd:-2,-1 entry (27, 27)']
+ALL ASSERTIONS PASS (94s)
+exit 0

@@ -1,0 +1,6 @@
+T is alternating; 5 random planes mod 32003: rank T = 2 and h^0(H(-2)|P) = h^0(H(-3)|P) = 0
+Hilbert function (degrees 2,3,..) after 3 random linear cuts: [13, 4, 0] ; after 2 cuts: [21, 25, 25, 25, 25]
+=> affine dim <= 3, i.e. the unstable locus has dim <= 2, codim >= 4 in Gr(3,5): PASS; total length 1 + 7 + 17 = 25
+p=3: 1210 planes, 40 unstable (4.44 p^2); direct h^0 on 1210 planes, 605 of them stable with h^0(H(-2)|P)>0; mismatches 0
+p=7: 140050 planes, 120 unstable (2.45 p^2); direct h^0 on 7086 planes, 1210 of them stable with h^0(H(-2)|P)>0; mismatches 0
+ALL ASSERTIONS PASS

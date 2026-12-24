@@ -1,0 +1,6 @@
+P str d1(Q) = {}
+P str mu1(Q,Q) = {}
+b = 15: [P str O_1] = {}  (F1F2 harmonic rep: {(-1, -1, 0, 0, 3, 0, 0, 0, 0, 3): Fraction(1, 4)} )
+b = 14: [P str O_1] = {(-1, -1, 0, 0, 3, 0, 0, 0, 0, 3): Fraction(-1, 2)}  (F1F2 harmonic rep: {(-1, -1, 0, 0, 3, 0, 0, 0, 0, 3): Fraction(1, 4)} )
+b = 16: [P str O_1] = {(-1, -1, 0, 0, 3, 0, 0, 0, 0, 3): Fraction(1, 2)}  (F1F2 harmonic rep: {(-1, -1, 0, 0, 3, 0, 0, 0, 0, 3): Fraction(1, 4)} )
+ALL ASSERTIONS PASS: H^2(O) part of the class is consistent only with B = (15/2) iota_pi theta^2

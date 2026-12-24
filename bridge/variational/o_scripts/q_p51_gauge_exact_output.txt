@@ -1,0 +1,6 @@
+dO_2 305947 monomials, D0-closed (315s)
+D0 images: {'d1 g': 298, 'Q1 g': 115475, 'g Q1': 218428, 'mu1(Q,g)': 1140, 'mu1(g,Q)': 0, 'Delta g': 280, 'g Delta': 280} (343s)
+unknowns 7, equations 316981
+sample system consistent: True ; solution {'d1 g': '1', 'Q1 g': '1', 'g Q1': '-1', 'mu1(Q,g)': '1', 'mu1(g,Q)': '0', 'Delta g': '1', 'g Delta': '0'}
+FULL CHECK dO_2 + D0(sum c_i Y_i) = 0: True (0 nonzero residual monomials) (350s)
+exit 0

@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\fF}{\mathfrak F}
+\newcommand{\bC}{\mathbf C}
+\newcommand{\db}{\bar\partial}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\sHom}{\mathcal{H}\!\mathit{om}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\At}{\mathrm{At}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dg}[1]{|#1|}
+\title{Second-order lifting of a vector bundle:\\ from a curved Thom--Whitney model to geometric\\ and categorical deformations}
+\author{}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\noindent\fbox{\parbox{0.97\linewidth}{\textbf{Unfinished draft, not a finished proof.} The two sections on abstract
+deformations and on the product have four known gaps that are not repaired in this text. They are listed in
+\texttt{q\_paper51.md}, last sections. Written by an AI system; no human mathematician has checked it.}}
+
+\begin{abstract}
+Paper 51 of the rStation Hodge series (``Weak semiregularity and obstructed bundles in algebraic
+families'', v3) computes a second-order obstruction for a rank-two bundle $F$ on $E^4$ in an algebraic
+curved Thom--Whitney model. Its Section~5 argues that this obstruction is the obstruction to lifting $F$ in
+actual second-order noncommutative, gerby deformations of $X$. We isolate that step and give a complete proof
+of the direction that is needed: a geometric lift would force the computed class to vanish. The computed
+facts about $F$ enter only as four listed inputs. The proof uses one sheaf of resolutions on $X$, and
+it needs neither the converse direction nor lifting of idempotents. In a second part we treat abstract
+second-order deformations of $\mathrm{Perf}(X)$. We show that the lifting problem for an object is governed by a pair of
+dg Lie algebras and is invariant under derived equivalence, and we use this for the passage to $X\times X$ and to
+the ordinary eightfold family.
+\end{abstract}
+
+\section{Statement}
+
+\paragraph{Conventions.} $X=E_1\times\dots\times E_4$ is a product of elliptic curves over $\bC$, with
+invariant vector fields $D_1,\dots,D_4$. We write $R=\bC[t]/t^3$. All algebras are
+graded and signs follow the Koszul rule; $[a,b]=ab-(-1)^{\dg a\dg b}ba$. Fix a constant bivector
+$\pi=\frac12\pi^{ij}D_i\wedge D_j$. For a graded commutative algebra $C$ with commuting derivations
+$D_1,\dots,D_4$ of degree $0$, let $C_2=C[t]/t^3$ with the Moyal product
+\[
+ f\star h=fh+\tfrac t2\pi^{ij}D_if\,D_jh+\tfrac{t^2}8\pi^{ij}\pi^{kl}D_iD_kf\,D_jD_lh .
+\]
+For a constant bivector $\pi_t=\pi+t\pi_2$ the product is defined by the same formula with $\pi_t$, taken
+modulo $t^3$; the new term is $\frac{t^2}2\pi_2^{ij}D_if\,D_jh$.
+
+\begin{definition}\label{def:curved}
+A \emph{curved base} is $(C_2,\star,d',c)$, with $d'$ a degree-one $R$-linear derivation of $\star$ and
+$c\in tC_2^2$ satisfying $d'^2=[c,\,\cdot\,]_\star$ and $d'c=0$. A \emph{module} over it is a locally free graded right
+$C_2$-module $P$ of finite rank with a degree-one map $\nabla$ satisfying
+$\nabla(s\star f)=\nabla s\star f+(-1)^{\dg s}s\star d'f$. Its \emph{relative curvature} is
+\[
+ K_P(s)=\nabla^2s+s\star c .
+\]
+$P$ is \emph{first-order flat} if $K_P\equiv0$ mod $t^2$, and \emph{flat} if $K_P=0$.
+\end{definition}
+
+$K_P$ is right $C_2$-linear, since
+$\nabla^2(s\star f)=\nabla^2s\star f+s\star[c,f]_\star$. If $P$ is first-order flat we write $K_P=t^2O_P$,
+where $O_P$ is an endomorphism of degree two of $P_0=P/tP$. The identity $[\nabla,K_P]=0$ gives
+$[\nabla_0,O_P]=0$. So there is a class $[O_P]\in H^2\End(P_0)$.
+
+\paragraph{The geometric deformations.} Let $\nu=(B_2,W,\pi_2)$, with $B_2$ a constant $(0,2)$-form,
+$W=\sum_jw_jD_j$ with $w_j$ constant $(0,1)$-forms, and $\pi_2$ a constant bivector. These represent all of
+$\HH^2(X)=H^2(\cO)\oplus H^1(T)\oplus H^0(\wedge^2T)$. Let $B_0$ be a constant $(0,2)$-form. On the sheaf of
+$(0,\bullet)$-forms $\cD=\cA^{0,\bullet}_X$ the fields $D_j$ act on coefficients. Put
+\[
+ \cD_\nu=(\cD[t]/t^3,\ \star_{\pi+t\pi_2},\ \db'=\db+t^2W),\qquad
+ \cO_\nu=\ker\bigl(\db':\cD_\nu^0\to\cD_\nu^1\bigr),\qquad B_t=tB_0+t^2B_2 .
+\]
+$\db'$ is a derivation of square zero because $W$ has constant coefficients.
+
+\begin{lemma}\label{lem:Onu}
+$\cO_\nu$ is a sheaf of $R$-flat algebras with $\cO_\nu/t=\cO_X$.
+\end{lemma}
+\begin{proof}
+On a polydisc write $w_j=\db\omega_j$ with $\omega_j$ antiholomorphic. For $f$ holomorphic,
+$f-t^2\sum_j\omega_jD_jf$ is killed by $\db'$. So $\cO_\nu\to\cO_X$ is locally surjective, and
+$f_0+tf_1+t^2f_2\in\cO_\nu$ iff $f_0,f_1$ are holomorphic and $f_2+\sum_j\omega_jD_jf_0$ is. Thus
+$\cO_\nu\cong\cO_X\otimes R$ locally as sheaves of $R$-modules.
+\end{proof}
+
+Choose a cover of $X$ by convex coordinate polydiscs $U_i$. With $\bar z_k$ the antiholomorphic coordinates, choose
+$1$-forms $\beta_i\in tR\otimes\cD^1(U_i)$ with antiholomorphic coefficients and $\db\beta_i=B_t$, and antiholomorphic functions
+$f_{ij}\in t R\otimes\cD^0(U_{ij})$ with $\db f_{ij}=\beta_j-\beta_i$. Then
+$b_{ijk}=f_{ij}+f_{jk}-f_{ik}$ is $\db$-closed and antiholomorphic, hence constant. All these elements are
+killed by every $D_j$, so they are central for $\star$, and $\db'=\db$ on them.
+
+\begin{definition}\label{def:twisted}
+A \emph{twisted $\cO_\nu$-module} is a family of right $\cO_\nu|_{U_i}$-modules $\fF_i$ with isomorphisms
+$\varphi_{ij}:\fF_j\to\fF_i$ on $U_{ij}$ such that
+$\varphi_{ij}\varphi_{jk}\varphi_{ik}^{-1}=e^{-b_{ijk}}$. Since $b\equiv0$ mod $t$, it reduces modulo $t$ to an
+ordinary $\cO_X$-module. A \emph{second-order lift of $F$ along $\nu$} is a perfect complex $\fF$ of twisted
+$\cO_\nu$-modules with an isomorphism $\fF\otimes^L_R\bC\simeq F$ in $D^b(X)$.
+\end{definition}
+
+The first-order part of this deformation is $u=(B_0,0,\pi)$. The sign of $B_0$ relative to $\pi$ is fixed by the convention that the curvature is $-tB_0$, as in paper 51. The gerbe is that of the class of $B_t$ in
+$H^2(X,\cO)\otimes tR$. The coefficient $\nu$ is an arbitrary second-order ambient coefficient.
+
+\paragraph{The algebraic model.} Each $E_i$ has a cover by two affine opens; we use the preimages of the two
+standard charts of $\mathbf P^1$. For a sheaf $G$ on $X$ let $\cT_i(G)$ be the complex of triples
+$(g_0,g_1,\omega)$, with $g_a$ a section of $G$ on the $a$-th open set and $\omega\in\bC[u_i,du_i]\otimes G$ on the
+intersection, such that $\omega|_{u_i=a}=g_a$ for $a=0,1$. On $X^{an}$, ``polynomial in $u_i$'' is imposed locally on $X$. Put
+\[
+ \cA=\Gamma(X_{Zar},\cT_1\cT_2\cT_3\cT_4\,\cO_X),\qquad
+ \cC=\cT_1\cT_2\cT_3\cT_4\,(\cA^{0,\bullet}_X).
+\]
+Both are commutative dg algebras with $D_j$ acting on coefficients, commuting with $d$. Let $B_T\in\cA^2$ be closed, representing the class of
+$B_0$, and let $V=\sum_jV^jD_j$ with $V^j\in\cA^1$ satisfy $[d,V]=-\{B_T,\cdot\}$, where
+$\{a,h\}=\pi^{ij}D_ia\,D_jh$. Then $(\cA_2,\star_\pi,d+t^2V,-tB_T)$ is a curved base.
+
+\paragraph{Inputs.} Let $F$ be a holomorphic vector bundle on $X$, and $E_0$ a finite complex of algebraic vector bundles
+isomorphic to $F$ in $D^b(X)$. Let $p:\Ext^2(F,F)\to T$ be linear. We assume:
+\begin{itemize}
+\item[(I1)] $\cT(E_0)[t]/t^3$ carries the structure of a first-order flat module $E$ over
+ $(\cA_2,\star_\pi,d+t^2V,-tB_T)$ (as a sheaf of locally free modules over the sheaf version of $\cA_2$),
+ reducing to $E_0$ modulo $t$.
+\item[(I2)] $p[O_E]\neq0$.
+\item[(I3)] $p[O_{E^a}]=p[O_E]$ for every closed $a\in\End^1(E_0)$, where $E^a$ has connection $\nabla+t\tilde a$ with $\tilde a$ a right-linear lift of $a$.
+ (Lifts exist: $\cT_i(G)$ is in each degree a sum of push-forwards of $G$ from affine open sets, so the terms of $\cT_1\cdots\cT_4G$ are acyclic on $X_{Zar}$ and the
+ argument of Lemma~\ref{lem:hom}(b) applies. The class does not depend on the lift, by the proof of Lemma~\ref{lem:adjust}.)
+\item[(I4)] $p(\ev_F(\nu))=0$ for all $\nu\in\HH^2(X)$.
+\end{itemize}
+
+\begin{theorem}\label{thm:main}
+Under {\rm(I1)--(I4)}, $F$ has no second-order lift along $\nu$, for any $\nu=(B_2,W,\pi_2)$.
+\end{theorem}
+
+In paper 51, $E_0$ is the Horrocks--Mumford line complex twisted by $L^{-5}$, with terms $2L^{-5}\to10L^{-3}\to15L^{-1}\to5L$.
+The map $p$ is the projection to the part invariant under the sign changes $\Gamma=(C_2)^4$ (and two transpositions). Section~\ref{sec:inputs} says how each
+input is supplied.
+
+\section{The common resolution}
+
+\begin{lemma}\label{lem:res}
+Let $G$ be a holomorphic vector bundle on $X$, or a bounded complex of them. Then $G\to\cC\otimes_{\cO}G$ is a quasi-isomorphism of complexes of
+sheaves, and each $\cC^p\otimes G$ is acyclic for $\Gamma(X,\cdot)$. If $G$ is algebraic, the map
+$\Gamma(X_{Zar},\cT_1\cdots\cT_4G)\to\Gamma(X,\cC\otimes G)$ is a quasi-isomorphism. These maps are compatible with
+products and with the $D_j$ on coefficients.
+\end{lemma}
+\begin{proof}
+For any sheaf $G$ the map $G\to\cT_i(G)$ is a quasi-isomorphism. Work at a point $x$ in the open set $U^0$ of the
+$i$-th cover, and let $V\subset U^0$ be a small neighbourhood. A triple is then $(g_0,g_1,\omega)$ with $g_1$ determined by $\omega|_{u=1}$,
+as $V\cap U^1=V\cap U^{01}$. A closed triple of degree $0$ has $\omega$ constant in $u$ and equal to
+$g_0|_{U^{01}}$, so it is $g_0\in G(V)$. A form $h(u)du$ is $d$ of the triple with $g_0=0$ and
+$\omega=\int_0^uh$. The case $x\in U^1$ is symmetric. If $G$ has its own differential, filter by its degree, which is
+bounded. Hence
+$G\to\cA^{0,\bullet}\otimes G\to\cC\otimes G$ are quasi-isomorphisms. Each
+$\cC^p\otimes G$ is a module over the sheaf of smooth functions on $X$, so it is fine and acyclic.
+
+In the algebraic case the open sets are affine, so $\Gamma(X_{Zar},\cT_1\cdots\cT_4G)$ computes the (hyper)cohomology $H^*(X_{Zar},G)$, being the
+Thom--Whitney form of the \v Cech complex of the product cover. By the first part the target computes $H^*(X^{an},G)$, and the map between them is
+the comparison map. It is an isomorphism by GAGA.
+\end{proof}
+
+From now on, modules over a curved base on $\cC_2$ are \emph{sheaves} of locally free graded right $\cC_2$-modules of
+finite rank on $X^{an}$, with sheaf maps $\nabla$. For two such modules $P,Q$ over the same base,
+$\Hom(P,Q)$ is the graded space of global right-linear maps, with
+\[
+ Dg=\nabla_Qg-(-1)^{\dg g}g\nabla_P .
+\]
+
+\begin{lemma}\label{lem:hom}
+{\rm(a)} $D^2g=K_Qg-gK_P$.
+{\rm(b)} Every $g_0\in\Hom(P_0,Q_0)$ lifts to $\Hom(P,Q)$.
+{\rm(c)} If $P_0=\cC\otimes G$ and $Q_0=\cC\otimes G'$ come from bounded complexes of holomorphic bundles, then
+$H^k\Hom(P_0,Q_0)=\Ext^k_X(G,G')$, compatibly with composition.
+\end{lemma}
+\begin{proof}
+(a) $D^2g=\nabla_Q^2g-g\nabla_P^2$. The terms from $c$ cancel, since $g(s\star c)=g(s)\star c$. (b) The sheaf of
+right-linear maps $\sHom(P,Q)$ is filtered by powers of $t$, with quotients $\sHom_\cC(P_0,Q_0)$. These are
+modules over the smooth functions, hence fine, so global sections are exact on the filtration. (c) is Lemma~\ref{lem:res} for
+$\sHom(G,G')$.
+\end{proof}
+
+Point (a) is where the curvature $c$ disappears. All complexes used below are complexes of maps between modules
+with the \emph{same} $c$. No derived category of a curved algebra is used.
+
+\section{Moving the algebraic model to the geometric base}
+
+\begin{lemma}[gauge]\label{lem:gauge}
+Let $a\in tC_2^1$. If $(P,\nabla)$ is a module over $(C_2,\star,d',c)$, then
+$\nabla^as=\nabla s-(-1)^{\dg s}s\star a$ makes $P$ a module over $(C_2,\star,d'+[a,\cdot]_\star,\;c+d'a+a\star a)$,
+with the same relative curvature.
+\end{lemma}
+\begin{proof}
+The Leibniz rule is immediate, and
+\begin{align*}
+(\nabla^a)^2s&=\nabla\bigl(\nabla s-(-1)^{\dg s}s\star a\bigr)
+ +(-1)^{\dg s}\bigl(\nabla s-(-1)^{\dg s}s\star a\bigr)\star a\\
+ &=\nabla^2s-s\star(d'a+a\star a).\qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}\label{prop:move}
+Let $E$ be as in {\rm(I1)}, or any $E^a$ as in {\rm(I3)}. There is a constant $W^0=\sum w^0_jD_j$, not
+depending on $E$, and a module $E'$ over
+$(\cC_2,\star_\pi,d+t^2W^0,-tB_0)$ with $E'/t=\cC\otimes E_0$ and $[O_{E'}]=[O_E]$ in $\Ext^2(E_0,E_0)$.
+\end{proposition}
+\begin{proof}
+Extend scalars along $\cA\to\Gamma(X,\cC)$. This does not change the class, by Lemma~\ref{lem:res}. By the
+same lemma there is $\alpha\in\Gamma(X,\cC^1)$ with $d\alpha=B_T-B_0$. Apply Lemma~\ref{lem:gauge} with
+$a=t\alpha$. Since $\alpha\alpha=0$ and $c=O(t)$, modulo $t^3$ the new curvature is
+$-tB_T+t\,d\alpha=-tB_0$, and the new differential is $d+t^2V'$ with $V'=V+\{\alpha,\cdot\}=\sum_jv_jD_j$. The new
+curvature is killed by all $D_j$, so it is central and the new differential has square zero. This gives $[d,V']=\sum_j(dv_j)D_j=0$. Applying this
+to local coordinates $z_j$ gives $dv_j=0$. By Lemma~\ref{lem:res}, $v_j=w^0_j+d\zeta_j$ with $w^0_j$ a constant
+$(0,1)$-form and $\zeta_j\in\Gamma(X,\cC^0)$.
+
+Let $Z=\sum\zeta_jD_j$. Modulo $t^3$, $\phi=1-t^2Z$ is an automorphism of $(\cC_2,\star)$, and
+$\phi^{-1}(d+t^2V')\phi=d+t^2(V'-[d,Z])=d+t^2W^0$, with $\phi(-tB_0)=-tB_0$. Let $E'$ be the same sheaf with the same
+$\nabla$ and the right action $s\cdot f=s\star\phi(f)$. It is a module over the stated base. Its relative curvature is
+the same operator. Neither step changes $\nabla$ modulo $t$. The choices $\alpha,\zeta_j$ do not involve $E$.
+\end{proof}
+
+\begin{lemma}[change of the second-order ambient coefficient]\label{lem:ambient}
+Let $E'$ be a first-order flat module over $(\cC_2,\star_\pi,d+t^2W^0,-tB_0)$ with $E'/t=\cC\otimes E_0$, and let $\nu=(B_2,W,\pi_2)$. There is a
+first-order flat module $E''$ over
+\[
+ \mathfrak c_\nu=(\cC_2,\star_{\pi+t\pi_2},d+t^2W,-B_t)
+\]
+with the same reduction modulo $t^2$ and $[O_{E''}]-[O_{E'}]\in\ev_{E_0}(\HH^2(X))$.
+\end{lemma}
+\begin{proof}
+Choose covariant derivatives $\nabla_j$ of degree $0$ on $\cC\otimes E_0$ with $\nabla_j(sf)=\nabla_js\,f+s\,D_jf$; they exist by partitions of
+unity on $X$. We fix them once for all $E'$. Scalar forms act on the left by $w\cdot s=(-1)^{\dg w\dg s}s\,w$. Put $A_j=[\nabla_0,\nabla_j]$. This is right-linear of degree one, and $[\nabla_0,A_j]=0$ since
+$\nabla_0^2=0$. It represents, up to sign, the contraction of the Atiyah class of $E_0$ with $D_j$. Write $W-W^0=\sum w_jD_j$. Define
+\[
+ s\star''f=s\star f+\tfrac{t^2}2\pi_2^{ij}\nabla_is\,D_jf,\qquad
+ \nabla''=\nabla+t^2\sum_jw_j\nabla_j-\tfrac{t^2}2\pi_2^{ij}A_i\nabla_j .
+\]
+Associativity at order $t^2$ uses only the Leibniz rule for $\nabla_i$. The last term of $\nabla''$ corrects
+the defect $\frac{t^2}2\pi_2^{ij}A_is\,D_jf$ in the Leibniz rule caused by the new action. For the curvature,
+$[\nabla_0,w_j\nabla_j]=-w_jA_j$ because $dw_j=0$, and
+$[\nabla_0,-\tfrac12\pi_2^{ij}A_i\nabla_j]=\tfrac12\pi_2^{ij}A_iA_j$. Hence
+\[
+ O_{E''}=O_{E'}-B_2-\sum_jw_jA_j+\tfrac12\pi_2^{ij}A_iA_j .
+\]
+The three added terms lie in the images under $\ev_{E_0}$ of $H^2(\cO)$, $H^1(T)$ and $H^0(\wedge^2T)$ respectively. The
+statement concerns only the sum of these images, so sign conventions do not matter.
+\end{proof}
+
+\section{Moving a geometric lift to the same base}
+
+\begin{lemma}\label{lem:perfect}
+A second-order lift $\fF$ of the bundle $F$ has cohomology only in degree $0$, and $H^0(\fF)$ is a twisted
+$\cO_\nu$-module which is locally free and reduces to $F$ modulo $t$.
+\end{lemma}
+\begin{proof}
+The claim is local at a point $x$, where $\fF$ is a bounded complex $M$ of finite free modules over
+$S=\cO_{\nu,x}$ and $M/tM$ has cohomology $F_x\cong\cO_{X,x}^r$ in degree $0$ only. As $S$ is $R$-flat, there are exact sequences
+$0\to M/tM\to M/t^{k+1}M\to M/t^kM\to0$ and $0\to M/t^2M\to M\to M/tM\to0$. By the first, each $M/t^kM$ has cohomology only in degree $0$. By the second,
+$H^0(M)\to F_x$ is onto. Lift a basis of $F_x$ to a chain map $S^r\to M$. It is a quasi-isomorphism modulo $t$, and by induction on $k$, using the first sequence for
+$S^r$ and for $M$, it is one modulo $t^k$ for $k\le3$. So $H^0(M)\cong S^r$, and $H^0(M)/t\cong F_x$.
+The chain map is defined on a neighbourhood of $x$ and is a quasi-isomorphism modulo $t$ there, so the same induction gives local freeness near $x$.
+\end{proof}
+
+\begin{proposition}\label{prop:geom}
+If $F$ has a second-order lift along $\nu$, there is a flat module $P$ over $\mathfrak c_\nu$ with $P/t=\cC\otimes F$.
+\end{proposition}
+\begin{proof}
+Let $(\fF_i,\varphi_{ij})$ be the locally free twisted module of Lemma~\ref{lem:perfect}. On $U_i$ put
+$P_i=\fF_i\otimes_{\cO_\nu}\cD_\nu$ with
+\[
+ \nabla_is=\db's+(-1)^{\dg s}s\star\beta_i ,
+\]
+where $\db'$ acts on the second factor; this is well defined because $\cO_\nu=\ker\db'$. By Lemma~\ref{lem:gauge}
+with $a=-\beta_i$, this is a module over $\cD_\nu$ with curvature $-\db\beta_i=-B_t$ and $K=0$: the element $\beta_i$ is central, and $\beta_i\star\beta_i=\beta_i\wedge\beta_i=0$.
+
+Glue by $\psi_{ij}=\varphi_{ij}\cdot e^{f_{ij}}$. These satisfy
+$\psi_{ij}\psi_{jk}\psi_{ik}^{-1}=e^{-b_{ijk}}e^{f_{ij}+f_{jk}-f_{ik}}=1$. For $s$ of degree $0$,
+\[
+ \nabla_i(\psi_{ij}s)=\psi_{ij}(\db's)+\psi_{ij}(s)\,(\db f_{ij}+\beta_i)=\psi_{ij}(\db's+s\beta_j)=\psi_{ij}\nabla_js .
+\]
+So the $P_i$ glue to a flat module over $(\cD_\nu,-B_t)$ which reduces to $\cD\otimes F$. The inclusion $\cD\subset\cC$, as constants in all
+$u_i$, commutes with $D_j$ and $d$. Extending scalars along it gives $P$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}
+
+\begin{lemma}\label{lem:adjust}
+Let $E,P$ be first-order flat modules over the same curved base, and $g_0:E_0\to P_0$ closed of degree $0$ and invertible up
+to homotopy. There are a closed $a\in\End^1(E_0)$ and a lift $g\in\Hom^0(E^a,P)$ of $g_0$ with $Dg\equiv0$ mod
+$t^2$. Moreover $[O_{E^a}]$ depends only on the class of $a$ in $H^1\End(E_0)$.
+\end{lemma}
+\begin{proof}
+Lift $g_0$ to $g$ by Lemma~\ref{lem:hom}(b), so $Dg\equiv tr_1$ mod $t^2$. By Lemma~\ref{lem:hom}(a),
+$D^2g\equiv0$ mod $t^2$, so $r_1$ is closed. As $g_0$ is a homotopy equivalence, $r_1=g_0a+D_0h$ with $a$ closed.
+Replace $\nabla_E$ by $\nabla_E+t\tilde a$ and $g$ by $g-t\tilde h$. Then
+$Dg\equiv t(r_1-D_0h-g_0a)=0$ mod $t^2$. The new module is first-order flat because $a$ is closed. A different lift
+$\tilde a$ changes $\nabla$ by $t^2\theta$ and $O$ by $D_0\theta$.
+
+For the last claim let $a'=a+D_0h$. Conjugating the connection of $E^a$ by $e^{t\tilde h}$ gives
+$\nabla+t\tilde a+t[\nabla,\tilde h]+t^2(\text{right-linear})$, which differs from the connection of $E^{a'}$ by
+$t^2\theta$ with $\theta$ right-linear. Conjugation does not change $K$ to lowest order, and $\theta$ changes $O$ by
+$D_0\theta$.
+\end{proof}
+
+\begin{lemma}\label{lem:key}
+Let $E,P$ be first-order flat over the same curved base and $g\in\Hom^0(E,P)$ with $Dg=t^2r$. Then
+$D_0r=O_Pg_0-g_0O_E$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:hom}(a) gives $t^2D_0r=D^2g=K_Pg-gK_E=t^2(O_Pg_0-g_0O_E)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Suppose $F$ has a second-order lift along $\nu$, and let $P$ be the flat module of Proposition~\ref{prop:geom}. For
+closed $a\in\End^1(E_0)$ in the algebraic model, let $E''_a$ be the module over $\mathfrak c_\nu$ obtained from $E^a$ by
+Proposition~\ref{prop:move} and Lemma~\ref{lem:ambient}. By (I3) and (I4),
+\begin{equation}\label{eq:nonzero}
+ p[O_{E''_a}]=p[O_{E^a}]=p[O_E]\ne0\qquad\text{for every such }a .
+\end{equation}
+By Lemma~\ref{lem:hom}(c) the isomorphism $E_0\simeq F$ in $D^b(X)$ is represented by a closed
+$g_0\in\Hom^0(\cC\otimes E_0,\cC\otimes F)$ which is invertible up to homotopy. Write $E''_{(0)}$ for $E''_a$ with $a=0$. Apply Lemma~\ref{lem:adjust} to
+$E''_{(0)}$ and $P$. It gives a closed global endomorphism $a$ of $\cC\otimes E_0$ of degree one and
+$g\in\Hom^0((E''_{(0)})^a,P)$ with $Dg=t^2r$. By Lemma~\ref{lem:res}, $a$ is cohomologous to an algebraic $a_0$. The modules
+$(E''_{(0)})^{a_0}$ and $E''_{a_0}$ have the same underlying sheaf and the same action, since $\alpha$, $\zeta_j$ and $\nabla_j$ do not depend on $a$. Their connections agree modulo $t^2$ and satisfy the same Leibniz rule,
+so they differ by $t^2$ times a right-linear map. By Lemma~\ref{lem:adjust},
+$[O_{(E''_{(0)})^a}]=[O_{E''_{a_0}}]$. Now $O_P=0$, so Lemma~\ref{lem:key} gives $g_0\,O_{(E''_{(0)})^a}=-D_0r$. As $g_0$
+is invertible up to homotopy, $[O_{E''_{a_0}}]=0$. This contradicts \eqref{eq:nonzero}.
+\end{proof}
+
+\section{Where the inputs come from}\label{sec:inputs}
+
+\begin{description}
+\item[(I1)] For weight $m$ let $\nabla_i=D_i+mu_i\eta_i$ on $L^m$, $F_i=\eta_idu_i$, $B_T=-15F_1F_2$, and
+$V=15F_1H_2D_1+15H_1F_2D_2$ (paper 51, Section 3). The right action on sections of $L^m$ is the Moyal formula with
+$\nabla_i$ on the left factor. The $\nabla_i$ commute, so it is associative, and $s_0\cdot f$ for a local frame $s_0$ shows that it is
+locally free of rank one. The module $E$ is $\bigoplus L^{m}\otimes\bC^{r_m}$ with connection the sum of the
+line connections and left star multiplication by $Q+tQ_1$. Its relative curvature is $tO_1'+t^2O_2$, where
+$O_1'=O_1+D_0Q_1=0$ and $O_2$ is formula (12) of paper 51. We verified by computer algebra, in a local model with generic $\eta_i$ and in all form
+degrees, the associativity, the Leibniz rule, the formulas (11) for the differential on Homs, and the curvature (10). The global equation $D_0Q_1=-O_1$ was also verified by an independent
+implementation.
+\item[(I2)] $\Psi(p[O_2])=40\ne0$ for a functional $\Psi$ on the invariant $\Ext^2$. It was recomputed independently for the curves
+$(g_2,g_3)=(4,1)$ and $(2,3)$.
+\item[(I3)] Section 2 of paper 51. The difference is $L(a)+a^2$. The first lift $E$ is taken with first-order part of $\Gamma$-character $\{1,2\}$, as the explicit $Q_1$ of paper 51 is. Then $L$ shifts $\Gamma$-characters by $\{1,2\}$, and
+$\Ext^1(F,F)$ has no part of character $\{1,2\}$. The squares vanish because every class in $\Ext^1(F,F)$ is tangent to an
+actual family of bundles. The character decomposition $79+2+2+2+2$ was recomputed independently.
+\item[(I4)] The $\Gamma$-invariant part of $\HH^2(X)$ is spanned by the four deformations of the single factors $E_i$, along which $F$
+deforms; so $p\circ\ev_F=0$.
+\end{description}
+
+\section{Abstract deformations and derived equivalence}\label{sec:abstract}
+
+In this section $\cA$ is a small dg category over $\bC$ and $\mathfrak m$ is the maximal ideal of a local Artin algebra
+$R$. Write $C(\cA)$ for the Hochschild cochain complex and $\mathfrak g(\cA)=C(\cA)[1]$ for the dg Lie algebra with the
+Gerstenhaber bracket. A cochain has components $\varphi=(\varphi_n)_{n\ge0}$, and $\varphi_0$ is a family of
+elements $\varphi_0(M)\in\cA(M,M)$. The structure of $\cA$ is itself an element $\mathsf m=(\mathsf m_1,\mathsf m_2)$ with
+$[\mathsf m,\mathsf m]=0$, and $d=[\mathsf m,\cdot]$.
+
+\begin{definition}\label{def:abstract}
+A \emph{categorical deformation} of $\cA$ over $R$ is a gauge class of Maurer--Cartan elements
+$\mu\in\mathfrak g(\cA)^1\otimes\mathfrak m$. So $\mathsf m+\mu$ is a curved $A_\infty$-structure on
+$\cA\otimes R$. An object $M$ \emph{lifts along $\mu$} if there is $\delta\in\cA^1(M,M)\otimes\mathfrak m$
+with $\sum_{n\ge0}(\mathsf m+\mu)_n(\delta,\dots,\delta)=0$ (in the shifted sign convention).
+\end{definition}
+
+Let $K_M=\{\varphi:\varphi_0(M)=0\}\subset\mathfrak g(\cA)$. For a closed $e\in\cA^0(M,N)$ with $M\ne N$ and $e\neq0$ let
+\[
+ K_e=\{\varphi:\ \varphi_0(M)=0,\ \varphi_0(N)=0,\ \varphi_1(e)=0\}.
+\]
+
+\begin{lemma}\label{lem:sub}
+$K_M$ and $K_e$ are dg Lie subalgebras. The quotient $C(\cA)/K_M$ is $\cA(M,M)$, with quotient map the characteristic
+map $\ev_M$. The quotient $C(\cA)/K_e$ is the shifted cone of
+\[
+ \cA(M,M)\oplus\cA(N,N)\to\cA(M,N),\qquad(x,y)\mapsto ex-ye .
+\]
+If $e\circ:\cA(M,M)\to\cA(M,N)$ and $\circ e:\cA(N,N)\to\cA(M,N)$ are quasi-isomorphisms, then
+$K_e\to K_M$ and $K_e\to K_N$ are quasi-isomorphisms.
+\end{lemma}
+\begin{proof}
+$[\varphi,\psi]_0(M)=\pm\varphi_1(\psi_0(M))\pm\psi_1(\varphi_0(M))$ vanishes on $K_M$. $[\varphi,\psi]_1(e)$ is a
+combination of $\varphi_1(\psi_1(e))$, $\varphi_2(\psi_0(N),e)$, $\varphi_2(e,\psi_0(M))$ and the same terms with $\varphi,\psi$
+exchanged, so it vanishes on $K_e$. Since $\mathsf m_0=0$ and $\mathsf m_1(e)=0$, the element $\mathsf m$
+satisfies the defining conditions of both, so both are closed under $d=[\mathsf m,\cdot]$. The values $\varphi_0(M)$, $\varphi_0(N)$, $\varphi_1(e)$ can be prescribed
+freely, which gives the quotients; the differential on the triple is read off from $[\mathsf m,\varphi]$. Under the hypothesis the
+projections of the shifted cone to $\cA(M,M)$ and to $\cA(N,N)$ are quasi-isomorphisms. Compare the
+exact sequences $0\to K_e\to C\to C/K_e\to0$ and $0\to K_M\to C\to\cA(M,M)\to0$.
+\end{proof}
+
+\begin{lemma}\label{lem:liftMC}
+$M$ lifts along $\mu$ if and only if the class of $\mu$ is in the image of
+$\mathrm{MC}(K_M\otimes\mathfrak m)$.
+\end{lemma}
+\begin{proof}
+View $\delta\in\cA^1(M,M)\otimes\mathfrak m$ as a cochain of arity $0$ supported at $M$. It has gauge degree. Since a cochain of
+arity $0$ has no inputs, $[\varphi,\delta]=\varphi\{\delta\}$, and the gauge action of $\delta$ (with the matching sign) sends $\mathsf m+\mu$ to
+$\sum_n(\mathsf m+\mu)\{\delta,\dots,\delta\}$. Its component of arity $0$ at $M$ is the expression in
+Definition~\ref{def:abstract}. This proves ``only if''. Conversely let $\gamma$ be a gauge parameter with
+$e^\gamma\cdot\mu\in K_M\otimes\mathfrak m$. The degree-zero part of $\mathfrak g(\cA)$ is the sum of the subalgebras $K_M^0$ and
+$\Delta=\cA^1(M,M)$, and $\Delta$ is abelian. As $\mathfrak m$ is nilpotent,
+$e^\gamma=e^\kappa e^\delta$ with $\kappa\in K_M^0\otimes\mathfrak m$ and $\delta\in\Delta\otimes\mathfrak m$. Then
+$e^\delta\cdot\mu=e^{-\kappa}\cdot(e^\gamma\cdot\mu)\in K_M\otimes\mathfrak m$.
+\end{proof}
+
+We use the theorem of Goldman and Millson: a quasi-isomorphism of dg Lie algebras $\mathfrak g\to\mathfrak h$ induces a
+bijection of gauge classes $\mathrm{MC}(\mathfrak g\otimes\mathfrak m)/\!\sim\;\to\mathrm{MC}(\mathfrak h\otimes\mathfrak m)/\!\sim$.
+
+\begin{proposition}[invariance]\label{prop:inv}
+Let $\cA,\cA'$ be small dg categories and $\mathcal X$ a dg bimodule, contravariant in $\cA$ and covariant in $\cA'$, inducing a derived equivalence.
+Let $\mathcal G$ be the category with objects those of $\cA$ and of $\cA'$, with $\mathcal G(A,A')=\mathcal X(A,A')$ and
+$\mathcal G(A',A)=0$. Then:
+\begin{itemize}
+\item[\rm(a)] the restrictions $C(\cA)\leftarrow C(\mathcal G)\to C(\cA')$ are quasi-isomorphisms of dg Lie algebras. They
+give a bijection $\mu\leftrightarrow\mu'$ of categorical deformations over every $R$;
+\item[\rm(b)] let $M\in\cA$, $N\in\cA'$, and let $e\in\mathcal X^0(M,N)$ be closed and correspond to an isomorphism between the image of $M$ and $N$. Then $M$
+lifts along $\mu$ if and only if $N$ lifts along $\mu'$.
+\end{itemize}
+The same holds for a full subcategory $\cA\subset\cA'$ that generates the same perfect derived category, and an object $M=N$ of $\cA$.
+\end{proposition}
+\begin{proof}
+(a) is Keller's theorem \textup{[Lowen--Van den Bergh, math/0405227, Thms 4.1.1--4.1.3]}. The restrictions are strict maps of Lie algebras. Apply Goldman--Millson.
+(b) Let $\tilde\mu$ on $\mathcal G$ restrict to $\mu$ and $\mu'$ up to gauge. Consider $K_M(\mathcal G)\to K_M(\cA)$. The quotients
+$C/K_M$ are the same complex $\cA(M,M)$, so this map is a quasi-isomorphism by (a). By Lemma~\ref{lem:liftMC} and
+Goldman--Millson, $M$ lifts along $\mu$ iff it lifts along $\tilde\mu$. In the same way $N$ lifts along $\mu'$ iff it lifts along
+$\tilde\mu$. The hypothesis on $e$ says that $e\circ$ and $\circ e$ are quasi-isomorphisms onto $\mathcal X(M,N)$. By
+Lemma~\ref{lem:sub} and Goldman--Millson, the images of $\mathrm{MC}(K_M)$, $\mathrm{MC}(K_e)$ and $\mathrm{MC}(K_N)$ in the gauge classes
+for $\mathcal G$ coincide. Apply Lemma~\ref{lem:liftMC} twice. The last statement is the same argument with only the first step.
+\end{proof}
+
+\paragraph{Second-order obstructions.} Now $R=\bC[t]/t^3$. If $M$ lifts modulo $t^2$, then after a gauge change by an element of
+$t\cA^1(M,M)$ we have $\mu_0(M)=t^2O$, with $O$ closed. Let $\mathrm{Ob}(M,\mu)\subset\Ext^2(M,M)$ be the
+set of the classes $[O]$ over all lifts modulo $t^2$. Then $M$ lifts along $\mu$ iff $0\in\mathrm{Ob}(M,\mu)$.
+
+\begin{lemma}\label{lem:ob}
+In the situation of Proposition~\ref{prop:inv}(b), the isomorphism $\Ext^2(M,M)\cong\Ext^2(N,N)$ given by $e$ takes
+$\mathrm{Ob}(M,\mu)$ to $\mathrm{Ob}(N,\mu')$.
+\end{lemma}
+\begin{proof}
+Work in $\mathcal G$ and choose $\mu=t\mu_1+t^2\mu_2$ with $\mu_1\in K_M$ and $\mu_0(M)=t^2O_M$. As
+$K_e\to K_M$ is a quasi-isomorphism, there is $\kappa\in K_M$ with $\mu_1+[\mathsf m,\kappa]\in K_e$ (up to sign). Gauge by $e^{t\kappa}$.
+Because $\kappa$, $\mathsf m$ and $\mu_1$ lie in $K_M$, this does not change $O_M$. Now $\mu_0(N)=t^2O_N$ and
+$\mu_1(e)=t^2r$, where here $\mu_1(e)$ is the component of arity one. The Maurer--Cartan equation in arity one, evaluated
+on $e$, gives at order $t^2$ that $O_Ne-eO_M=\pm dr$. So $[O_M]$ corresponds to $[O_N]$. The argument is symmetric in $M$ and $N$. For the
+restriction to $\cA$ or $\cA'$ use $K_M(\mathcal G)\to K_M(\cA)$ in the same way.
+\end{proof}
+
+\begin{theorem}\label{thm:abstract}
+Let $\cA$ be the algebraic Thom--Whitney dg category of the line bundles $L^m$, $m$ odd, on $X$, with its curved deformation given by formulas
+{\rm(10), (11)} of paper 51, and let $u\in\HH^2(X)$ be its first-order class. Under {\rm(I1)--(I4)}, for every categorical deformation $\mu$ of $\mathrm{Perf}(X)$
+over $\bC[t]/t^3$ with first-order class $u$, the set $p(\mathrm{Ob}(F,\mu))$ is the single non-zero element $p[O_E]$. In particular $F$ does not lift
+along $\mu$.
+\end{theorem}
+\begin{proof}
+The $L^m$ generate $\mathrm{Perf}(X)$. Add the object $E_0$ to $\cA$. The module $E$ of (I1) extends the curved dg structure $\mu^{TW}=t\mu_1+t^2\mu_2$ to
+$\cA\cup\{E_0\}$, with $\mu^{TW}_0(E_0)=t^2O_E$. By Proposition~\ref{prop:inv} we may work on this category. After a gauge change,
+$\mu=t\mu_1+t^2\mu_2'$ with the same $\mu_1$. The Maurer--Cartan equation gives $[\mathsf m,\mu_2'-\mu_2]=0$. So
+$\mu_2'-\mu_2$ represents a class $\nu\in\HH^2(X)$, and the obstruction for the lift $\delta=0$ modulo $t^2$ is $[O_E]+\ev_F(\nu)$. Any other lift modulo $t^2$ is $\delta=ta$ with
+$a$ closed, and the obstruction is $[O_{E^a}]+\ev_F(\nu)$. Apply $p$ and use (I3) and (I4), then (I2).
+\end{proof}
+
+Theorem~\ref{thm:abstract} is Theorem 1 of paper 51 as stated there. It does not use Sections 2--5. Those identify particular abstract deformations with
+geometric ones. By the Hochschild--Kostant--Rosenberg theorem and the argument just given, every categorical deformation with first-order class $u$ is one of the $(\cO_\nu,B_t)$, but
+we do not need this.
+
+\section{The product and the ordinary family}\label{sec:product}
+
+Let $Q=F_1\boxtimes F_2'$ on $X\times X$, where $F_1,F_2'$ are bundles on $X$ (in paper 51, $F_2'=F_2^\vee$). Let $u=(B_0,0,\pi)$ and $u'=(B_0',0,\pi')$ be constant, and
+$v=u\boxplus u'$. We assume:
+\begin{itemize}
+\item[(J1)] $F_1$ satisfies the conclusion of Theorem~\ref{thm:abstract} for a linear map $p$ with $p\circ\ev_{F_1}=0$ on $\HH^2(X)$;
+\item[(J2)] $F_1$ and $F_2'$ are simple, and $\ev_{F_2'}(u')=0$.
+\end{itemize}
+
+\begin{lemma}\label{lem:dolb}
+Let $\mathcal P(B_0,\pi)$ be the category whose objects are the holomorphic bundles $G$ on $X$, each with a choice of a locally free right
+$\cD^0_2$-module $P_G$ lifting $G\otimes\cA^{0,0}$ and of a connection $\nabla$ on $P_G\otimes\cD_2$ over
+$(\cD_2,\star_\pi,\db,-tB_0)$ which lifts $\db_G$. With morphisms $\Hom(P_G,P_{G'})$ it is a curved dg category, flat over $\bC[t]/t^3$, with
+curvature $K_{P_G}$. It is a categorical deformation of the Dolbeault dg category of bundles on $X$, and its first-order class is the class $u$ of Theorem~\ref{thm:abstract}
+when $B_0$ represents $[B_T]$.
+\end{lemma}
+\begin{proof}
+Lifts $P_G$ exist: the obstruction to lifting transition functions through a square-zero step lies in $H^2$ of a fine sheaf. Connections exist locally and form an affine space over
+sections of a fine sheaf. The curved dg identities are $D^2g=K_{P'}g-gK_P$ and $DK=0$. Setting $t=0$ gives $\Gamma(X,\cA^{0,\bullet}\otimes\sHom(G,G'))$.
+For the last claim, consider the curved dg category of modules over $(\cC_2,\star_\pi,d,-tB_0)$ modulo $t^2$. Extension of scalars from
+$\cD$, and extension of scalars from $\cA$ followed by the gauge step of Proposition~\ref{prop:move}, are strict curved dg functors to it. Modulo $t$ they are quasi-fully faithful by
+Lemma~\ref{lem:res}, with images generating the same category. A strict functor extends the glued category $\mathcal G$ to a curved dg category over
+$\bC[t]/t^2$ restricting to both sides, so the classes correspond under Proposition~\ref{prop:inv}(a).
+\end{proof}
+
+\begin{theorem}\label{thm:product}
+Under {\rm(J1), (J2)}, $Q$ does not lift along any categorical deformation of $\mathrm{Perf}(X\times X)$ over $\bC[t]/t^3$ with first-order class $v$.
+\end{theorem}
+\begin{proof}
+The tensor product over $R$ of the curved dg categories $\mathcal P(B_0,\pi)$ and $\mathcal P(B_0',\pi')$ is a curved dg category. The curvature of a pair is
+$K\otimes1+1\otimes K'$. External products of bundles generate $\mathrm{Perf}(X\times X)$, so this is a categorical deformation $\mu^0$ of it, with
+first-order class $v$. By (J1), (J2) we can choose the connections on $P_{F_1}$ and $P_{F_2'}$ first-order flat, since the order-$t$ part of $K$ is $\ev(u)$, resp.\ $\ev(u')$, up
+to an exact term. Then the obstruction of $Q$ is $[O_1]\otimes1+1\otimes[O_2]$.
+
+By the K\"unneth formula and simplicity, $\Ext^1(Q,Q)=\Ext^1(F_1,F_1)\otimes1\oplus1\otimes\Ext^1(F_2',F_2')$. Let $\rho$ be the projection of $\Ext^2(Q,Q)$ to
+$\Ext^2(F_1,F_1)\otimes\Ext^0(F_2',F_2')=\Ext^2(F_1,F_1)$. Changing the first lift by $a\otimes1+1\otimes b$ changes the obstruction by
+\[
+ [\nabla_1\otimes1+1\otimes\nabla_1',\,a\otimes1+1\otimes b]+(a\otimes1+1\otimes b)^2 .
+\]
+Here $\nabla_1,\nabla_1'$ are the first-order parts, the mixed commutators vanish by the Koszul rule, and the image under $\rho$ is the change of the obstruction of $F_1$ caused by $a$. By (J1) for
+$\mathcal P(B_0,\pi)$ and Lemma~\ref{lem:ob}, $p\rho[O]$ is the same non-zero element for all first lifts. As in the proof of
+Theorem~\ref{thm:abstract}, a general $\mu$ with first-order class $v$ changes $[O]$ by $\ev_Q(\nu)$ with
+$\nu\in\HH^2(X\times X)=\bigoplus_{i+j=2}\HH^i(X)\otimes\HH^j(X)$. Evaluation is compatible with external products, so
+$\rho\,\ev_Q(\nu)=\ev_{F_1}(\nu_{20})$, where $\nu_{20}$ is the component in $\HH^2(X)\otimes\HH^0(X)$. This is killed by $p$. So
+$0\notin\mathrm{Ob}(Q,\mu)$.
+\end{proof}
+
+\begin{proposition}\label{prop:family}
+Let $\mathcal Y\to C$ be a smooth projective morphism to a smooth affine curve, $\mathcal G$ a $\mu_r$-gerbe on $\mathcal Y$, $\chi$ a character, and
+$Y=\mathcal Y_0$. Suppose there is a $\chi$-twisted vector bundle $\mathcal H$ of positive rank on $\mathcal G$. Then the restriction
+$\mathcal Y_{(2)}$ of $(\mathcal Y,\mathcal G)$ to $\operatorname{Spec}\bC[t]/t^3$ defines a categorical deformation $\mu(\mathcal Y)$ of $\mathrm{Perf}(\mathcal G_Y)_\chi$. If a $\chi$-twisted bundle
+$\mathcal B$ on $Y$ has a flat second-order lift on $\mathcal Y_{(2)}$, then $\mathcal B$ lifts along $\mu(\mathcal Y)$.
+\end{proposition}
+\begin{proof}
+Let $\Lambda$ be a relatively ample line bundle. The bundles $\mathcal H_0\otimes\Lambda_0^n$ generate $\mathrm{Perf}(\mathcal G_Y)_\chi$: a twisted perfect complex $T$ is a direct
+summand of $(T\otimes\mathcal H_0^\vee)\otimes\mathcal H_0$, and the $\Lambda_0^n$ generate $\mathrm{Perf}(Y)$. For a finite affine cover of $\mathcal Y_{(2)}$, the \v Cech complexes of
+$\sHom$ between twisted bundles form a dg category, flat over $\bC[t]/t^3$, whose reduction is the corresponding category on $Y$. Applied to the restrictions of
+$\mathcal H\otimes\Lambda^n$ and an $R$-linear graded splitting, this gives a Maurer--Cartan element with $\mu_0=0$. That is $\mu(\mathcal Y)$. If $\mathcal B$ has a lift $\mathcal B_{(2)}$, which is locally
+free, add it to the family of bundles. This gives a Maurer--Cartan element on the category with
+$\mathcal B$ added, which has $\mu_0(\mathcal B)=0$ and restricts to $\mu(\mathcal Y)$. Apply the last statement of Proposition~\ref{prop:inv}.
+\end{proof}
+
+\begin{theorem}\label{thm:family}
+In the situation of Proposition~\ref{prop:family}, suppose that $\Phi:\mathrm{Perf}(X\times X)\simeq\mathrm{Perf}(\mathcal G_Y)_\chi$ is an equivalence given by a kernel, with
+$\Phi(Q)\simeq\mathcal B$ up to shift, and that $\Phi$ takes $v$ to the first-order class of $\mu(\mathcal Y)$. Under {\rm(J1), (J2)}, $\mathcal B$ has no flat second-order lift on $\mathcal Y_{(2)}$.
+\end{theorem}
+\begin{proof}
+A lift would make $\mathcal B$ lift along $\mu(\mathcal Y)$. By Proposition~\ref{prop:inv}(b), $Q$ would lift along the corresponding deformation of
+$\mathrm{Perf}(X\times X)$. The bijection in (a) is compatible with $R\to\bC[t]/t^2$, so its first-order class is $v$. This contradicts Theorem~\ref{thm:product}.
+\end{proof}
+
+\section{Relation to the original argument, and what is not covered}
+
+\begin{enumerate}
+\item The strategy is that of Section 5 of paper 51: gauge $B_T$ to its constant representative, compare over a common
+Thom--Whitney--Dolbeault resolution, and use Lemma~\ref{lem:key}, which is its equation (14). Three things are different. The resolution is a sheaf on
+$X$, so lifting module maps needs only fine sheaves (Lemma~\ref{lem:hom}(b)) and no lifting of idempotents. The class $W^0$ is not required to be $\Gamma$-invariant,
+since any $W$ is absorbed by Lemma~\ref{lem:ambient} and (I4). Only the implication from geometric lifts to
+curved modules is used.
+\item The published results we compared do not cover the theorem directly. Lowen's obstruction theory
+[math/0407019, Thms 3.6--3.9] has the same shape, but for complexes with $d^2=0$ and linear differentials. Lowen
+[0707.2602, Section 4] treats first order. Block [math/0509284, Section 4.2] treats twisted sheaves without a Moyal product. Baranovsky--Huey
+[2607.12910, Theorem 1] requires a symplectic form.
+\item Theorem~\ref{thm:abstract} is Theorem 1 of paper 51, given (I1)--(I4). Theorem~\ref{thm:family} is the non-lifting assertion (3) of Theorem A of paper 51,
+given (J1), (J2) and the hypotheses on $\Phi$. It replaces the appeal to ``derived Morita invariance of Hochschild deformation theory''
+in Section 7.2 there.
+\item \textbf{Taken from elsewhere.} (J1) for the bundle $F_1=F_g$, for general $g$, is Section 6.3 of paper 51. (J2), the construction of $\Phi$ and $\mathcal B$, and the existence of the family
+$\mathcal Y$ are Sections 6.4--7.4 there; $\mathcal H$ exists by Gabber's theorem. The hypothesis that $\Phi$ takes $v$ to the first-order class of
+$\mu(\mathcal Y)$ rests on [Markman, 2509.23403, Section 9; the source cited as [9] in paper 51, Lemma 8.5.1] and on the standard identification of the first-order class of a geometric family
+with its Kodaira--Spencer class under the Hochschild--Kostant--Rosenberg isomorphism. We have checked the resulting cohomological identities by
+computer, but not the compatibility of the isomorphisms. We have not discussed the weak semiregularity assertion (1) of Theorem A.
+\end{enumerate}
+
+\end{document}

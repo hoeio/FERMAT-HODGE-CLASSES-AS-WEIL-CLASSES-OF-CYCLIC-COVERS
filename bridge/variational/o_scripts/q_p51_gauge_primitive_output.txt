@@ -1,0 +1,10 @@
+dO_2 = -D_0 Y exactly; Y 27837 monomials (77s)
+P_D dO_2 20 monomials; Z = P_D Y 4 monomials; chain map P_D dO_2 + D_P Z = 0: True (109s)
+Z entries/monomials:
+   (0, 30) p = -3 (-2, -1, -2, -1, 0, 0, 0, 0, 0, 15) 4
+   (0, 30) p = -3 (-2, -1, -1, -2, 0, 0, 0, 0, 0, 15) -4
+   (0, 30) p = -3 (-1, -2, -2, -1, 0, 0, 0, 0, 0, 15) 4
+   (0, 30) p = -3 (-1, -2, -1, -2, 0, 0, 0, 0, 0, 15) -4
+rank of degree-1 basis 2215; with Z 2216; with Reynolds(Z) 2215; Reynolds(Z) zero: True
+done (110s)
+exit 0

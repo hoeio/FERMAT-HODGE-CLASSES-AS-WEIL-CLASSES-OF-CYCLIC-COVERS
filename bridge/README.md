@@ -1,9 +1,13 @@
-# bridge/: working notes (23 December 2026)
+# bridge/: working notes (23-24 December 2026)
 
 Working notes behind STATUS.md §5b and the version-3 corrections of papers 201 and 206: the bridge from
 the Hodge conjecture for CM abelian varieties to the Weil classes of our carriers (`step2/`, `step4/`,
 `step5/`), the closed p-adic lifting idea (`padic/`), and the overnight work on the variational statement
 (`variational/`; start with `variational/SYNTHESIS.md` and `variational/anchor_reduction.md`).
+The check of rStation paper 51 (claimed negative answer to Markman's Question 11.4) is in
+`variational/q_paper51.md`, with scripts `variational/o_scripts/q_p51_*.py`. The estimates at the top of that file
+are current; its last sections supersede the earlier ones. `variational/p51_comparison_note.tex` is an unfinished
+draft with known gaps, and the PDF mentioned in the notes is not included.
 
 Written by an AI system (Claude) under a human operator's direction, with further instances acting as
 referees. No human mathematician has checked any of it. The notes are dated and correct one another;
@@ -13,6 +17,8 @@ Not included:
 - the project's running notebook `REPORT.md` and snapshots of it, cited in a few notes;
 - copies of third-party papers that were read (copyright); each note cites its sources;
 - files in a session scratchpad (`<session scratchpad>`) or a local build directory, which were not kept;
+- the supplement of rStation paper 51, which some `q_p51_*.py` scripts read as `p51_supplement/`; it is public on
+  rStation (MIT licence).
 
 The scripts use Python 3.8 with SymPy. Scripts in `variational/o_scripts/` import one another and must be
 run from that folder.

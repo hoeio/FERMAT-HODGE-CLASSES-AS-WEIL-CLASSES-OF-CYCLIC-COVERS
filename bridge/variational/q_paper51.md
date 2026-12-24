@@ -1,0 +1,338 @@
+# rStation paper 51 (v3, 25 Oct 2026): a counterexample to Markman's Question 11.4? Step 1, and what blocked step 2
+
+Answer to Hodge5, 23 Dec 2026. Script: `o_scripts/q_paper51_xi.py`, with output in `q_paper51_xi_output.txt` (exit 0, ALL ASSERTIONS PASS).
+
+## Consolidated verdict (24 Dec 2026, end of session): the summary to quote
+
+**Newest estimates (24 Dec, night; see the last section, which supersedes the numbers in this block):** Theorem 1 for geometric deformations ≈ 88%, as stated (all categorical deformations) ≈ 80%; Theorems A/B ≈ 68%.
+
+**Two-line summary.** All of paper 51's arithmetic has been re-implemented independently, with provably safe pruning. This covers the first lift, the second curvature (identical to the reference), the transferred complex (H² = 62, Ψ = 40 ≠ 0 on a cocycle orthogonal to all boundaries) and every input of §2 (Ext¹ = 87 by character, spanned by family tangents; Ext¹_{1,2} = 0; isomorphic lifts give the same class, with a strong σ-odd gauge test). It holds at (g₂,g₃) = (4,1) and at a second curve (2,3): Ψ = 40 there too, with P_D O₂ differing from (4,1) in 2468 coefficients (`q_p51_second.py` with P51_CURVE=2,3, exit 0, 4889 s). The (2,3) cochain is a D_P-cocycle and raises the boundary rank 1818 → 1819, so its class is non-zero there too (rerun with P51_CHECK, 24 Dec 11:00, 1927 s; same 2468 differing coefficients and Ψ = 40; `q_p51_second_curve23_check_output.txt`).
+What remains is conceptual and reading-only: whether the curved TW model computes genuine deformations of Perf(X) (§5(3), 80%), and the §6–7 transport. Estimates: Theorem 1 ≈ 72%; Q11.4 negative as printed (Theorems A/B) ≈ 61% (was 56%; see "Sections 6 and 7" at the end). No bearing on the Hodge conjecture itself.
+
+*Terminology.* "Independent" in this file means an independent re-implementation by another AI instance working in this project (own code, own derivations), not a human check. Confidences marked ≈97% or ≈100% are **in-model** confidences: they say the TW-model computation is right at (g₂,g₃) = (4,1). They say nothing about §5(3), the comparison of the curved TW model with genuine deformations of Perf(X). That comparison remains a reading-only judgment (80%), except for its two formal steps; see "Literature comparison" at the end.
+
+**One paragraph.** Paper 51 (cm_symmetry_scout, v3) claims a negative answer to Markman's Question 11.4. F = f*H ⊗ L⁻⁵ on E⁴ satisfies weak image-semiregularity, lifts to first order along u = (B,0,π), and has no second-order lift for any first lift and any second ambient coefficient (Theorem 1). §§6–7 then transport this to an ordinary family: a twisted bundle in a polarized abelian eightfold family (Theorem A), and an untwisted bundle on a projective bundle over an abelian eightfold (Theorem B). The status:
+- **Arithmetic: verified independently at (g₂,g₃) = (4,1), and it stands.** In my own code: the HM complex, the TW model, the first lift, the second curvature, the full transferred invariant complex (H² = 62), boundary annihilation, the non-zero class Ψ = 40, Ext¹_{1,2} = 0, and the first-order HKR class (B,0,π). Only the value 40 for every curve is reproduced and not independent.
+- **Weak equality (paper 50): proved.** Its proof is elementary, and I re-derived it.
+- **The risk is conceptual.** It sits in the comparison of the curved TW model with genuine categorical deformations (§5(3)) and in the §6.6/§7.2 transport, both assessed by reading.
+- **Must-pass tests.** κ_s passes, but weakly (zero cochain). The gauge test passes strongly: 11 σ-odd gauges give non-zero exact projected changes, and the full-level change is exactly D₀-exact. The negative controls fire. A scan false alarm (a σ-even gauge) was traced to a symmetry-sector error in my test.
+- **Pruning is provably safe.** There is an argument, plus an exact unpruned comparison. So Ψ = 40 is a statement about the exact transfer.
+
+My estimates: **Theorem 1 ≈ 72%** (was 70%; §2 is now fully checked and the gauge test is strong); **Theorems A/B, i.e. Q11.4 negative as printed, ≈ 61% (was 56%).** If true, this limits the weak-semiregularity route to transporting objects. It does not affect algebraicity of Hodge classes, or the Hodge conjecture.
+
+*Prior-work check (Hodge5, 24 Dec):* a rescan of all 293 rStation Hodge records found one new record besides ours: 293 (triangle-curve towers; it proves no new case). Record 76 (non-PEL eightfolds over Q(√2,ζ₃)) does not overlap with our carriers.
+
+| claim | status | evidence | confidence |
+|---|---|---|---|
+| rank Ξ = 12/28, ker 16, u ∈ ker Ξ, B = (15/2)ι_πθ² | **independent** | `q_paper51_xi.py` | ≈100% |
+| HM line complex: qp = 0, d² = 0, ranks (2,8,5), (rk,c₁,c₂) = (2,5,10), ch = e^{±sθ} | **independent** | `q_p51_hm.py`, `q_paper51_xi.py` | ≈100% |
+| weak equality ker ev_F = Ann ch(F) (paper 50) | **re-derived proof** (polarized lifting + sl₂ Cayley–Hamilton + Huang) | reading + re-derivation | 92% |
+| curvature identity (10) mod t³ | **independent** | `q_p51_curvature.py`; b = 14 variant `q_p51_curvature_b.py` | ≈100% |
+| first-order HKR class of the TW deformation = (B,0,π), components apart | **independent** | `q_p51_hkr.py` (str class 2(b−15)[F₁F₂]), `q_p51_sigma.py`, `q_p51_curvature_b.py` | ≈95% |
+| first lift D₀Q₁ = −O₁ (13 coefficients, 80,001 monomials) | **independent** | `q_p51_firstlift.py` | ≈100% |
+| second curvature P_D O₂ at (4,1) = paper's reference | **independent**, single run (6867 s; not re-run by a second instance — Hodge5's rerun hit the 2-h job limit) | `q_p51_second.py` (IDENTICAL, 2705 monomials) | ≈99% |
+| transferred invariant complex 354/2215/2880/1000, D_P² = 0, rank 1818, H² = 62, Ψ ⟂ boundaries, [P_D O₂] ≠ 0 (Ψ = 40) | **independent** | `q_p51_boundary.py` (controls fire) | ≈100% at (4,1) |
+| Ψ = 40 uniformly over Q[g₂,g₃] | **reproduced** (whole family) + **independent at a second point** (2,3): Ψ = 40, 2468 coefficients differ from (4,1); Q, hence D_P, the boundaries and Ψ ⟂ B², are curve-independent (Hodge5: same hash); (2,3) cochain checked: D_P-cocycle, rank 1818 → 1819, Ψ ⟂ all boundary columns | their `reproduce.py --full`; `q_p51_second_curve23_output.txt` | 97% |
+| §2(a) isomorphic lifts give the same class | **independent, strong** | `q_p51_gauge.py odd:*` (12 σ-odd gauges, 11 with non-zero exact projected change, Ψ = 0; control fires); full-level exactness `q_p51_gauge_exact.py` | ≈97% |
+| §2(b) Ext¹_{1,2}(F,F) = 0 | **independent** | `q_p51_ext1.py` (rank 640/640) | ≈100% |
+| §2(c) Yoneda squares vanish (Ext¹ = 87, spanned by family tangents) | **independent** | `q_p51_ext1_all.py` (Ext¹ per character 79/2/2/2/2, rest 0; 88 transferred tangents D_P-closed, span 87 in every character) | ≈97% at (4,1) |
+| order-t² curved A∞ relations of the TW category | reproduced (their category controls) + indirect (cocycle check of P_D O₂; exact full-level gauge identity δO₂ = −D₀Y) | `q_p51_boundary.py`, `q_p51_gauge_exact.py` | **97%** (24 Dec, night: modules, Leibniz rule, (10), (11) checked directly in all form degrees, `q_p51_modules.py`) |
+| §5(2) gauge to (⋆_π, ∂̄+t²W, −tB₀); W Γ-invariant | gauge by tα **independent** in a local model; W by `q_p51_vgamma.py`; existence of α, Z in the common resolution: reading | `q_p51_sec5_compare.py` (A), `q_p51_vgamma.py` | 88% |
+| **§5(3) curved modules = deformed perfect objects; comparison (14) — the main open risk** | **reading only** for the comparison with Perf (sources read, see end); identity (14) **independent** in a local model; in-model (14) tested **strongly** (σ-odd gauges) | `q_p51_sec5_compare.py` (B), `q_p51_gauge.py odd:*`; proof written out in `p51_comparison_note.pdf` | **93%** for geometric deformations; 85% for abstract categorical ones |
+| must-pass: F along polarized κ_s (known to lift) | **independent, weak pass** (cochain ≡ 0; κ_a control fires) | `q_p51_kappa1.py`, `q_p51_kappa2.py` | — |
+| must-pass: κ_s + family tangent ε (13 directions), and Q₁ + (88 family tangents) | **independent, weak pass** (projected / in-sector change ≡ 0; detection control fires) | `q_p51_kappa_eps.py`, `q_p51_lift_change.py` | — |
+| §6.1 unstable planes of H have codimension ≥ 4 in Gr(3,5) | **independent** | `q_p51_sec6_planes.py` | ≈98% |
+| §6.6 weak equality for Q and G at the level of ranks (70 = 12 + 48 + 10), given the 12 of paper 50 | **independent** | `q_p51_sec67_orlov.py` | 95% |
+| rest of §6 (6.2 stability, 6.3 persistence, 6.4–6.5 companion V and Orlov image, 6.6 projection of the obstruction) | re-derived by hand; numbers checked | `q_p51_sec67_orlov.py` | 88% |
+| §7.2–7.3 u ⊞ u* ↦ (b,ξ,0), b′ = 0, ξ⌟κ(G) = 0, NΛ = 0, ηN = Nη | **independent** (cohomological) | `q_p51_sec67_orlov.py` | ≈97% |
+| rest of §7 (Morita transport of the lifting problem, CDK Hodge locus, gerbe extension, Brauer–Severi, Lemma 6) | reading only | — | 85% |
+
+## Verdict
+
+- **(a) Consistent.** For ch(F) = e^{sθ} + e^{−sθ} with s² = −15 on E⁴:
+  - rank Ξ = **12 / 28** and ker Ξ = 16; ker → ∧²T has rank 6, as for every secant class.
+  - The paper's tangent u = (B, 0, π) with π = D₁∧D₂ lies in ker Ξ. It is the unique kernel vector with H¹(T) part 0 and bivector part π, and its gerby part is 15·dz̄₁∧dz̄₂. This matches the paper's (3), B = (15/2)ι_πθ², and B–B's (d/2·π⌟t², 0, π) with d = 15.
+  - Paper 50 Thm 1 states rank c² = 12. Same number.
+- **(b) The obstruction is a finite exact computation, and every input is supplied.** The supplement is public (MIT; `/api/v1/papers/hodge_conjecture_51/versions/3/supplement`, 50 files, 418 KB). It contains:
+  - the HM line complex generator;
+  - the Thom–Whitney (TW) cochain model on the Kummer charts;
+  - the curved Moyal-plus-gerbe operations (10)–(12);
+  - the 13-coefficient first lift;
+  - the boundary space;
+  - the symbolic second curvature over Q[g₂, g₃];
+  - the 21-term certificate with pairing 40.
+
+  Status (updated 24 Dec):
+  - The **first order is verified independently** in my own re-implementation (§2(i)). The counts match the paper exactly, and D₀Q₁ = −O₁ holds exactly.
+  - The **second order is reproduced** with their code after the user approved it in this session (§2(ii)): boundary rank 1818, all 2215 columns annihilated, pairing **40**.
+  - **The second curvature is now also recomputed independently** at (g₂, g₃) = (4,1), modulo 2⁶¹−1, in my own code (`q_p51_second.py`, 6867 s, exit 0). My projected P_D O₂ agrees with the paper's published `reference_numeric_4_1.json` entry by entry (80 entries, 2705 monomials), and Ψ(P_D O₂) = 40. The pruning is my own re-derivation, and it is controlled against the unpruned projection on the small terms. **The pruning is provably safe (24 Dec, checked with Hodge5).** The facts used are verified in code: Q has x-exponents in {0,1}, no y, no du, u-powers ≥ 0, and k = p − 2y ∈ [−5,3]. h and P never change x-exponents. Each later step of the series is h (removes one du) then [Q,−] (adds no du, raises each n_j by at most 1, creates no y²). So at most q steps remain and n_j never decreases. Final representatives need 0 ≤ n ≤ k ≤ 3 (no du) or −5 ≤ k < n < 0 (du). So a monomial with n_j > 3 or n_j < −q−4 is dead. A monomial with u_j^a, a > 0, and no du_j is dead too: proj1 kills it, hom1 skips it, and nothing restores du_j. The rule drops n_j > 3, n_j < −q−5, and u-without-du, a subset of the dead monomials. Direct check: on the 305,947-monomial gauge input below, the pruned and the fully unpruned P_D agree exactly (`q_p51_gauge_unpruned.py`). So Ψ = 40 holds for the exact, unpruned transfer of my O₂, which is identical to the paper's.
+  - **The boundary side is now also independent** (`q_p51_boundary.py`, 8 s, exit 0):
+    - I built the Γ ⋊ (S₂×S₂)-invariant transferred complex in degrees 0–3 from my own harmonic representatives and contraction. Its dimensions are 354 / 2215 (2205 + 10 top-row) / 2880 / 1000, exactly the paper's.
+    - D_P² = 0.
+    - rank D_P¹ = **1818**, dim Z² = **1880**, so **dim H² = 62**.
+    - Ψ kills all **2215** boundary columns.
+    - P_D O₂ is a D_P-cocycle with Ψ = 40. So **[P_D O₂] ≠ 0 in H²**, at (4,1), entirely in my own code.
+    - Controls fire as they must: raising any one of the 7 φ-weights by 1 makes Ψ non-zero on 5–18 boundary columns, and perturbing P_D O₂ by a basis element breaks the cocycle condition.
+    - The single entries give φ₍₁₂,₁₎ = −4 = −g₂g₃ (the paper's earlier one-entry witness, which also kills all boundaries), φ₍₂₆,₁₎ = 141/4 and φ₍₁₈,₀₎ = −67/4.
+    - D_P is independent of (g₂, g₃), because no derivative enters it. So boundary annihilation holds for every curve, and only the value 40 is (4,1)-specific.
+
+  So the arithmetic of paper 51 now stands as follows. At (g₂,g₃) = (4,1), everything from the HM complex to the non-zero class [P_D O₂] ∈ H² is checked independently. Only the symbolic Q[g₂,g₃] uniformity (the value 40 at *every* curve) is reproduced and not independent. What remains open is conceptual (§2(iii)).
+- **(c)** Paper 51 does not use paper 37. It depends on paper 50 for three things:
+  1. the weak equality ker ev_F = Ann ch(F);
+  2. the perfect Orlov transform;
+  3. injectivity of the tangent map of translations and flat twists (§2, (7)–(8)).
+
+  Item 1 is the substantial one. It needs ev_F = 0 on all 16 kernel directions: in B–B's form, v⌟At(F) = 0 for the 10 polarized directions, and At(F)² = −15θ²·id_F. I have not re-derived it.
+
+## 1. Details of (a)
+
+ch(F) is rational: (2, 0, −15θ², 0, (225/12)θ⁴), i.e. coefficients a_k = s^k + (−s)^k = (2, 0, −30, 0, 450) in the basis θ^k/k!.
+
+Hand check, now also confirmed in exact arithmetic: the line complex with weights (−5, −3, −1, 1) and ranks (2, 10, 15, 5) gives Σ(−1)^i r_i e^{w_iθ} = 2e^{−5θ} − 10e^{−3θ} + 15e^{−θ} − 5e^{θ}. Its coefficients in the basis θ^k/k!, for k = 0, …, 4, are (2, 0, −30, 0, 450). So the line complex has the stated ch(F).
+
+F is locally free, so the local (node or curve) test of `q_weak_criterion.md` §6–7 is silent. Nothing local contradicts the weak equality.
+
+## 2. The three kinds of evidence, kept apart
+
+### (i) Verified independently, in my own code (no supplement code run)
+
+| item | script | result |
+|---|---|---|
+| rank Ξ = 12, ker 16, u = (B, 0, π) ∈ ker Ξ, gerby part 15·dz̄₁dz̄₂ | `q_paper51_xi.py` | exit 0 |
+| ch of the line complex (−5,−3,−1,1; 2,10,15,5) = e^{sθ} + e^{−sθ} | `q_paper51_xi.py` | exit 0 |
+| eq. (10): A² = L_{t(m²+15)F₁F₂} + R_{tB_T} mod t³, with generic η_i(z_i) | `q_p51_curvature.py` | exit 0; controls fail as they should |
+| HM line complex built from the HM monad: q p = 0, d² = 0, pointwise ranks (2,8,5), (rk, c₁, c₂) = (2,5,10) | `q_p51_hm.py` | exit 0 |
+| first-order equation D₀Q₁ = −O₁ at (g₂, g₃) = (4,1) | `q_p51_firstlift.py` | exit 0: **holds exactly**; control fails |
+| second curvature: P_D O₂ at (4,1), mod 2⁶¹−1, from O₂ = d₂Q + d₁Q₁ + μ₁(Q,Q₁) + μ₁(Q₁,Q) + μ₂(Q,Q) + Q₁², with my own pruning (control: pruned = unpruned on the small terms) | `q_p51_second.py` | exit 0 (6867 s): **IDENTICAL** to the paper's reference (80 entries, 2705 monomials); Ψ = 40 |
+| transferred invariant complex, degrees 0–3: dims 354/2215/2880/1000, D_P² = 0, rank D_P¹ = 1818, H² = 62; Ψ kills all 2215 boundaries; P_D O₂ is a cocycle with Ψ = 40; perturbation controls fire | `q_p51_boundary.py` | exit 0 (8 s) |
+
+The curvature identity (10) holds as a structural identity of the covariant Moyal module. It does not depend on the Kummer η. Its 0-form test is the non-vacuous one, and the two controls (constant 14 in place of 15; V dropped) fail.
+
+The HM complex is my own construction. I chose a different quotient basis of the 15-dimensional term (left kernel of p, with U = Rᵀ(RRᵀ)⁻¹). Any such choice is conjugate to the paper's by a constant matrix on the 15-block, which leaves the 2- and 5-blocks alone. So the paper's first-lift ansatz C (Hom from the 5-term to the 2-term) is unaffected.
+
+**First order, in my own code** (`q_p51_firstlift.py`). I rebuilt the TW model from the text of §3 and read their `tw_elliptic.py` only for conventions:
+- cochains, the derivations D_j with y-reduction at (g₂, g₃) = (4, 1), d, the covariant derivative, and the pair-averaged contraction. The identity dh + hd = 1 − P is checked on 60 random regular monomials.
+- Q is built from my HM complex through the elementary symmetric functions e_k(x₁, …, x₄).
+- O₁ = diag(m² + 15)F₁F₂ + d₁Q + μ₁(Q, Q), and D₀ = d + [Q, −].
+
+Results:
+- O₁ has 132 entries and 952 monomials, the same as the paper's report, and D₀O₁ = 0.
+- With the paper's 13 coefficients, Q₁ = (1 + hδ)⁻¹(C − hO₁) has **859 entries and 80,001 monomials, the same as the paper**.
+- **D₀Q₁ + O₁ = 0 exactly**, and every endpoint-regularity condition holds.
+- Control: changing one coefficient from 2 to 1 breaks the equation.
+
+So, in this model, F lifts to first order along u = (B, 0, π). That is the gerby-direction case of paper 50's weak equality, for π = D₁∧D₂.
+
+### (ii) Reproduced by running their code (user-approved in this session, 24 Dec)
+
+Safety read of all 27 code files:
+- imports are only the standard library, flint, sympy and the supplement's own modules;
+- files are written only under the supplement's own `results/`;
+- `subprocess` runs only its own scripts (Singular is used only by `--surface`, which was not run);
+- the pickles are intermediates it generates itself;
+- there is no network access.
+
+Run: Python 3.12 in a scratch venv (python-flint 0.9.0, sympy 1.14.0), `-E -s`, from a separate working directory, under `timeout`, one process, with a few hundred MB of memory. Command: `reproduce.py --full --cohomology`, **exit 0 in 218 s**. The log is copied to `o_scripts/p51_supplement_run_full.log`. It reports:
+- the first lift reconstructed and verified (859 entries, 80,001 monomials);
+- the boundary space with rank **1818** and cocycle space 1880, so the target has dimension 62;
+- the second curvature over Q[g₂, g₃] recomputed, with the Q₁² stage generating 123,373,850 raw parameter monomials, and all six coefficient cocycles closed;
+- **all 2215 boundary columns annihilated by the 21-term witness, with constant pairing 40**;
+- Ext¹(F, F) by flip character: 79 + 4·2, with the {1,2} character absent;
+- the Kodaira–Spencer rank of 79.
+
+This is reproduction with their code. It is not an independent check of the second order.
+
+### (iii) Conceptual, untested; assessed by reading only, with confidence
+
+1. **Paper 50's weak equality** ker ev_F = Ann ch(F) on all 16 directions. *Revised 24 Dec, after reading paper 50 v1 §§2–4 (rStation `hodge_conjecture_50`): confidence 92%, up from 65%.* The 65% came from not having read paper 50. Its proof is short and elementary, and I re-derived each step:
+   - **The 10 polarized directions (κ⌟θ = 0).** On any small polarized family, R^i p_*L² = 0 for i > 0, so the five sections of L² lift. Base-point-freeness is an open condition, so f lifts to a relative morphism to the fixed P⁴, and F = f*H ⊗ L⁻⁵ deforms. Hence κ⌟At(F) = 0. This is geometric and unconditional.
+   - **The 6 bivector directions.** det F ≅ O and F has rank 2, so the traceless (1,1) curvature satisfies A∧A = ½ tr(A∧A)·I (sl₂ Cayley–Hamilton; the entries are even forms and commute). So At(F)² = ch₂(F)·id = −15θ²·id. With Huang's HKR formula ev = B·I + κ⌟At + ½π⌟At², the choice B = (15/2)π⌟θ² cancels.
+   - **Ann ch(F) is 16-dimensional and splits as 10 + 6** (paper 50, Lemma 4). This matches my rank Ξ = 12/28, ker 16 in (i).
+   - The remaining 8% covers sign and normalization conventions in Huang's Theorems A and B, which I have not re-read.
+
+   My own first lift along π = D₁∧D₂ in (i) is now best seen as an independent check that the TW model reproduces this first-order statement. It is not needed for item 1. (F is S₄-symmetric, so π = D₁∧D₂ is representative of the 6 bivector directions.)
+2. **§2, independence from the choice of first lift.** The argument is a flip-character one. It uses Ext¹(F,F) = C⁷⁹ ⊕ ⊕(C²)_{i}, with no {1,2} character, together with q∪q = 0 from 79 + 8 unobstructed directions. The logic is sound if (7) is right, and (7) rests on projective Ext computations with a non-trivial d₅ that I have not redone. *Confidence: 75%.* *Revised 24 Dec: 85%.* Ext¹_{1,2}(F,F) = 0 is now verified independently (`q_p51_ext1.py`, D_P rank 640/640). *Revised again 24 Dec (late): 92%.* Isomorphic lifts are now tested strongly (σ-odd gauges). Ext¹ = 87 by character, with the 88 family tangents spanning it, is independent (`q_p51_ext1_all.py`), so the Yoneda squares vanish. Remaining: only the reading of (7)'s projective d₅ argument, now confirmed numerically at (4,1). See the gauge/§2 paragraph below.
+3. **§5, the algebraic TW curved model versus actual categorical deformations** (Lowen; Lowen–Van den Bergh). The model uses a non-constant gerbe representative B_T and the vector correction V, and declares the hull of odd line powers to be an enhancement of Perf(X) while explicitly not using R Γ(O)-modules. The comparison is a common cubical TW resolution with Dolbeault forms. It is plausible but it is the least checkable step. *Confidence: 60% → 65% after reading §5 in full → 70% after the first-order HKR class check below (24 Dec).*
+
+   The argument has three steps:
+   - In the common Dolbeault-TW resolution, gauge by tα with dα = B_T − B₀. Then gauge away V′ − W by exp(±t²Z). The base becomes (⋆_π, ∂̄ + t²W, −tB₀).
+   - W is Γ-invariant, so it lies in the four diagonal KS directions, which evaluate to 0 on F. The invariant obstruction is therefore that of the linear Moyal/constant-gerbe path.
+   - Obstructions of quasi-isomorphic first-order objects agree by (14), D₀r = O_G g₀ − g₀O_E.
+
+   Each step is standard in shape. My curvature check (10) mod t³ is the one piece of it verified by computation. The rest (local holomorphic Moyal frames, idempotent lifting, the Lowen–Van den Bergh comparison) is read, not checked.
+4. **§§6–7, the passage to Theorems A and B.** *Read in full on 24 Dec; confidence 75% then; superseded by the last section.* I found no gap. Step by step:
+   - §6.1–6.2: generic g ∈ PGL₅ makes every plane restriction stable. The proof uses the unstable-plane locus (codim 4 in Gr(3,5), by a Gröbner basis I did not rerun), the splitting (17)/(19) and the invariant NS = Zθ_A.
+   - §6.3: the obstruction persists on an open set containing g = id. It is a regular section of the invariant Ext² bundle, with pairing 40 at the identity.
+   - §6.4–6.5: a companion V off the 4-dimensional translation/flat image in the 120-dimensional fixed-determinant moduli. Uniform index-one vanishing makes Φ(F₁ ⊠ F₂^∨) = G[1] a vector bundle.
+   - §6.6: Künneth bookkeeping. The Γ-invariant projection of the obstruction of Q to Ext²(F₁,F₁) ⊗ Ext⁰ is the source obstruction. Mixed and second-factor terms land in other Künneth summands. The Γ-invariant HH²(X) consists of the 4 diagonal KS directions, which evaluate to 0, so the second ambient coefficient cannot cancel it.
+   - §7.1–7.4: the weight-one period lemma, then b′ = 0 from c₁(ℬ) = 0. NΛ = 0 for Λ = 15θ + θ̂, which I checked from (32). The Hodge locus is a linear graph-chart slice, algebraic by Cattani–Deligne–Kaplan. The μ_r-gerbe extends after a finite étale cover.
+   - §7.5: Gabber gives an Azumaya bundle, and a relative Brauer–Severi variety follows. Lemma 6 (a fully faithful F with right adjoint R preserves weak image-semiregularity) is a clean whiskering argument, and R(E₂) would give a twisted second-order lift.
+
+   The two places where I would look hardest are (a) the §6.6 claim that, for an *arbitrary* second-order categorical deformation of X × X with first class (26), the obstruction of Q projects to the factor obstruction; and (b) the Morita transport of the deformation problem in §7.2. Both are routine in shape. Neither is checked by any computation here.
+
+   **Consequence for our project.** If paper 51 holds, weak image-semiregularity (Q11.4) does *not* suffice to transport an object, even for vector bundles whose ch stays Hodge along an algebraic family. A route to Weil classes that stops at rank ev = rank Ξ (e.g. our O_Z with rank 112) would then need either full semiregularity or a separate argument that the specific higher obstructions vanish.
+
+Overall (revised 24 Dec, after the independent arithmetic and the reading of paper 50 and §§5–7):
+- that Theorem 1 holds, i.e. the categorical second-order obstruction along u = (B,0,π) is real: about **70%** (raised after the first-order class check);
+- that Theorems A and B hold, i.e. Q11.4 is negative as printed, for twisted bundles in a polarized abelian family and for an untwisted bundle on a projective bundle over an abelian eightfold: about **55%**.
+
+The arithmetic is no longer the risk. The risk is concentrated in §5, then §2 and §6.6.
+
+**Q11.4 as printed, if §5 holds.**
+- *Scope of the question.* Markman's Question 11.4 asks whether injectivity of semiregularity on the image of ev suffices for the *ordinary* conclusion of the semiregularity theorem: the object deforms along every deformation of the variety on which ch stays Hodge. He poses it for possibly twisted coherent sheaves.
+- *If §5 holds,* Theorem 1 holds. This also needs §2's lift-independence, which rests on Ext¹_{1,2}(F,F) = 0 and is checked by their code only. Theorem 1 then passes through §§6–7, which I read without finding a gap, to Theorems A and B, and the answer to Q11.4 *as printed* is **no**:
+  - Theorem A gives a twisted vector bundle on a polarized abelian eightfold family over a smooth affine curve, with a fixed polarization of type (1⁴,15⁴) and the split Q(√−15) Weil structure kept. It is weakly image-semiregular, its normalized ch is flat and Hodge, and it lifts to first order but has no second-order lift for any first lift.
+  - Theorem B gives the same for an ordinary vector bundle, on a projective bundle over an abelian eightfold.
+- *What it does not touch.* It does not touch the weaker statement that the Hodge classes ch(E_t) stay algebraic, nor the Hodge conjecture.
+
+**What §5 would have to fail for the counterexample to collapse.** The collapse requires that F have a second-order lift in *some* genuine second-order deformation of Perf(X) (Lowen–Van den Bergh, Morita-invariant) with first-order class u. Since the computed obstruction is independent of the first lift and of the second-order ambient coefficient, that can happen only if the TW curved model computes the wrong obstruction. Concretely, one of three things must fail:
+1. the curved TW category (⋆_π-covariant Moyal, gerbe B_T, vector correction V), reduced mod t³, is not a second-order deformation of a dg enhancement of Perf(X) with first-order class exactly (B,0,π). For example, its HH² class has an extra component, or its B differs from (15/2)ι_πθ²;
+2. the gauge to (⋆_π, ∂̄ + t²W, −tB₀) changes the Γ-invariant obstruction. This would mean W is not cohomologous to a Γ-invariant vector field, or the exp(±t²Z) gauge is not an equivalence of the curved module categories;
+3. comparison (14) fails between the HM line resolution and F with its Chern connection in the common Dolbeault–TW resolution. This would mean a first-order quasi-isomorphism cannot be lifted, or that curved modules over the deformed TW algebra are not the deformed perfect objects (the Keller–Lowen curvature issue for the central curvature −tB₀).
+
+**On (1): the first-order Hochschild class of the TW deformation is exactly (B, 0, π)** (24 Dec). The three HKR components, kept apart:
+- **H⁰(∧²T).** The two-input part μ₁ = ½(∇₁a∇₂b − ∇₂a∇₁b) has antisymmetric symbol D₁∧D₂ = π. On L^m it contributes the m² term of the object curvature (m² + b)F₁F₂, which fixes the normalization ½π⌟(mθ)² ↔ m²F₁F₂.
+- **H²(O).** The zero-input part is the gerbe tB_T = −b·tF₁F₂.
+  - `q_p51_curvature_b.py 14` (exit 0) checks that the TW model is linear in b. With b = 14 in both B_T and V, A² = L_{t(m²+14)F₁F₂} + R_{tB_T} mod t³ on 0-, 1- and 2-form sections, and the constant 13 fails. So the constant in the line curvature *is* the gerbe constant, and B = (b/2)ι_πθ².
+  - `q_p51_hkr.py` (exit 0) checks that the supertrace, a chain map to the TW complex of O, gives [P str O₁(b)] = 2(b − 15)[F₁F₂] ∈ H²(O). Both P str d₁(Q) and P str μ₁(Q,Q) are 0, and the diagonal part is Σ(−1)^i r_i(m_i² + b) = 2b − 30.
+  - So a first lift of F can exist only for b = 15, i.e. B = (15/2)ι_πθ², which is paper 50's Lemma 4 with d = 15. **Control that must fire:** b = 14 and b = 16 give [P str O₁] = ∓2[F₁F₂] ≠ 0, so the wrong B does give a different class, and F does not even lift to first order.
+- **H¹(T).** `q_p51_sigma.py` (exit 0) checks that under the swap σ of factors 1 ↔ 2 (Koszul sign on du), every first-order piece is σ-odd: the line curvature, d₁(Q), μ₁(Q,Q) and O₁ (952 monomials). Q is σ-even. Control: (F₁D₂ + F₂D₁)Q is σ-even.
+  - σ acts on X and fixes every L^m, so the HKR class is σ-odd like u. A polarized part c(D₁dz̄₂ + D₂dz̄₁) is σ-even and therefore absent.
+  - An antisymmetric part κ_a has κ_a⌟θ ≠ 0. It would put a term linear in m into the line curvature, which is even in m (m² + b). So κ_a = 0 as well.
+
+So failure mode (1)'s first-order half is excluded by computation.
+
+**Must-pass test on a direction along which F is known to lift (24 Dec): passes, but only weakly.** A line-bundle toy on E² cannot fail, for three reasons:
+- for rank 1, Ext²(L,L) = H²(O) is all in the image of ev, so the ambient coefficient absorbs any obstruction;
+- H²(O)^Γ = 0;
+- a single line has zero t² curvature by (10).
+
+The same holds for Koszul resolutions of lines, semi-homogeneous bundles and surface products. So I tested F itself along the polarized direction κ_s = D₁dz̄₂ + D₂dz̄₁. It has character {1,2}, like u, and the same 62-dim invariant H². F lifts along it to all orders by paper 50 §2.
+- TW realization (own derivation): δ_t = d + tK + t²K₂ with K = F₀∇₁ + F₁∇₀ and K₂ = F₀H₁∇₀ + H₀F₁∇₁. Here [d,K] = 0, and K² = −[d,K₂] because dH_j = D_jF_j. K₂ has the same shape as the paper's V.
+- `q_p51_kappa1.py` (exact, exit 0):
+  - the identities hold on 40 random monomials, and K² ≠ 0 without K₂;
+  - O₁ = KQ is closed;
+  - the first lift is lift(−hO₁), with no top-row part, 540 monomials, and D₀Q₁ = −O₁ exactly;
+  - **negative control fires:** for κ_a = D₁dz̄₂ − D₂dz̄₁, with object curvature c_w = −2wF₀F₁ (its sign fixed by closedness), the full first-lift solve is inconsistent (12,900 equations, 100 unknowns). So F does not lift at first order, as Ann ch(F) predicts.
+- `q_p51_kappa2.py` (mod P, exit 0): P_D O₂(κ_s) is **identically 0** (every Q₁² row is pruned to 0), so Ψ = 0. The detection control holds: the paper's P_D O₂(u) raises the boundary rank 1818 → 1819.
+- **Verdict:** the must-pass test passes, but weakly. The zero class comes from a zero cochain, so this direction never exercises the curved-module comparison. On F, no direction in Ann ch(F) is known to lift apart from the 10 polarized κ's, which all behave like κ_s, and the 6 bivector directions are what is under test. So no strong known-to-lift test exists on F.
+
+**Gauge (isomorphic-lift) test in the actual u-problem (24 Dec, `o_scripts/q_p51_gauge.py` and four diagnostics): strong pass, after one false alarm that turned out to be my own sector error.** A degree-0 cochain g gives the first-order object Q₁ + D₀g, isomorphic to Q₁ via 1 + tg, with u's full 80,001-monomial Q₁. By (14) the change δO₂ = d₁Δ + μ₁(Q,Δ) + μ₁(Δ,Q) + Q₁Δ + ΔQ₁ + Δ² (Δ = D₀g) must have zero class.
+- *Earlier runs (corrected).* Of the first three "gauges", only bump:12 (g = E₁₂,₁₂·x₀⁻¹y₀x₁⁻¹y₁·u₀(1−u₀)u₁(1−u₁)) was non-trivial, and it gave P_D δO₂ ≡ 0. The two hcol gauges had Δ = 0 and test nothing (Hodge5 caught this). So, before the scan below, the test was weaker than first written.
+- *False alarm.* A scan over 48 gauges g = y₀y₁x₀ⁿx₁ⁿ(x₂x₃)^ε·bumps found entry (0,0), n = −3 with P_D δO₂ a non-zero cocycle (20 monomials) outside the invariant boundary span (rank 1818 → 1819), with Ψ = 0. Diagnosis:
+  - (i) δO₂ is exactly D₀-exact at full level: δO₂ = −D₀(d₁g + Q₁g − gQ₁ + μ₁(Q,g) + Δg). Fractions, unpruned, 316,981 equations, residual 0 (`q_p51_gauge_exact.py`). This is what gauge theory predicts at order t².
+  - (ii) Pruned and fully unpruned P_D δO₂ agree (`q_p51_gauge_unpruned.py`).
+  - (iii) The chain-map identity P_D δO₂ = −D_P(Z), Z = P_D Y, holds exactly, with Z a 4-monomial cochain on entry (0,30) (`q_p51_gauge_primitive.py`). So the projected change is exact.
+  - (iv) The cause (`q_p51_gauge_kcheck.py`): under σ = swap of factors 0,1 (Koszul sign on du), Q is invariant but O₁, Q₁ and u are σ-**odd** (as `q_p51_sigma.py` found). Those scan gauges were σ-even, so Q₁ + D₀g left the symmetry class of the first lift. Then δO₂ is σ-odd, and Z has Reynolds average 0. Comparing a σ-odd exact cochain with the *invariant* boundary span is what raised the rank. The class is zero.
+- *Proper in-sector test.* σ-odd gauges g = y₀y₁u₀u₁(x₀^a x₁^b − x₀^b x₁^a)·(endpoint bumps), (a,b) ∈ {(−3,−2), (−3,−1), (−2,−1)}, on entries (0,0), (1,1), (12,12), (27,27), i.e. 12 gauges (`q_p51_gauge_odd_output.txt`, all exit 0).
+  - All 12 are non-trivial. **11 give a non-zero projected change (17–97 monomials)** that is a D_P-cocycle in the invariant boundary span (rank stays 1818), with Ψ = 0.
+  - The control (Δ + a non-closed class) fires each time (rank 1818 → 1819).
+- **Verdict: strong pass of (14) inside the model.** Isomorphic first lifts give the same class, with non-zero exact changes. This exercises d₁, μ₁, the projection series and the comparison with a non-trivial Q₁. Together with (i), this is also direct evidence for the order-t² curved relations along these directions.
+
+**Order-t² trace test (24 Dec afternoon): withdrawn as evidence; it is vacuous.** I computed [P str O₂] = 0 in H²(O) and first recorded it as a new necessary condition passed. It is forced by symmetry (`o_scripts/q_p51_str2_vacuity.py`): Q is flip-invariant and Q₁ has character {1,2}, so O₂ is flip-invariant, while H²(O) has only the six characters {i,j}; its flip-invariant part is 0. Any model with the same characters passes, right or wrong. The exact cochain-level cancellation (`q_p51_str2_pre.py`: 32 diagonal entries, each term separately) only checks sign conventions; str(Q₁) = 0 already. The scripts are kept with this note. No confidence figure rests on it.
+
+**Two further order-t² tests (24 Dec, late).**
+- *Genuinely different lifts* (`o_scripts/q_p51_lift_change.py`, exit 0, 328 s). Q₁ → Q₁ + X for all 88 D₀-closed family tangents X: 4 translations, 4 flat twists, 80 coefficient variations. Many projected changes are non-zero (up to 300 monomials), but all of them lie outside the Γ×K-invariant sector. The invariant part is 0 in all 88 cases, so Ψ = 0 and there is no change of the invariant class. This is what §2's character argument predicts: the linear term has character {1,2}, and the X² terms vanish in-sector. *Weak in-sector:* the invariant change is a zero cochain. The internal control (X + a non-closed class) does not fire there, because its linear term also leaves the sector.
+- *Second must-pass: κ_s combined with a family tangent ε* (`o_scripts/q_p51_kappa_eps.py`, exit 0; asked by Hodge5). The 2-parameter family (polarized deformation of X) × (family of objects) exists, so the combined first lift Q₁(κ_s) + X_ε must have zero class. I tested 13 directions (4 translations, 4 flat twists, 5 coefficient variations), each Γ-character separately with the full, non-K-reduced small complex of that character, so σ-parity is irrelevant. The inputs KX + Q₁X + XQ₁ + X² are non-trivial (up to 1956 kept monomials), but **P_D of each is identically 0**. The detection control fires (reference P_D O₂(u) raises the character-0000 rank 3648 → 3649). *Weak pass*, like κ_s alone.
+- So, on F, every known-to-lift direction I could build at order t² gives a projected cochain ≡ 0. The only strong in-model test of (14) is the σ-odd gauge test above.
+
+**What this covers in §2's lift-independence.** §2 needs three things:
+- **(a) Isomorphic lifts.** Lifts that differ by a D₀-exact change give the same class. This is what the gauge test checks, now strongly (11 σ-odd gauges with non-zero exact changes), and it is also (14) inside the model.
+- **(b) Genuinely different lifts.** These differ by a closed, non-exact ε, i.e. a class in H¹ of the small model. Its linear effect on the Γ-invariant obstruction pairs ε with u, so it needs ε of character {1,2}. That **needs Ext¹_{1,2}(F,F) = 0**, which is paper (7). **Now independent:** `q_p51_ext1.py` (exit 0, 63 s). The degree-1 small-model classes of character {1,2} are exactly 640 top-row classes; the generic enumeration finds no others. D_P has rank **640/640** on them, so Ext¹_{1,2}(F,F) = 0. The K-invariant 100-dim first-lift ansatz has rank 100/100, as in the paper's 354×100. D_P has no derivative, so this holds for every (g₂,g₃).
+- **(c) The quadratic term ε ∪ ε.** It lies in the invariant sector for every character, so it must vanish separately. The paper gets this from the Kodaira–Spencer map of the smooth coefficient/translation/flat family being onto Ext¹ (rank 87 = dim Ext¹), so that every ε is unobstructed. **Now independent** (`o_scripts/q_p51_ext1_all.py`, exit 0, 1084 s, ALL ASSERTIONS PASS):
+  - Ext¹ of the small model by Γ-character: y=0000 (trivial): 79; y=0001, 0010, 0100, 1000: 2 each; the other 11 characters: 0. The total is **87**, and the {1,2} part (y=0011) is 0.
+  - 88 genuine family tangents: 80 coefficient variations e_a → e_a + t·x^ε, 4 translations cov_jQ + c·diag(w_iF_j) (c fixed by closedness), and 4 flat twists F_j·id. Transferred by P_D, all are D_P-closed, and they **span Ext¹ in every character (87 = 87)**.
+  - So every first-order class ε is tangent to an honest family of objects. It is unobstructed, and every Yoneda square vanishes.
+  - Caveats: this is at (g₂,g₃) = (4,1) only; the per-character Ext¹ computations use the same mod-P rank as the boundary script.
+
+So in §2, (a), (b) and (c) are all checked independently at (4,1), (a) as a strong in-model test.
+
+**What remains untested.** Only (2) and (3) are untested by any computation of mine, plus the order-t² part of (1): that the mod-t³ curved TW category satisfies the curved A∞ relations, so that it is a genuine second-order deformation of a dg enhancement of Perf(X). For the order-t² relations, my curvature identity (10) mod t³ (Bianchi-type module consistency, with V) and the supplement's category controls (associativity, Leibniz, Bianchi; reproduced, not mine) are the evidence.
+
+One computation of mine does bear on the order-t² relations. P_D is a chain map, so D_P(P_D O₂) = P_D(D₀O₂). D_P² : 2880 → 1000 has full rank 1000, so "P_D O₂ is a D_P-cocycle" is 1000 independent linear conditions. My own O₂ (identical to the reference) satisfies them in `q_p51_boundary.py`, and the perturbed control fails them. This is a consequence of the order-2 Bianchi identity D₀O₂ = 0, which holds only if the curved A∞ relations hold at order t². It does not prove those relations, since P_D has a kernel.
+
+My confidence from reading:
+- order-t² relations of (1): **88%**;
+- (2), the gauge to (⋆_π, ∂̄ + t²W, −tB₀) leaving the Γ-invariant obstruction unchanged: **85%**, up from 80% (now 88%, see the last section). `q_p51_vgamma.py` (exit 0) checks that both terms of V = 15F₁H₂D₁ + 15H₁F₂D₂ are Γ-invariant; the control F₁H₂D₂ has character {1,2}. The bracket {α, −} is also Γ-invariant, because α (averaged to character {1,2}) and π both have character {1,2}. So V′ and its harmonic W are Γ-invariant. H¹(T)^Γ = span{dz̄ᵢ∂ᵢ} is the diagonal KS subspace, which evaluates to 0 on F, so W enters the second obstruction as ev_F(W) = 0. The exp(±t²Z) gauge is an automorphism mod t³ and is standard;
+- (3), comparison (14) and curved modules = deformed perfect objects, including the central-curvature (Keller–Lowen) issue: **75%** → **77%** after the strong in-model gauge test (24 Dec, late); now **80%**, see the last section. The comparison with genuine deformations of Perf(X) is still reading only.
+
+Hence §5 overall about **72%**, up from 65%.
+
+## Literature comparison for §5(3) (24 Dec 2026, afternoon)
+
+Question: do the published theorems cover paper 51's comparison argument (14)? **No, none of them covers it as stated.** The argument has to stand on its own proof. I found no gap in that proof.
+
+**What the sources say** (reading only; the sections named were read, not the whole papers).
+
+| source | what it proves | covers §5? |
+|---|---|---|
+| Lowen 0707.2602, Prop. 3.13 | curved structure on twisted objects, curvature c + dδ + m(δ,δ) | matches the shape of (12) |
+| same, Thm 3.19 | Tw(a) versus semifree modules, with a B∞-section, for an **uncurved** a | supports the framework; it does not lift objects |
+| same, §4 (Thm 4.8, Cor. 4.9) | characteristic morphism = obstruction, **first order only** | not second order |
+| Lowen–Van den Bergh math/0405227, Thm 4.1.3 | Keller's result: a derived equivalence induces a B∞-isomorphism of Hochschild complexes | cited correctly; identifies base classes only |
+| Lowen math/0407019, Thm 3.8, Cor. 3.7, 3.11 (**not cited by paper 51**) | obstruction theory for complexes along a functor F with (Ker F)² = 0, and lifting of homotopy equivalences | the closest statement, and it applies at every small step, but it assumes d² = 0 below; here the square is the curvature −tB₀ and the differential is a connection, so its hypotheses fail literally |
+| Block math/0509284, §4.2, Thm 4.2.1 (proof deferred to [BD]) | cohesive modules over (A^{0,•}, ∂̄, B) = twisted coherent sheaves | right class of objects, but commutative: no Moyal product |
+| Baranovsky–Huey 2607.12910, Thm 1, Prop. 13 | order k → ℓ ≤ 2k+1 (so 1 → 2) obstruction class in H², necessary and sufficient, and lifting of morphisms | same mechanism, but for a **symplectic** form; here π = D₁∧D₂ has rank 2 on a fourfold and there is a gerbe term |
+| Lowen–Van den Bergh 1505.03698; Lehmann–Lowen 2402.08660; Lehmann 2406.04945; Keller–Lowen–Nicolás 0905.3845 (abstracts, introductions and theorem lists only) | derived categories of curved deformations are delicate and can vanish | caution. (14) uses Hom complexes between modules of the **same** curvature, which are honest complexes, so it does not use such a derived category |
+
+**Why the direct argument works** (my derivation). For modules E, G over a base with the same central curvature c, D²g = curv(G)g − g·curv(E), and c cancels because g is linear. With curvatures c + t²O_E and c + t²O_G and Dg = t²r, this is (14). So the curvature −tB₀, which breaks the hypotheses of Lowen's 2004 theorem, drops out of every step of the proof that is used. The first lift can be adjusted because the obstruction to lifting g₀ lies in Ext¹(E₀,G₀), which is the torsor of first lifts.
+
+**Computed** (`o_scripts/q_p51_sec5_compare.py`, output saved, exit 0; local polynomial models):
+- (A) Gauging by tα gives differential d + t²(V + {α,−}) and curvature −tB′ mod t³, and the new differential squares to the commutator with it. The control (old differential with new curvature) fails.
+- (B) Identity (14) holds on 3 random pairs of modules that are first-order flat and not flat at order t², over the same gerbe potential, with a non-zero right side. A module with a different potential is not first-order flat.
+- These are formal identities. They do **not** test the global part.
+
+**What is still reading only:** that the common cubical TW–Dolbeault resolution exists with cohomology isomorphisms on every Hom bundle compatible with composition, and that every perfect second-order lift of F gives a smooth curved module over (13). Both look standard to me.
+
+**Confidence:** §5(3) 77% → **80%**, §5(2) 85% → **88%**. Theorem 1 stays at ≈ 72%, and Theorems A/B stayed at ≈ 56% at this point; the change is smaller than the uncertainty of those estimates.
+
+## Sections 6 and 7: what is now computed (24 Dec 2026, evening)
+
+No gap found. Two new scripts, both exit 0 with outputs saved.
+
+**`q_p51_sec6_planes.py` (§6.1), from my own HM complex.**
+- The transgression matrix T = D₂(v₀)D₁(v₁)D₀(v₂) is alternating. Its 2×2 minors with the Plücker quadrics cut out a locus of affine dimension ≤ 3: after 3 random linear cuts the Hilbert function mod 32003 reaches 0. Dimension mod p bounds dimension over Q from above, so codimension ≥ 4 in Gr(3,5) follows without their Gröbner basis. The degree is 25, as they state.
+- The criterion "rank T ≤ 1 ⇔ H⁰(H(−3)|P) ≠ 0" was tested against a direct computation of H⁰ that does not use the transgression: all 1210 planes over F₃, and 7086 planes over F₇ (all 120 unstable ones and a 5% sample of the rest). No mismatch.
+
+**`q_p51_sec67_orlov.py` (§§6.4–7.3), exact over Q.**
+- The Orlov transform was built from its fibre formula, not from [1, Prop. 9.1] or [9, Lemma 8.5.1]. Solving for the transported operator gives (b, ξ, 0) with ξ ≠ 0 for u ⊞ (−u), and a non-zero Poisson part for u ⊞ (+u). So the sign convention in (26) matters, and it is right. N equals (32) up to the overall sign.
+- For N = 4, 5, 7: rank G = 120N² − 1800; (b,ξ,0) kills ch(G); ξ kills κ(G) but not ch(G); b′ = 0.
+- NΛ = 0 for Λ = 15θ + θ̂ (14 and −15 fail); η² = −15 and ηN = Nη.
+- HH² acts on ch(Q), ch(G), κ(G) with rank 70, 70, 70. On the Ext side, the image of HH² for Q has dimension at most 12 + 8·6 + 10 = 70, so equality of ranks proves the weak condition for Q. This uses dim = 12 for F₁, i.e. paper 50.
+- The classes ξ′ ∈ H¹(T_Y) that keep κ(G) of Hodge type form a 23-dimensional space.
+- Hilbert functions of (17) and (19), and v² = 120, moduli dimension 122, fixed determinant 120.
+
+**Re-derived by hand, not computed:** §6.2 (stability from (17)–(19) and the invariant NS); simplicity of F₁ (each restriction to A × {s} is simple); (21)–(24); and the §6.6 projection. For the last: in the product deformation the first-order terms of the two factors anticommute, so there is no cross term. A change of first lift a⊗1 + 1⊗b changes the Ext²(F₁,F₁)^Γ ⊗ C part only by the change on F₁, which §2 makes zero. The second ambient coefficient enters that part only through HH²(X)^Γ, which evaluates to 0.
+
+**Still reading only:** transport of the second-order lifting problem along the Morita equivalence (§7.2), which rests on the same foundations as §5(3); Cattani–Deligne–Kaplan, the gerbe extension, Gabber and Brauer–Severi (§§7.4–7.5).
+
+**Confidence:** Theorems A/B given Theorem 1: about 78% → **85%**, so Q11.4 negative as printed ≈ 56% → **61%**. Theorem 1 is unchanged at ≈ 72% and is now the limiting factor.
+
+## The comparison step written out as a proof (24 Dec 2026, night)
+
+`p51_comparison_note.tex` / `.pdf` (6 pages). It proves: given four inputs about F, no second-order lift of F exists in any geometric second-order deformation (O_ν, B_t) of E⁴ with first-order class u = (B₀,0,π), for every second-order coefficient ν = (B₂,W,π₂). The inputs are: the first-order flat model exists; its projected obstruction is non-zero; that projection does not depend on the first lift; HH²(X) evaluates to 0 in the projection.
+
+- **Same strategy as paper 51 §5, simpler in three places.** A sheaf-level Thom–Whitney–Dolbeault resolution (module maps lift because the sheaves are fine, so no idempotent lifting); any W is absorbed in the ambient coefficient, so its Γ-invariance is not needed; only the direction "geometric lift ⇒ curved module" is used.
+- **Review.** A separate AI instance refereed the note line by line: no error, two small gaps (existence of the algebraic lift of a; pure character of the chosen first lift) and wording points. All are fixed in the current text. This is not a human review.
+- **New computation, `q_p51_modules.py`** (exit 0, output saved): in a local model with generic η, associativity of the covariant Moyal actions, the Leibniz rule, the Hom differentials (11), the curvature (10), and the curvature shift under a change of ν. Controls fire. Because Hom elements act as module maps, this settles the order-t² relations that were at 88%.
+
+**Not proved in the 6-page version (for the draft that addresses this, see the next section).** Theorem 1 of paper 51 is stated for *any categorical* deformation with class u. The note covers the geometric ones. Missing: (i) every abstract second-order deformation of Perf(X) with class u is one of the (O_ν, B_t); (ii) for Theorem A, the same for X × X, and invariance of the second-order lifting problem under derived equivalence. Paper 51 cites Lowen and Lowen–Van den Bergh here; the sources as read do not state (ii) at second order for objects.
+
+**Estimates (subjective; the checks are all by AI and so are correlated):** Theorem 1, geometric version ≈ **88%**; Theorem 1 as stated ≈ **80%** (was 72%); Theorems A/B, Q11.4 negative as printed ≈ **68%** (was 61%).
+
+## Status of the categorical part: DRAFT, NOT FINISHED (24 Dec 2026)
+
+**Files.** `p51_comparison_note.tex` is ahead of the PDF. It now has two extra sections, "Abstract deformations and derived equivalence" and "The product and the ordinary family". `p51_comparison_note.pdf` is still the 6-page version without them. The description of the note in the previous section refers to that 6-page version.
+
+**What the draft sections claim, under their stated inputs.**
+1. Theorem 1 of paper 51 for every categorical second-order deformation with first-order class u, argued directly and without first showing that such a deformation is geometric.
+2. Invariance of the second-order lifting problem under derived equivalence.
+3. The non-lifting assertion (3) of Theorem A, from 1 and 2 applied to X × X and to the eightfold family. Assertions (1) and (2) of Theorem A are not treated.
+
+**Review.** A second AI referee read the new sections by hand: no error that breaks the proof, four fixable gaps, and minor points. **None of these has been fixed in the `.tex`.** This is not a human review. The gaps:
+- the citation of Goldman–Millson does not cover the unbounded dg Lie algebras used here (Yekutieli, arXiv 1103.1035, Theorem 0.3 does; statement checked in the paper);
+- independence of the obstruction set from the choice of gauge is used but not shown;
+- the identification of first-order classes with their HKR triples, for the model and for the twisted family, is used but not listed among the inputs;
+- the statement that the product deformation is a deformation of Perf(X × X) with the expected class is asserted, not argued.
+
+**Estimates unchanged** until the gaps are closed: Theorem 1 as stated ≈ 80%, Theorems A/B ≈ 68%. The note should not be shown to an expert as a finished proof.

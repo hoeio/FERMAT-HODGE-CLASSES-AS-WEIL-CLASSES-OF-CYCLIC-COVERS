@@ -1,0 +1,5 @@
+rank Xi = 12 / 28, ker = 16
+u = (B, 0, pi) exists in ker Xi; its O2 (gerby) part: {'O2[0,1]': 15}
+rank of ker -> wedge^2 T: 6
+line complex ch coefficients (basis theta^k/k!): [2, 0, -30, 0, 450]
+ALL ASSERTIONS PASS

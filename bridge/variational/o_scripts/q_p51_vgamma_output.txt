@@ -1,0 +1,4 @@
+V term 0: Gamma-characters [0] (0 = invariant)
+V term 1: Gamma-characters [0] (0 = invariant)
+control F1 H2 D2: characters [3]
+ALL ASSERTIONS PASS

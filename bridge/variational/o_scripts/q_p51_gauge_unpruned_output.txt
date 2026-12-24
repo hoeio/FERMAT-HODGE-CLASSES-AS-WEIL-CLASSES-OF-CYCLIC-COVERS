@@ -1,0 +1,8 @@
+  input (pruned): 13126 monomials (69s)
+pruned P_D dO_2: 20 monomials (77s)
+  input (UNPRUNED): 305947 monomials (80s)
+unpruned P_D dO_2: 20 monomials (120s)
+pruned == unpruned: True
+pruned: cocycle True; rank 1818 -> 1819; Psi = 0
+unpruned: cocycle True; rank 1818 -> 1819; Psi = 0
+done (125s)
