@@ -8,7 +8,6 @@ F lifts along kappa_s to all orders (paper 50 §2), so the invariant class [P_D 
 Detection control: the paper-51 class P_D O_2(u) (reference = our own recomputation) raises the rank to 1819."""
 import json
 import pathlib
-import pickle
 import sys
 import time
 from fractions import Fraction as Fr
@@ -19,7 +18,7 @@ import q_p51_boundary as Bd
 t0 = time.time()
 TERM, P = S.TERM, S.P
 Q = S.cmod(S.M.Q)
-Q1 = S.cmod(pickle.load(open(sys.argv[1], 'rb')))   # safe: our own file, written by q_p51_kappa1.py in this session
+Q1 = S.cmod({(a, b): {tuple(m): Fr(c) for m, c in A} for a, b, A in json.load(open(sys.argv[1]))})   # JSON from q_p51_kappa1.py
 H = [S.cmod({0: S.M.padd(S.M.mono(n=tuple(1 if i == j else 0 for i in range(4))),
                           S.M.pmul(S.M.UJ[j], S.M.pD(S.M.ETA[j], j)))})[0] for j in range(4)]
 F0H1, H0F1 = S.pmul(S.FF[0], H[1]), S.pmul(H[0], S.FF[1])

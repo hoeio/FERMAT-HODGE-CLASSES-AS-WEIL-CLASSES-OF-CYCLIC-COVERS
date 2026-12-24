@@ -1,0 +1,11 @@
+g = dense: Q(g) has 75 entries, 1200 monomials; Q(g)^2 = 0 (0s)
+88 family tangents transferred at g, all D_P(g)-closed (4s)
+  character 0000: dim Ext^1 = 79, spanned by tangents: 79  (at id: 79) (350s)
+  character 0001: dim Ext^1 = 2, spanned by tangents: 2  (at id: 2) (748s)
+  character 0010: dim Ext^1 = 2, spanned by tangents: 2  (at id: 2) (1133s)
+  character 0100: dim Ext^1 = 2, spanned by tangents: 2  (at id: 2) (1512s)
+  character 1000: dim Ext^1 = 2, spanned by tangents: 2  (at id: 2) (1861s)
+  character 0011: dim Ext^1 = 0, spanned by tangents: 0  (at id: 0) (2471s)
+total over these characters 87 (2471s)
+ALL ASSERTIONS PASS (2471s)
+exit 0

@@ -9,11 +9,10 @@ P_D dO_2 restricted to y is a D_P-cocycle and lies in the span of D_P(degree-1 s
 on y = 0 also Psi(Reynolds) = 0.  Sectors: D_P preserves the y-character, so testing each one is exact; no K
 reduction is used, so the sigma-parity of the combined lift does not matter.
 Detection control: the paper-51 reference P_D O_2(u) added to the y = 0 part raises the rank.
-argv[1] = pickle of Q_1(kappa_s) written by q_p51_kappa1.py (own file)."""
+argv[1] = JSON file of Q_1(kappa_s) written by q_p51_kappa1.py (own file)."""
 import itertools
 import json
 import pathlib
-import pickle
 import sys
 import time
 from fractions import Fraction as Fr
@@ -25,7 +24,7 @@ M = S.M
 t0 = time.time()
 TERM, WEIGHT, P, INV2 = S.TERM, S.WEIGHT, S.P, S.INV2
 Q = S.cmod(M.Q)
-Q1 = S.cmod(pickle.load(open(sys.argv[1], 'rb')))   # safe: own file
+Q1 = S.cmod({(a, b): {tuple(m): Fr(c) for m, c in A} for a, b, A in json.load(open(sys.argv[1]))})   # JSON from q_p51_kappa1.py
 H = [S.cmod({0: M.padd(M.mono(n=tuple(1 if i == j else 0 for i in range(4))),
                        M.pmul(M.UJ[j], M.pD(M.ETA[j], j)))})[0] for j in range(4)]
 

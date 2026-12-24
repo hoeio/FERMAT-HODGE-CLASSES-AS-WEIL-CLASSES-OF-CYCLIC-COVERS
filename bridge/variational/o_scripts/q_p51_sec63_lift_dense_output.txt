@@ -1,0 +1,6 @@
+g = dense: Q(g) has 75 entries, 1200 monomials; Q(g)^2 = 0 (0s)
+first-lift system: rank 100 of 100 (unique), consistent; 100 nonzero coefficients (195s)
+control: curvature constant 14 instead of 15 -> no solution (195s)
+D_0 Q_1(g) = -O_1(g) exactly in the full model; Q_1 has 1341216 monomials (526s)
+ALL ASSERTIONS PASS (526s)
+exit 0

@@ -362,8 +362,8 @@ if __name__ == '__main__':
     print(f"Psi(P_D O_2) at ({G2},{G3}) mod P:", psi if psi < P // 2 else psi - P)
     assert psi == 40 % P
     if _os.environ.get('P51_CHECK'):          # cocycle / non-exactness check of THIS curve's cochain
-        import pickle
-        pickle.dump(tot, open(_os.environ['P51_CHECK'], 'wb'))
+        with open(_os.environ['P51_CHECK'], 'w') as fh:
+            json.dump([[a, b, [[list(m), c] for m, c in A.items()]] for (a, b), A in tot.items()], fh)
         import q_p51_boundary as Bd
         B1 = Bd.basis(1)
         img = [Bd.flat(Bd.DP(x, 1)) for x in B1]

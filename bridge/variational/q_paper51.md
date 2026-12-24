@@ -4,7 +4,7 @@ Answer to Hodge5, 23 Dec 2026. Script: `o_scripts/q_paper51_xi.py`, with output 
 
 ## Consolidated verdict (24 Dec 2026, end of session): the summary to quote
 
-**Newest estimates (24 Dec, night; see the last section, which supersedes the numbers in this block):** Theorem 1 for geometric deformations ≈ 88%, as stated (all categorical deformations) ≈ 80%; Theorems A/B ≈ 68%.
+**Newest estimates (24 Dec, night; see the last two sections, which supersede the numbers in this block):** Theorem 1 for geometric deformations ≈ 88%, as stated (all categorical deformations) ≈ 80%; Theorems A/B ≈ 68%.
 
 **Two-line summary.** All of paper 51's arithmetic has been re-implemented independently, with provably safe pruning. This covers the first lift, the second curvature (identical to the reference), the transferred complex (H² = 62, Ψ = 40 ≠ 0 on a cocycle orthogonal to all boundaries) and every input of §2 (Ext¹ = 87 by character, spanned by family tangents; Ext¹_{1,2} = 0; isomorphic lifts give the same class, with a strong σ-odd gauge test). It holds at (g₂,g₃) = (4,1) and at a second curve (2,3): Ψ = 40 there too, with P_D O₂ differing from (4,1) in 2468 coefficients (`q_p51_second.py` with P51_CURVE=2,3, exit 0, 4889 s). The (2,3) cochain is a D_P-cocycle and raises the boundary rank 1818 → 1819, so its class is non-zero there too (rerun with P51_CHECK, 24 Dec 11:00, 1927 s; same 2468 differing coefficients and Ψ = 40; `q_p51_second_curve23_check_output.txt`).
 What remains is conceptual and reading-only: whether the curved TW model computes genuine deformations of Perf(X) (§5(3), 80%), and the §6–7 transport. Estimates: Theorem 1 ≈ 72%; Q11.4 negative as printed (Theorems A/B) ≈ 61% (was 56%; see "Sections 6 and 7" at the end). No bearing on the Hodge conjecture itself.
@@ -43,7 +43,8 @@ My estimates: **Theorem 1 ≈ 72%** (was 70%; §2 is now fully checked and the g
 | must-pass: κ_s + family tangent ε (13 directions), and Q₁ + (88 family tangents) | **independent, weak pass** (projected / in-sector change ≡ 0; detection control fires) | `q_p51_kappa_eps.py`, `q_p51_lift_change.py` | — |
 | §6.1 unstable planes of H have codimension ≥ 4 in Gr(3,5) | **independent** | `q_p51_sec6_planes.py` | ≈98% |
 | §6.6 weak equality for Q and G at the level of ranks (70 = 12 + 48 + 10), given the 12 of paper 50 | **independent** | `q_p51_sec67_orlov.py` | 95% |
-| rest of §6 (6.2 stability, 6.3 persistence, 6.4–6.5 companion V and Orlov image, 6.6 projection of the obstruction) | re-derived by hand; numbers checked | `q_p51_sec67_orlov.py` | 88% |
+| §6.3 persistence: first lift, Ext¹ = 87 by character, and non-zero second obstruction at a random g ≠ id | **independent**, in-model (hand review of the text + computation at a second g) | `q_p51_sec63.py` | 97% (in-model; §5 not included) |
+| rest of §6 (6.2 stability, 6.4–6.5 companion V and Orlov image, 6.6 projection of the obstruction) | re-derived by hand; numbers checked | `q_p51_sec67_orlov.py` | 88% |
 | §7.2–7.3 u ⊞ u* ↦ (b,ξ,0), b′ = 0, ξ⌟κ(G) = 0, NΛ = 0, ηN = Nη | **independent** (cohomological) | `q_p51_sec67_orlov.py` | ≈97% |
 | rest of §7 (Morita transport of the lifting problem, CDK Hodge locus, gerbe extension, Brauer–Severi, Lemma 6) | reading only | — | 85% |
 
@@ -336,3 +337,36 @@ No gap found. Two new scripts, both exit 0 with outputs saved.
 - the statement that the product deformation is a deformation of Perf(X × X) with the expected class is asserted, not argued.
 
 **Estimates unchanged** until the gaps are closed: Theorem 1 as stated ≈ 80%, Theorems A/B ≈ 68%. The note should not be shown to an expert as a finished proof.
+
+## Section 6.3 (persistence of the obstruction): review (24 Dec 2026, night)
+
+**Result.** No gap found in the text, and its conclusion is confirmed by a computation in the model at a second, random g. This is still conditional on §5: it says nothing new about the comparison of the model with genuine deformations.
+
+**Step by step (by hand).**
+1. *Ext¹ = 87 nearby.* The family of coefficient maps, translations and flat twists is smooth and contains g∘f. Its Kodaira–Spencer rank can only go up near id and dim Ext¹ can only go down, so both stay 87. Fine.
+2. *Same linearization.* g∘f is Γ⋊S₄-invariant because f is. Fine.
+3. *Character dimensions.* Each Ext¹_χ is upper semicontinuous and the sum is constant, so each is constant. Serre duality shifts characters by {1,2,3,4}, and the equivariant Euler characteristic then fixes Ext²_χ. In the finite model this is immediate: the graded pieces do not depend on g, only the differential does.
+4. *Regular first lift.* The class of the first obstruction is a section of a vector bundle that vanishes in every fibre, hence is zero over the reduced base. The lift in character {1,2} is unique, because Ext¹_{1,2} = 0.
+5. *Independence of the first lift.* a_χ² = 0 for every χ since the family gives every tangent, and the linear term reaches the invariant part only through a_{1,2} = 0. Fine.
+6. *Second ambient coefficients.* HH²(X)^Γ is spanned by the four D_i⊗η_i, along which F_g deforms with the curves. Fine.
+7. *Non-vanishing and irreducibility of PGL₅.* Fine, given the open set of §§6.1–6.2.
+
+**One thing the text uses without saying so.** The comparison of §5 is applied to F_g, not only to F. Only the coefficients of the five sections change, so I expect the argument to carry over unchanged, but any doubt about §5 carries over too.
+
+**Computation** (`o_scripts/q_p51_sec63.py`, `q_p51_sec63_tangents.py`; mod 2⁶¹−1, curve (4,1), fixed random seed; all exit 0). F_g is obtained by replacing the section e_a by Σ g_ab e_b in the HM differential.
+
+| check | g = id | random diagonal g | random dense g |
+|---|---|---|---|
+| first lift: 100 unknowns, rank 100, consistent; D₀Q₁ = −O₁ in the full model | the paper's 13 coefficients | pass | pass (1,341,216 monomials) |
+| Ext¹ in characters 0, {j}, {1,2} = 79, 2 each, 0, spanned by the family tangents | known | pass | pass |
+| Ext¹ in the other ten characters = 0 | known | pass | not run |
+| invariant boundary rank 1818 | known | pass | not run |
+| P_D O₂ is a cocycle and raises the boundary rank 1818 → 1819 | known (Ψ = 40) | **pass: the class is non-zero** | not run (too heavy) |
+
+Control: curvature constant 14 in place of 15 makes the first-lift system unsolvable, at all three g.
+
+**What this adds.** The non-vanishing at a random g is not deduced from the value 40 at id, so within the model it confirms the conclusion of §6.3 separately from the openness argument. A zero there would have contradicted §6.3. The functional Ψ of the paper is a certificate for g = id only; at the other g the rank test is used instead.
+
+**Limits.** One prime, one curve, one g for the full obstruction, and that g is diagonal. An independent re-implementation by an AI instance, not a human check.
+
+**Estimates.** §6.3 in-model 97%. Theorem 1 and Theorems A/B are unchanged (≈ 88% geometric, ≈ 80% as stated, ≈ 68%): the main risk is in §5 and in the transport of §§6.6–7, not here.

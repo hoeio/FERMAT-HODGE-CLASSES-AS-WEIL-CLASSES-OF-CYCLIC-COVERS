@@ -1,0 +1,11 @@
+g = diag: Q(g) has 75 entries, 240 monomials; Q(g)^2 = 0 (0s)
+88 family tangents transferred at g, all D_P(g)-closed (0s)
+  character 0000: dim Ext^1 = 79, spanned by tangents: 79  (at id: 79) (10s)
+  character 0001: dim Ext^1 = 2, spanned by tangents: 2  (at id: 2) (22s)
+  character 0010: dim Ext^1 = 2, spanned by tangents: 2  (at id: 2) (34s)
+  character 0100: dim Ext^1 = 2, spanned by tangents: 2  (at id: 2) (50s)
+  character 1000: dim Ext^1 = 2, spanned by tangents: 2  (at id: 2) (67s)
+  character 0011: dim Ext^1 = 0, spanned by tangents: 0  (at id: 0) (91s)
+total over these characters 87 (91s)
+ALL ASSERTIONS PASS (91s)
+exit 0

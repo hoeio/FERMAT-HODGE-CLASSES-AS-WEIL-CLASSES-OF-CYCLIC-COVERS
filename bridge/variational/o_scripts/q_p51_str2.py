@@ -12,7 +12,6 @@ Reads the saved projected cochains: the paper's (4,1) reference (data only) and 
 Also prints which diagonal entries occur at all, since str sees only those."""
 import json
 import pathlib
-import pickle
 import sys
 from fractions import Fraction as Fr
 
@@ -27,7 +26,8 @@ for a, b, Pp in json.loads(pathlib.Path(SP + 'p51_supplement/data/reference_nume
     z = {m: c for m, c in z.items() if c}
     if z:
         ref[(a, b)] = z
-own23 = pickle.load(open(SP + 'p51_PDO2_23.pkl', 'rb'))      # safe: own file from q_p51_second.py --P51_CHECK
+own23 = {(a, b): {tuple(m): c for m, c in A}                   # JSON written by q_p51_second.py with P51_CHECK
+         for a, b, A in json.loads(pathlib.Path(SP + 'p51_PDO2_23.json').read_text())}
 
 
 def strace(C):

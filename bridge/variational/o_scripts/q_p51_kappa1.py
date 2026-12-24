@@ -11,7 +11,7 @@ Negative control: kappa_a = D1 dzb2 - D2 dzb1 (kappa_a -| theta != 0, not in Ann
 has [d, K_a] = -4p F0F1, i.e. object curvature c_w = -2w F0F1; F must NOT lift at first order.
 Stage 1 (exact, Fractions): identities, O_1 = K Q (+ curvature), D_0 O_1 = 0, first-lift solve over the full
 degree-1 character-{1,2} small model (= the 100-dim top-row ansatz), Q_1 saved for stage 2."""
-import pickle
+import json
 import random
 import sys
 import time
@@ -131,7 +131,8 @@ if __name__ == '__main__':
     assert all(M.endpoints_ok(Pp, TERM[k[0]] - TERM[k[1]]) for k, Pp in Q1.items())
     print(f"kappa_s: D_0 Q_1 = -O_1 exactly, endpoint-regular; Q_1 {sum(map(len, Q1.values()))} monomials "
           f"({time.time()-t0:.0f}s)", flush=True)
-    pickle.dump(Q1, open(sys.argv[1], 'wb'))   # argv[1] is the output path ('--pivot' appended after it)
+    with open(sys.argv[1], 'w') as fh:         # argv[1] is the output path ('--pivot' appended after it)
+        json.dump([[a, b, [[list(m), str(c)] for m, c in A.items()]] for (a, b), A in Q1.items()], fh)
     # kappa_a (negative control): object curvature c_w = s * (-2w) F0F1, sign fixed by closedness
     good = []
     for s in (1, -1):
