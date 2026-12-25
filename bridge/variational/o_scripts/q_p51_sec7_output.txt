@@ -1,0 +1,9 @@
+a. Lambda: integral, type (1^4, 15^4), (1,1), positive (smallest eigenvalue 0.722): PASS
+   control: 15 theta - theta^ is indefinite
+b. eta: rational, Hodge, multiplicities (4,4), Lambda(eta,eta) = 15 Lambda, commutes with N;
+   an eta-stable rational Lambda-isotropic subspace of dimension 8 = half of 16 exists, so the type is split: PASS
+c. t = 0.05: defect of kappa_p (p in [2, 3, 4, 5, 6]) 8.2e-16, Lambda 2.5e-16, eta 1.1e-14; controls: c_1(G) 0.20, kappa_2 along a random direction 1.85; smallest eigenvalue of Lambda 0.711
+c. t = (0.2+0.2j): defect of kappa_p (p in [2, 3, 4, 5, 6]) 1.1e-15, Lambda 8.8e-16, eta 1.8e-14; controls: c_1(G) 1.45, kappa_2 along a random direction 24.35; smallest eigenvalue of Lambda 0.446
+d. dimensions of the linear Hodge loci in the 64-dimensional chart: kappa 23, Lambda 36, Lambda+eta 16, all three 7
+ALL ASSERTIONS PASS
+exit 0

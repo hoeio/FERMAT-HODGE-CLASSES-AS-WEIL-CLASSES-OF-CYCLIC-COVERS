@@ -1,32 +1,47 @@
-# rStation paper 51 (v3, 25 Oct 2026): a counterexample to Markman's Question 11.4? Step 1, and what blocked step 2
+# rStation paper 51 (v3, 25 Oct 2026): a negative answer to Markman's Question 11.4? An independent check
 
-Answer to Hodge5, 23 Dec 2026. Script: `o_scripts/q_paper51_xi.py`, with output in `q_paper51_xi_output.txt` (exit 0, ALL ASSERTIONS PASS).
+## Summary (25 Dec 2026): the part to quote
 
-## Consolidated verdict (24 Dec 2026, end of session): the summary to quote
+**The claim.** Paper 51 (cm_symmetry_scout) says that weak image-semiregularity does not suffice to deform a sheaf along with its Hodge classes.
+- *Theorem 1.* The bundle F = f*H ⊗ L⁻⁵ on E⁴ (H is the Horrocks–Mumford bundle) satisfies the weak condition and lifts to first order along u = (B,0,π). It has no second-order lift, whatever the first lift and the second ambient coefficient.
+- *Theorem A.* The same happens for a twisted bundle on an algebraic family of polarized abelian eightfolds.
+- *Theorem B.* The same happens for an ordinary bundle on a projective bundle over an abelian eightfold.
 
-**Newest estimates (24 Dec, night; see the last four sections, which supersede the numbers in this block):** Theorem 1 for geometric deformations ≈ 88%, as stated (all categorical deformations) ≈ 80%; Theorems A/B ≈ 68%.
+**What we found.** We found no error; §7.2 was only read. The main computations of the paper were redone with our own code and agree. The remaining doubt is conceptual and sits in one group of statements, listed below, which we have not proved.
 
-**Two-line summary.** All of paper 51's arithmetic has been re-implemented independently, with provably safe pruning. This covers the first lift, the second curvature (identical to the reference), the transferred complex (H² = 62, Ψ = 40 ≠ 0 on a cocycle orthogonal to all boundaries) and every input of §2 (Ext¹ = 87 by character, spanned by family tangents; Ext¹_{1,2} = 0; isomorphic lifts give the same class, with a strong σ-odd gauge test). It holds at (g₂,g₃) = (4,1) and at a second curve (2,3): Ψ = 40 there too, with P_D O₂ differing from (4,1) in 2468 coefficients (`q_p51_second.py` with P51_CURVE=2,3, exit 0, 4889 s). The (2,3) cochain is a D_P-cocycle and raises the boundary rank 1818 → 1819, so its class is non-zero there too (rerun with P51_CHECK, 24 Dec 11:00, 1927 s; same 2468 differing coefficients and Ψ = 40; `q_p51_second_curve23_check_output.txt`).
-What remains is conceptual and reading-only: whether the curved TW model computes genuine deformations of Perf(X) (§5(3), 80%), and the §6–7 transport. Estimates: Theorem 1 ≈ 72%; Q11.4 negative as printed (Theorems A/B) ≈ 61% (was 56%; see "Sections 6 and 7" at the end). No bearing on the Hodge conjecture itself.
+| | estimate |
+|---|---|
+| Theorem 1 for geometric deformations | ≈ 88% |
+| Theorem 1 as stated (all categorical deformations) | ≈ 80% |
+| Theorems A and B, so a negative answer to Question 11.4 as printed | ≈ 68% |
 
-*Terminology.* "Independent" in this file means an independent re-implementation by another AI instance working in this project (own code, own derivations), not a human check. Confidences marked ≈97% or ≈100% are **in-model** confidences: they say the TW-model computation is right at (g₂,g₃) = (4,1). They say nothing about §5(3), the comparison of the curved TW model with genuine deformations of Perf(X). That comparison remains a reading-only judgment (80%), except for its two formal steps; see "Literature comparison" at the end.
+These are subjective. All checks were made by AI instances of one project, so their errors may be correlated. No human mathematician has checked this file.
 
-**One paragraph.** Paper 51 (cm_symmetry_scout, v3) claims a negative answer to Markman's Question 11.4. F = f*H ⊗ L⁻⁵ on E⁴ satisfies weak image-semiregularity, lifts to first order along u = (B,0,π), and has no second-order lift for any first lift and any second ambient coefficient (Theorem 1). §§6–7 then transport this to an ordinary family: a twisted bundle in a polarized abelian eightfold family (Theorem A), and an untwisted bundle on a projective bundle over an abelian eightfold (Theorem B). The status:
-- **Arithmetic: verified independently at (g₂,g₃) = (4,1), and it stands.** In my own code: the HM complex, the TW model, the first lift, the second curvature, the full transferred invariant complex (H² = 62), boundary annihilation, the non-zero class Ψ = 40, Ext¹_{1,2} = 0, and the first-order HKR class (B,0,π). Only the value 40 for every curve is reproduced and not independent.
-- **Weak equality (paper 50): proved.** Its proof is elementary, and I re-derived it.
-- **The risk is conceptual.** It sits in the comparison of the curved TW model with genuine categorical deformations (§5(3)) and in the §6.6/§7.2 transport, both assessed by reading.
-- **Must-pass tests.** κ_s passes, but weakly (zero cochain). The gauge test passes strongly: 11 σ-odd gauges give non-zero exact projected changes, and the full-level change is exactly D₀-exact. The negative controls fire. A scan false alarm (a σ-even gauge) was traced to a symmetry-sector error in my test.
-- **Pruning is provably safe.** There is an argument, plus an exact unpruned comparison. So Ψ = 40 is a statement about the exact transfer.
+**What is open.**
+1. §5(3): that the curved model computes the lifting problem for every abstract second-order deformation of Perf(X), not only for geometric ones.
+2. §6.6: that the product of the two factor deformations is a deformation of Perf(X × X) with first-order class (26), and that the set of obstructions does not depend on the gauge.
+3. §7.2: that the lifting problem is transported to the eightfold family, whose first-order class is (0,ξ,0).
 
-My estimates: **Theorem 1 ≈ 72%** (was 70%; §2 is now fully checked and the gauge test is strong); **Theorems A/B, i.e. Q11.4 negative as printed, ≈ 61% (was 56%).** If true, this limits the weak-semiregularity route to transporting objects. It does not affect algebraicity of Hodge classes, or the Hodge conjecture.
+The draft `p51_comparison_note.tex` is about these points. It is unfinished and has four known gaps (see "Status of the categorical part").
 
-*Prior-work check (Hodge5, 24 Dec):* a rescan of all 293 rStation Hodge records found one new record besides ours: 293 (triangle-curve towers; it proves no new case). Record 76 (non-PEL eightfolds over Q(√2,ζ₃)) does not overlap with our carriers.
+**What is settled, in the model.**
+- The second obstruction is non-zero at the curves (g₂,g₃) = (4,1) and (2,3), with Ψ = 40 at both.
+- It is also non-zero for F_g at a random diagonal g, as §6.3 needs.
+- The weak condition for F holds: evaluation on HH²(X) has rank 12 and kernel 16, computed on the cochains at three choices of g. The constant 15 comes out of that computation.
+- The companion bundle V of §6.4 exists. An explicit one is given by five general sections of O(1,1), which is simpler than the argument in the paper.
+- The Hodge conditions of §7.3–7.4 hold at finite distance along the curve, not only to first order.
+
+**What it would mean.** If the paper is right, the weak condition alone cannot be used to transport objects, for example towards Weil classes. This says nothing against the algebraicity of Hodge classes and does not bear on the Hodge conjecture itself.
+
+**How to read the table.** "Independent" means re-implemented by another AI instance of this project with its own code. It does not mean a human check. Percentages near 100 are *in-model*: they say that the computation in the Thom–Whitney model is right, and nothing about §5(3). Computations are modulo 2⁶¹−1 or over Q, at the curves named.
+
+**How to read the rest of the file.** The sections after the table are in the order they were written. Estimates in them are those of their date; where they differ from this summary, the summary holds.
 
 | claim | status | evidence | confidence |
 |---|---|---|---|
 | rank Ξ = 12/28, ker 16, u ∈ ker Ξ, B = (15/2)ι_πθ² | **independent** | `q_paper51_xi.py` | ≈100% |
 | HM line complex: qp = 0, d² = 0, ranks (2,8,5), (rk,c₁,c₂) = (2,5,10), ch = e^{±sθ} | **independent** | `q_p51_hm.py`, `q_paper51_xi.py` | ≈100% |
-| weak equality ker ev_F = Ann ch(F) (paper 50) | **re-derived proof** (polarized lifting + sl₂ Cayley–Hamilton + Huang) | reading + re-derivation | 92% |
+| weak equality ker ev_F = Ann ch(F) (paper 50) | **independent** on the cochains (rank 12, kernel 16, at id, a random torus element and a random dense g), and the proof re-derived | `q_p51_sec66.py`, `q_paper51_xi.py` | ≈99% |
 | curvature identity (10) mod t³ | **independent** | `q_p51_curvature.py`; b = 14 variant `q_p51_curvature_b.py` | ≈100% |
 | first-order HKR class of the TW deformation = (B,0,π), components apart | **independent** | `q_p51_hkr.py` (str class 2(b−15)[F₁F₂]), `q_p51_sigma.py`, `q_p51_curvature_b.py` | ≈95% |
 | first lift D₀Q₁ = −O₁ (13 coefficients, 80,001 monomials) | **independent** | `q_p51_firstlift.py` | ≈100% |
@@ -38,20 +53,24 @@ My estimates: **Theorem 1 ≈ 72%** (was 70%; §2 is now fully checked and the g
 | §2(c) Yoneda squares vanish (Ext¹ = 87, spanned by family tangents) | **independent** | `q_p51_ext1_all.py` (Ext¹ per character 79/2/2/2/2, rest 0; 88 transferred tangents D_P-closed, span 87 in every character) | ≈97% at (4,1) |
 | order-t² curved A∞ relations of the TW category | reproduced (their category controls) + indirect (cocycle check of P_D O₂; exact full-level gauge identity δO₂ = −D₀Y) | `q_p51_boundary.py`, `q_p51_gauge_exact.py` | **97%** (24 Dec, night: modules, Leibniz rule, (10), (11) checked directly in all form degrees, `q_p51_modules.py`) |
 | §5(2) gauge to (⋆_π, ∂̄+t²W, −tB₀); W Γ-invariant | gauge by tα **independent** in a local model; W by `q_p51_vgamma.py`; existence of α, Z in the common resolution: reading | `q_p51_sec5_compare.py` (A), `q_p51_vgamma.py` | 88% |
-| **§5(3) curved modules = deformed perfect objects; comparison (14) — the main open risk** | **reading only** for the comparison with Perf (sources read, see end); identity (14) **independent** in a local model; in-model (14) tested **strongly** (σ-odd gauges) | `q_p51_sec5_compare.py` (B), `q_p51_gauge.py odd:*`; proof written out in `p51_comparison_note.pdf` | **93%** for geometric deformations; 85% for abstract categorical ones |
+| **§5(3) curved modules = deformed perfect objects; comparison (14) — the main open risk** | **reading only** for the comparison with Perf (sources read, see end); identity (14) **independent** in a local model; in-model (14) tested **strongly** (σ-odd gauges) | `q_p51_sec5_compare.py` (B), `q_p51_gauge.py odd:*`; geometric case written out in `p51_comparison_note.tex` (draft) | **93%** for geometric deformations; 85% for abstract categorical ones |
 | must-pass: F along polarized κ_s (known to lift) | **independent, weak pass** (cochain ≡ 0; κ_a control fires) | `q_p51_kappa1.py`, `q_p51_kappa2.py` | — |
 | must-pass: κ_s + family tangent ε (13 directions), and Q₁ + (88 family tangents) | **independent, weak pass** (projected / in-sector change ≡ 0; detection control fires) | `q_p51_kappa_eps.py`, `q_p51_lift_change.py` | — |
 | §6.1 unstable planes of H have codimension ≥ 4 in Gr(3,5) | **independent** | `q_p51_sec6_planes.py` | ≈98% |
-| §6.6 weak equality for Q and G at the level of ranks (70 = 12 + 48 + 10), given the 12 of paper 50 | **independent** | `q_p51_sec67_orlov.py` | 95% |
+| §6.6 weak equality for Q and G at the level of ranks (70 = 12 + 48 + 10) | **independent** | `q_p51_sec67_orlov.py`, `q_p51_sec66.py` | ≈98% |
 | §6.3 persistence: first lift, Ext¹ = 87 by character, and non-zero second obstruction at a random g ≠ id | **independent**, in-model (hand review of the text + computation at a second g) | `q_p51_sec63.py` | 97% (in-model; §5 not included) |
 | §6.4–6.5 companion V, vanishing (21), Orlov image G[1] | hand review, no gap; (21), Ext = (1,122,1) and an explicit V **independent** at sample points; uniform N₀ by argument only | `q_p51_sec64.py`, `q_p51_sec67_orlov.py` | 97% |
-| weak equality (1) for F_g, evaluation side: rank ev on HH²(X) = 12, kernel 16 | **independent**, on the actual cochains, at id, a random torus element and a random dense g | `q_p51_sec66.py` | ≈99% |
 | §6.6 projection of the obstruction to Ext²(F₁,F₁)^Γ ⊗ C | hand review; Künneth bookkeeping has no gap; two inputs open (see the §6.6 section) | — | 90% |
 | §6.2 stability | re-derived by hand; Ext⁰ = 1 and h⁰(V ⊗ L⁻¹) = 0 checked at sample points | `q_p51_sec64.py`, `q_p51_sec67_orlov.py` | 93% |
 | §7.2–7.3 u ⊞ u* ↦ (b,ξ,0), b′ = 0, ξ⌟κ(G) = 0, NΛ = 0, ηN = Nη | **independent** (cohomological) | `q_p51_sec67_orlov.py` | ≈97% |
-| rest of §7 (Morita transport of the lifting problem, CDK Hodge locus, gerbe extension, Brauer–Severi, Lemma 6) | reading only | — | 85% |
+| §7.1 period lemma, §7.3 polarization Λ and split Weil type | hand review + **independent** numerical test on a lattice at finite t | `q_p51_sec7.py`, `q_p51_sec67_orlov.py` | 98% |
+| §7.4 algebraic base (CDK) and gerbe extension, §7.5 Lemma 6 and Brauer–Severi | hand review against the cited sources; linear Hodge locus computed | `q_p51_sec7.py` | 96%, given §7.2 |
+| §7.2 Morita transport of the lifting problem; twisted family has class (0,ξ,0) | reading only, **open** | — | 85% |
 
-## Verdict
+## First verdict (23–24 Dec 2026; superseded by the summary)
+
+Answer to Hodge5, 23 Dec 2026. Script: `o_scripts/q_paper51_xi.py`, with output in `q_paper51_xi_output.txt` (exit 0).
+
 
 - **(a) Consistent.** For ch(F) = e^{sθ} + e^{−sθ} with s² = −15 on E⁴:
   - rank Ξ = **12 / 28** and ker Ξ = 16; ker → ∧²T has rank 6, as for every secant class.
@@ -444,3 +463,36 @@ Both are expected to be true. Neither is proved in the paper or in this file, an
 **Limits.** One prime and one curve. An AI review and re-implementation, not a human check.
 
 **Estimates.** Weak condition for Q and G: ≈98%. Projection of the obstruction: ≈90%, held down by the two points above. The global estimates are unchanged (Theorem 1 ≈ 88% geometric, ≈ 80% as stated; Theorems A/B ≈ 68%).
+
+## Sections 7.1 and 7.3–7.5: review (25 Dec 2026)
+
+**Result.** No gap found, given §7.2. Section 7.2 itself (transport of the lifting problem, and the claim that the twisted family has first-order class (0,ξ,0)) was not part of this review and stays open. §§7.4 and 7.5 use it.
+
+**§7.1, Lemma 3.** e^{tρ(N)} fixes each γ_p and carries the Hodge filtration at 0 to the one at t, so γ_p stays in F^p. It is rational, so it is also in the conjugate filtration. Correct to all orders. It needs weight one, as the paper says.
+
+**§7.3, Lemma 4.** The matrix N of (32) agrees, up to the overall sign of the tangent, with the one I had obtained directly from the Orlov transform. So Markman's Proposition 9.1 is not needed as an input for this step. I also checked the positivity of θ̂ in the type convention of the paper, which only holds with the stated order x_i* ∧ y_i*.
+
+**§7.4, Lemma 5.** The derivation of N shifts types by (−1,1), so staying in F⁰ is equivalent to Nα = 0. The local Hodge locus is therefore linear in the chart, hence smooth. Cattani–Deligne–Kaplan, Theorem 1.1, was opened: "S^(K) is an algebraic variety, finite over S". It applies after clearing denominators. The gerbe extends because the monodromy on R²π_*μ_r is finite and an affine curve has no cohomology above degree one. Fine.
+
+**§7.5.** Lemma 6 is correct: evaluation on F(B) factors through the restriction of ν, and F_* is injective because R_*F_* = 1. The two remarks of Perry (2.3 functoriality, 2.5 comparison with Buchweitz–Flenner) say what is used. De Jong's text of Gabber's theorem (Theorem 1.1, Lemma 2.14) was opened and gives the twisted bundle, since the total space is quasi-projective. Applying R to a second-order lift of E gives one of the twisted bundle, for every first lift. Fine.
+
+**Computation** (`o_scripts/q_p51_sec7.py`, exit 0; explicit lattice, τ = 0.31 + 1.17i on each curve, N = 5).
+
+| check | result | control |
+|---|---|---|
+| Λ = 15θ + θ̂ integral, type (1,1,1,1,15,15,15,15), positive | pass | 15θ − θ̂ is indefinite |
+| η rational, η² = −15, multiplicities (4,4), Λ(ηv,ηw) = 15Λ(v,w) | pass | — |
+| split type: a rational η-stable Λ-isotropic subspace of dimension 8 | found explicitly | — |
+| κ_p(G), Λ, η stay Hodge at t = 0.05 and t = 0.2 + 0.2i | defect below 10⁻¹³ | c₁(G) fails (0.20, 1.45); κ₂ along a random direction fails (1.85, 24) |
+| Λ stays positive along the curve | smallest eigenvalue 0.722 → 0.711 → 0.446 | — |
+| Hodge locus of Lemma 5 in the 64-dimensional chart | κ: 23; Λ: 36; Λ and η: 16; all three: **7** | — |
+
+- The failure of c₁(G) is expected: it is why the paper has to pass to the twisted bundle.
+- The last line says that the curve C can be moved in a 7-dimensional family with the same Hodge conditions. The paper does not state this number.
+- The first version of this script had a transpose error in the positivity check. It showed Λ losing positivity at t = 0.05. The form E(Jv,w) was not symmetric there, which exposed the error; symmetry is now asserted.
+
+**Limits.** Floating point, one lattice, one N. An AI review, not a human check.
+
+**Estimates.** §7.1 and §7.3: 98%. §§7.4–7.5: 96%, given §7.2. The global estimates are unchanged (Theorem 1 ≈ 88% geometric, ≈ 80% as stated; Theorems A/B ≈ 68%).
+
+**What is left of paper 51.** Every section has now been reviewed at least once. The remaining risk is concentrated in one circle of statements: the comparison of §5(3) for abstract deformations, the product deformation and gauge independence in §6.6, and the transport in §7.2. These are the statements of the unfinished draft note.
