@@ -4,7 +4,7 @@ Answer to Hodge5, 23 Dec 2026. Script: `o_scripts/q_paper51_xi.py`, with output 
 
 ## Consolidated verdict (24 Dec 2026, end of session): the summary to quote
 
-**Newest estimates (24 Dec, night; see the last two sections, which supersede the numbers in this block):** Theorem 1 for geometric deformations ≈ 88%, as stated (all categorical deformations) ≈ 80%; Theorems A/B ≈ 68%.
+**Newest estimates (24 Dec, night; see the last three sections, which supersede the numbers in this block):** Theorem 1 for geometric deformations ≈ 88%, as stated (all categorical deformations) ≈ 80%; Theorems A/B ≈ 68%.
 
 **Two-line summary.** All of paper 51's arithmetic has been re-implemented independently, with provably safe pruning. This covers the first lift, the second curvature (identical to the reference), the transferred complex (H² = 62, Ψ = 40 ≠ 0 on a cocycle orthogonal to all boundaries) and every input of §2 (Ext¹ = 87 by character, spanned by family tangents; Ext¹_{1,2} = 0; isomorphic lifts give the same class, with a strong σ-odd gauge test). It holds at (g₂,g₃) = (4,1) and at a second curve (2,3): Ψ = 40 there too, with P_D O₂ differing from (4,1) in 2468 coefficients (`q_p51_second.py` with P51_CURVE=2,3, exit 0, 4889 s). The (2,3) cochain is a D_P-cocycle and raises the boundary rank 1818 → 1819, so its class is non-zero there too (rerun with P51_CHECK, 24 Dec 11:00, 1927 s; same 2468 differing coefficients and Ψ = 40; `q_p51_second_curve23_check_output.txt`).
 What remains is conceptual and reading-only: whether the curved TW model computes genuine deformations of Perf(X) (§5(3), 80%), and the §6–7 transport. Estimates: Theorem 1 ≈ 72%; Q11.4 negative as printed (Theorems A/B) ≈ 61% (was 56%; see "Sections 6 and 7" at the end). No bearing on the Hodge conjecture itself.
@@ -44,7 +44,8 @@ My estimates: **Theorem 1 ≈ 72%** (was 70%; §2 is now fully checked and the g
 | §6.1 unstable planes of H have codimension ≥ 4 in Gr(3,5) | **independent** | `q_p51_sec6_planes.py` | ≈98% |
 | §6.6 weak equality for Q and G at the level of ranks (70 = 12 + 48 + 10), given the 12 of paper 50 | **independent** | `q_p51_sec67_orlov.py` | 95% |
 | §6.3 persistence: first lift, Ext¹ = 87 by character, and non-zero second obstruction at a random g ≠ id | **independent**, in-model (hand review of the text + computation at a second g) | `q_p51_sec63.py` | 97% (in-model; §5 not included) |
-| rest of §6 (6.2 stability, 6.4–6.5 companion V and Orlov image, 6.6 projection of the obstruction) | re-derived by hand; numbers checked | `q_p51_sec67_orlov.py` | 88% |
+| §6.4–6.5 companion V, vanishing (21), Orlov image G[1] | hand review, no gap; (21), Ext = (1,122,1) and an explicit V **independent** at sample points; uniform N₀ by argument only | `q_p51_sec64.py`, `q_p51_sec67_orlov.py` | 97% |
+| rest of §6 (6.2 stability, 6.6 projection of the obstruction) | re-derived by hand; numbers checked | `q_p51_sec67_orlov.py` | 88% |
 | §7.2–7.3 u ⊞ u* ↦ (b,ξ,0), b′ = 0, ξ⌟κ(G) = 0, NΛ = 0, ηN = Nη | **independent** (cohomological) | `q_p51_sec67_orlov.py` | ≈97% |
 | rest of §7 (Morita transport of the lifting problem, CDK Hodge locus, gerbe extension, Brauer–Severi, Lemma 6) | reading only | — | 85% |
 
@@ -370,3 +371,38 @@ Control: curvature constant 14 in place of 15 makes the first-lift system unsolv
 **Limits.** One prime, one curve, one g for the full obstruction, and that g is diagonal. An independent re-implementation by an AI instance, not a human check.
 
 **Estimates.** §6.3 in-model 97%. Theorem 1 and Theorems A/B are unchanged (≈ 88% geometric, ≈ 80% as stated, ≈ 68%): the main risk is in §5 and in the transport of §§6.6–7, not here.
+
+## Sections 6.4–6.5 (companion V and the Orlov image): review (25 Dec 2026)
+
+**Result.** No gap found. The input from §6.2 is that every (F₁)_s is slope-stable; everything below assumes it.
+
+**§6.4 by hand.**
+1. v = (2,0,−30), v² = 120, moduli dimension 122, fixed determinant 120. Smoothness follows from Ext²₀ = 0. Fine.
+2. The source of (20) is proper of dimension 2 + 2 + 0 = 4 and the stable moduli space is separated, so the image is closed of dimension at most 4. Fine.
+3. A non-zero map between slope-stable bundles of the same rank and slope is injective, and its determinant is a non-zero section of a degree-zero line bundle. So it is an isomorphism. Comparing determinants gives P² = O, which puts V in the image of (20). Fine, in both directions.
+4. Serre duality then gives H⁰ = H² = 0, and χ = −120 gives h¹ = 120, for every s, a and P. Fine.
+
+**§6.5 by hand.**
+1. By (21) the direct image over S is a rank-120 bundle W in degree one, over the compact parameter space A × Pic⁰(A). Relative Serre vanishing with L_S gives one N₀ for all parameters. Translating L_S^N by a_S only adds a flat line, which is already a parameter. So (23) holds uniformly.
+2. χ(F₁,F₂) = 1800 − 120N², recomputed: −60N² − 60N² + 900 + 900.
+3. The fibre cohomology of the Orlov transform of F₁ ⊠ F₂^∨ is dual to (23), so it sits in degree 4 − 1 = 3. After the shift [4] it sits in degree −1, which is G[1] with G a bundle by base change. Fine.
+
+**Computation** (`o_scripts/q_p51_sec64.py`, exit 0, 108 s; mod 2⁶¹−1, random dense g, own Čech model on P¹ × P¹ with all higher transfers; trivial translation and flat twist).
+
+| object | h⁰(V ⊗ L⁻¹) | Ext⁰, Ext¹, Ext² |
+|---|---|---|
+| (F_g)_s: general s, repeated root, root at infinity | 0 | 1, 122, 1 (each) |
+| explicit V: five random sections of O(1,1) | 0 | 1, 122, 1 |
+| control: a coordinate plane, unstable by (16) | 1 | 5, 130, 5 |
+
+- H⁰, H¹, H² of Hom between (F_g)_s and the explicit V are 0, 120, 0 in both directions, for all three s.
+- The self-tests (contraction identity, d² = 0 before and after transfer) pass.
+
+**A simpler route to V than the paper's.** V = ψ*H ⊗ L_A⁻⁵, with ψ given by five general sections of O(1,1), is a companion.
+- The family of such V is irreducible and contains the stable (F_g)_s, so its general member is stable. Its determinant is trivial.
+- Its Kodaira–Spencer rank at a random point is 19, which is more than 4, so its general member is outside the image of (20).
+- So the existence of V does not need the dimension of Mukai's moduli space. The separated moduli space is still used for the closed image.
+
+**Limits.** The computation covers sample points s and only a = 0, P = O. The statement for all (s,a,P) rests on the stability argument. The uniform N₀ is an existence statement: no value of N₀ is given in the paper and none was computed. An AI review and re-implementation, not a human check.
+
+**Estimates.** §6.4–6.5: 97%, given §6.2. The global estimates are unchanged (Theorem 1 ≈ 88% geometric, ≈ 80% as stated; Theorems A/B ≈ 68%).
