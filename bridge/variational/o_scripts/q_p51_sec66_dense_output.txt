@@ -1,0 +1,7 @@
+g = dense: Q(g) has 75 entries, 1200 monomials; Q(g)^2 = 0 (0s)
+8 classes and their 64 products are D_0-closed (16s)
+character {1,2}: rank of the 4 products 2; A_iA_j = lambda e_ie_j for lambda in [-15]; A_i e_j + s e_i A_j = 0 for s in [-1]; anticommute: True (541s)
+invariant part: rank of A_j e_j, j = 1..4, in Ext^2 is 0 (boundary rank 3648; transferred cochains non-zero: [False, False, False, False]) (760s)
+pair {1,2} counted six times by S_4-symmetry: rank of ev on HH^2(X) = 12 of 28, kernel 16 (760s)
+ALL ASSERTIONS PASS (760s)
+exit 0

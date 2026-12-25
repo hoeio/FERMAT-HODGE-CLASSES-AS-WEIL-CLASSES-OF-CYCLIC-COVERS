@@ -4,7 +4,7 @@ Answer to Hodge5, 23 Dec 2026. Script: `o_scripts/q_paper51_xi.py`, with output 
 
 ## Consolidated verdict (24 Dec 2026, end of session): the summary to quote
 
-**Newest estimates (24 Dec, night; see the last three sections, which supersede the numbers in this block):** Theorem 1 for geometric deformations ≈ 88%, as stated (all categorical deformations) ≈ 80%; Theorems A/B ≈ 68%.
+**Newest estimates (24 Dec, night; see the last four sections, which supersede the numbers in this block):** Theorem 1 for geometric deformations ≈ 88%, as stated (all categorical deformations) ≈ 80%; Theorems A/B ≈ 68%.
 
 **Two-line summary.** All of paper 51's arithmetic has been re-implemented independently, with provably safe pruning. This covers the first lift, the second curvature (identical to the reference), the transferred complex (H² = 62, Ψ = 40 ≠ 0 on a cocycle orthogonal to all boundaries) and every input of §2 (Ext¹ = 87 by character, spanned by family tangents; Ext¹_{1,2} = 0; isomorphic lifts give the same class, with a strong σ-odd gauge test). It holds at (g₂,g₃) = (4,1) and at a second curve (2,3): Ψ = 40 there too, with P_D O₂ differing from (4,1) in 2468 coefficients (`q_p51_second.py` with P51_CURVE=2,3, exit 0, 4889 s). The (2,3) cochain is a D_P-cocycle and raises the boundary rank 1818 → 1819, so its class is non-zero there too (rerun with P51_CHECK, 24 Dec 11:00, 1927 s; same 2468 differing coefficients and Ψ = 40; `q_p51_second_curve23_check_output.txt`).
 What remains is conceptual and reading-only: whether the curved TW model computes genuine deformations of Perf(X) (§5(3), 80%), and the §6–7 transport. Estimates: Theorem 1 ≈ 72%; Q11.4 negative as printed (Theorems A/B) ≈ 61% (was 56%; see "Sections 6 and 7" at the end). No bearing on the Hodge conjecture itself.
@@ -45,7 +45,9 @@ My estimates: **Theorem 1 ≈ 72%** (was 70%; §2 is now fully checked and the g
 | §6.6 weak equality for Q and G at the level of ranks (70 = 12 + 48 + 10), given the 12 of paper 50 | **independent** | `q_p51_sec67_orlov.py` | 95% |
 | §6.3 persistence: first lift, Ext¹ = 87 by character, and non-zero second obstruction at a random g ≠ id | **independent**, in-model (hand review of the text + computation at a second g) | `q_p51_sec63.py` | 97% (in-model; §5 not included) |
 | §6.4–6.5 companion V, vanishing (21), Orlov image G[1] | hand review, no gap; (21), Ext = (1,122,1) and an explicit V **independent** at sample points; uniform N₀ by argument only | `q_p51_sec64.py`, `q_p51_sec67_orlov.py` | 97% |
-| rest of §6 (6.2 stability, 6.6 projection of the obstruction) | re-derived by hand; numbers checked | `q_p51_sec67_orlov.py` | 88% |
+| weak equality (1) for F_g, evaluation side: rank ev on HH²(X) = 12, kernel 16 | **independent**, on the actual cochains, at id, a random torus element and a random dense g | `q_p51_sec66.py` | ≈99% |
+| §6.6 projection of the obstruction to Ext²(F₁,F₁)^Γ ⊗ C | hand review; Künneth bookkeeping has no gap; two inputs open (see the §6.6 section) | — | 90% |
+| §6.2 stability | re-derived by hand; Ext⁰ = 1 and h⁰(V ⊗ L⁻¹) = 0 checked at sample points | `q_p51_sec64.py`, `q_p51_sec67_orlov.py` | 93% |
 | §7.2–7.3 u ⊞ u* ↦ (b,ξ,0), b′ = 0, ξ⌟κ(G) = 0, NΛ = 0, ηN = Nη | **independent** (cohomological) | `q_p51_sec67_orlov.py` | ≈97% |
 | rest of §7 (Morita transport of the lifting problem, CDK Hodge locus, gerbe extension, Brauer–Severi, Lemma 6) | reading only | — | 85% |
 
@@ -406,3 +408,39 @@ Control: curvature constant 14 in place of 15 makes the first-lift system unsolv
 **Limits.** The computation covers sample points s and only a = 0, P = O. The statement for all (s,a,P) rests on the stability argument. The uniform N₀ is an existence statement: no value of N₀ is given in the paper and none was computed. An AI review and re-implementation, not a human check.
 
 **Estimates.** §6.4–6.5: 97%, given §6.2. The global estimates are unchanged (Theorem 1 ≈ 88% geometric, ≈ 80% as stated; Theorems A/B ≈ 68%).
+
+## Section 6.6 (weak condition and obstruction on the product): review (25 Dec 2026)
+
+**Result.** The first half (weak condition for Q and G) is now confirmed on both sides by computation. In the second half (projection of the obstruction) I found no error in the Künneth bookkeeping, but it uses two general facts that the paper does not argue and that I have not settled.
+
+**First half: the weak condition.**
+1. For a product, the image of evaluation in degree two is the sum (25), because evaluation is multiplicative. The three pieces land in different Künneth summands of Hochschild homology, so nothing cancels. Fine.
+2. Degree one on V: 2η and ι_D(−15θ_A²) are independent, so the action of HH¹(A) on ch(V) is injective. Degree two on V: Ext²(V,V) is one-dimensional and the trace is an isomorphism. Fine. (Ext² = 1 was computed for an explicit V.)
+3. Count: I₂(Q) = 12 + 8·6 + 10 = 70, equal to the rank of HH² on ch(Q) (`q_p51_sec67_orlov.py`).
+
+The number 12 is the evaluation side for F₁. It had been taken from paper 50. It is now computed (`o_scripts/q_p51_sec66.py`, exit 0; mod 2⁶¹−1, curve (4,1)). HH*(X) is the exterior algebra on HH¹, so evaluation on HH² is given by the products of the four flat-twist classes e_j and the four translation classes A_j.
+
+| in Ext²(F_g,F_g) | g = id | random diagonal g | random dense g |
+|---|---|---|---|
+| rank of the products in each character {i,j} | 2 | 2 | 2 (pair {1,2}; the others by S₄-symmetry) |
+| A_iA_j = λ e_ie_j | λ = −15 only | λ = −15 only | λ = −15 only |
+| A_ie_j = e_iA_j (polarized directions) | yes | yes | yes |
+| A_je_j = 0 (the invariant part of HH²) | yes | yes | yes |
+| rank of ev on HH²(X), of 28 | **12** | **12** | **12** |
+
+- λ was searched over the integers from −40 to 40. Its absolute value is the 15 of (3). I did not compare the sign convention with the paper's; the first-lift system already fixes that (14 in place of 15 has no solution).
+- The row A_je_j = 0 is the statement that no invariant second ambient coefficient can cancel the obstruction. §§2, 6.3 and 6.6 all use it.
+
+**Second half: the obstruction.** By hand, taking the setting as the paper does:
+1. F₁ and F₂ are simple, so Ext¹(Q,Q) = Ext¹(F₁,F₁) ⊗ C ⊕ C ⊗ Ext¹(F₂^∨,F₂^∨). Fine.
+2. A change of lift on F₁ does not move the projection (§6.3). A change on F₂^∨, and every mixed term, has positive Ext degree on the second factor and projects to zero. Fine.
+3. A second ambient coefficient in HH²(X × X) contributes only through HH²(X)^Γ ⊗ HH⁰, which evaluates to zero (last line of the table). Fine.
+
+**What the second half uses without argument.** These are two of the four gaps already listed for the draft note, and they are still open here:
+- that the product of the two factor deformations is a deformation of Perf(X × X) with first-order class (26);
+- that the set of obstructions does not depend on the choice of gauge.
+Both are expected to be true. Neither is proved in the paper or in this file, and neither is tested by a computation here.
+
+**Limits.** One prime and one curve. An AI review and re-implementation, not a human check.
+
+**Estimates.** Weak condition for Q and G: ≈98%. Projection of the obstruction: ≈90%, held down by the two points above. The global estimates are unchanged (Theorem 1 ≈ 88% geometric, ≈ 80% as stated; Theorems A/B ≈ 68%).
