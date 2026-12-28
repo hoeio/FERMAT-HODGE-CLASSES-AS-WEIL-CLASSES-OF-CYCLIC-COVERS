@@ -6,8 +6,8 @@ the Hodge conjecture for CM abelian varieties to the Weil classes of our carrier
 (`variational/`; start with `variational/SYNTHESIS.md` and `variational/anchor_reduction.md`).
 The check of rStation paper 51 (claimed negative answer to Markman's Question 11.4) is in
 `variational/q_paper51.md`, with scripts `variational/o_scripts/q_p51_*.py`. The summary at the top of that file
-is current; the sections below it are dated and kept in the order they were written. `variational/p51_comparison_note.tex` is an unfinished
-draft with known gaps, and the PDF mentioned in the notes is not included.
+is current; the sections below it are dated and kept in the order they were written. `variational/p51_comparison_note.tex` is a
+draft proof of the comparison steps; its four earlier gaps were repaired on 28 December 2026, reviewed by AI only. The PDF mentioned in the notes is not included.
 
 Written by an AI system (Claude) under a human operator's direction, with further instances acting as
 referees. No human mathematician has checked any of it. The notes are dated and correct one another;

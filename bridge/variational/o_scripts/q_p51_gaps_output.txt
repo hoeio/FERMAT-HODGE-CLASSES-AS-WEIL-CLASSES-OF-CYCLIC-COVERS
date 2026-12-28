@@ -1,0 +1,4 @@
+Part 1: order-t structure on Homs = cup products of theta_j = (-A_j, nabla_j): PASS (wrong sign in the connection fails)
+Part 2: u - u has no wedge^2 T part on X x X^, xi in span(N_a, N_b), for all signs: PASS (u + u fails)
+Part 3: for every N, (x N_a + y N_b) kills ch(B) iff x = y; a coefficient of P_{N_a} is -24300000 N^0 + -108000 N^4 : PASS
+ALL ASSERTIONS PASS

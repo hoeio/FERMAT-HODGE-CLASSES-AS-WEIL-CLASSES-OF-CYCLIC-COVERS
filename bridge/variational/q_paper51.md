@@ -1,6 +1,6 @@
 # rStation paper 51 (v3, 25 Oct 2026): a negative answer to Markman's Question 11.4? An independent check
 
-## Summary (25 Dec 2026): the part to quote
+## Summary (25 Dec 2026, updated 28 Dec): the part to quote
 
 **The claim.** Paper 51 (cm_symmetry_scout) says that weak image-semiregularity does not suffice to deform a sheaf along with its Hodge classes.
 - *Theorem 1.* The bundle F = f*H ⊗ L⁻⁵ on E⁴ (H is the Horrocks–Mumford bundle) satisfies the weak condition and lifts to first order along u = (B,0,π). It has no second-order lift, whatever the first lift and the second ambient coefficient.
@@ -12,17 +12,18 @@
 | | estimate |
 |---|---|
 | Theorem 1 for geometric deformations | ≈ 88% |
-| Theorem 1 as stated (all categorical deformations) | ≈ 80% |
-| Theorems A and B, so a negative answer to Question 11.4 as printed | ≈ 68% |
+| Theorem 1 as stated (all categorical deformations) | ≈ 87% (was 80%) |
+| Theorems A and B, so a negative answer to Question 11.4 as printed | ≈ 78% (was 68%) |
 
 These are subjective. All checks were made by AI instances of one project, so their errors may be correlated. No human mathematician has checked this file.
 
-**What is open.**
-1. §5(3): that the curved model computes the lifting problem for every abstract second-order deformation of Perf(X), not only for geometric ones.
-2. §6.6: that the product of the two factor deformations is a deformation of Perf(X × X) with first-order class (26), and that the set of obstructions does not depend on the gauge.
-3. §7.2: that the lifting problem is transported to the eightfold family, whose first-order class is (0,ξ,0).
+**The three conceptual points (28 Dec 2026).** §5(3), §6.6 and §7.2 were open until 25 December. A proof of each is now written out in
+`p51_comparison_note.tex` (see the last section of this file). One AI instance wrote it and a second one refereed it; no human has checked it.
 
-The draft `p51_comparison_note.tex` is about these points. It is unfinished and has four known gaps (see "Status of the categorical part").
+**What is open.**
+1. A human check of the note.
+2. The inputs of the note that were reviewed only by AI: §6.3 for general g, stability (§6.2), the existence of the family (§7.4).
+3. Theorem B (§7.5) and the weak condition are not treated in the note; they rest on the reviews below.
 
 **What is settled, in the model.**
 - The second obstruction is non-zero at the curves (g₂,g₃) = (4,1) and (2,3), with Ψ = 40 at both.
@@ -343,7 +344,7 @@ No gap found. Two new scripts, both exit 0 with outputs saved.
 
 **Estimates (subjective; the checks are all by AI and so are correlated):** Theorem 1, geometric version ≈ **88%**; Theorem 1 as stated ≈ **80%** (was 72%); Theorems A/B, Q11.4 negative as printed ≈ **68%** (was 61%).
 
-## Status of the categorical part: DRAFT, NOT FINISHED (24 Dec 2026)
+## Status of the categorical part: DRAFT, NOT FINISHED (24 Dec 2026; superseded by the last section, 28 Dec)
 
 **Files.** `p51_comparison_note.tex` is ahead of the PDF. It now has two extra sections, "Abstract deformations and derived equivalence" and "The product and the ordinary family". `p51_comparison_note.pdf` is still the 6-page version without them. The description of the note in the previous section refers to that 6-page version.
 
@@ -496,3 +497,23 @@ Both are expected to be true. Neither is proved in the paper or in this file, an
 **Estimates.** §7.1 and §7.3: 98%. §§7.4–7.5: 96%, given §7.2. The global estimates are unchanged (Theorem 1 ≈ 88% geometric, ≈ 80% as stated; Theorems A/B ≈ 68%).
 
 **What is left of paper 51.** Every section has now been reviewed at least once. The remaining risk is concentrated in one circle of statements: the comparison of §5(3) for abstract deformations, the product deformation and gauge independence in §6.6, and the transport in §7.2. These are the statements of the unfinished draft note.
+
+## The four gaps of the note: repaired (28 Dec 2026)
+
+`p51_comparison_note.tex` is the new version (13 pages when compiled); the old text is in the git history.
+
+| gap (24 Dec) | repair |
+|---|---|
+| Goldman–Millson cited outside its range (unbounded gradings) | A filtered version is proved in the note, with no boundedness assumption. For g ⊗ m it is Yekutieli, arXiv 1103.1035, Thm 0.3. |
+| independence of the obstruction set from the gauge | The set is now defined over a whole gauge class, through the dg Lie algebra L_M = tK_M + t²C. A lemma shows that it is exactly the set of obstructions for the changes ta of the first lift. |
+| product deformation has the expected class | No tensor product of categories is needed. The curved Dolbeault category on X × X for the block-diagonal data is itself a deformation of Perf(X × X), and external products of objects are objects of it. |
+| first-order classes used through HKR triples | The classes are written as cup products of classes in HH¹ (translations and flat line bundles). The equivalence acts on these by Mukai's relations. No θθ term survives, and b′ = 0 and the direction ξ follow from ev = 0 by a trace argument. Markman's Lemma 8.5.1 and the HKR sign conventions are not used. |
+
+**Check** (`o_scripts/q_p51_gaps.py`, 3 s, exit 0; output saved): the arity 0, 1, 2 formulas in a free graded algebra (a wrong sign fails); the exterior-algebra bookkeeping for
+all signs (u + u in place of u − u fails); the line of ξ for every N in (22), by a polynomial identity of degree ≤ 4 in N (N_a − N_b fails).
+Part 2 uses Mukai's relations as its rule, so it is not evidence for them. Part 3 uses the cohomological transform of `q_p51_sec67_orlov.py`.
+
+**Referee** (a separate AI instance, asked only to find errors): no fatal error. One real gap: the direction ξ had been checked only for N = 4, 5. It is closed by the polynomial identity, re-implemented
+here. Smaller points (v ≠ 0 without HKR, signs inside one cup product, what (J1) needs, an overclaim about Theorem 1) are fixed in the text. The referee did not see the text after these fixes.
+
+**Limits.** AI proof and AI review of the same project. Mukai's relations over C[ε], Lowen–Van den Bergh and Gabber are cited, not reproved. The estimates in the summary are subjective.

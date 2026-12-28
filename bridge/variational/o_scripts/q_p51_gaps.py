@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Checks for the repaired Sections 6-7 of p51_comparison_note.tex (first-order classes without HKR signs).
+
+Part 1. Free graded algebra over Q: letters q (= dbar, odd, q^2 = 0), n_j (= nabla_j, even), g, h (Homs, either
+parity), w (constant (0,1)-form: odd, supercentral, commutes with n_j up to sign rule).  With A_j = [q, n_j] and
+   lift(g)  = g + t/2 pi^{ij} (nabla_i g) nabla_j,
+   conn     = q + t w n_1 - t/2 pi^{ij} A_i nabla_j,
+the order-t structure on Homs must be the cup products of the cocycles theta_j = (-A_j, nabla_j):
+   arity 2: 1/2 pi^{ij} (nabla_i g)(nabla_j h)
+   arity 1: w nabla_1 g + 1/2 pi^{ij} ( (-1)^|g| (nabla_i g) A_j - A_i nabla_j g )
+   arity 0: -w A_1 + 1/2 pi^{ij} A_i A_j.
+Part 2. HH^1 of X x X -> HH^1 of X x X^: v = u - u' has no wedge^2 T component, and xi lies in span(N_a, N_b).
+Part 3. In that span, the xi killing ch(B) form exactly one line, that of the N of paper 51 (32), for every N in (22)."""
+import io, contextlib
+from fractions import Fraction as Fr
+from itertools import product
+
+# ---------- Part 1 ----------
+def par(wd, P): return sum(P[c] for c in wd) % 2
+def nf(wd, c, P):
+    """move w to the front (supercentral), w^2 = 0; q q = 0"""
+    k = wd.count('w')
+    if k > 1: return None
+    if k:
+        i = wd.index('w')
+        if par(wd[:i], P): c = -c
+        wd = ('w',) + wd[:i] + wd[i+1:]
+    if any(wd[i] == wd[i+1] == 'q' for i in range(len(wd)-1)): return None
+    return wd, c
+def A(*fs):
+    o = {}
+    for f in fs:
+        for k, c in f.items(): o[k] = o.get(k, 0) + c
+    return {k: c for k, c in o.items() if c}
+def S(c, f): return {k: c*v for k, v in f.items() if c}
+def M(P, *fs):
+    o = {(): Fr(1)}
+    for f in fs:
+        n = {}
+        for a, x in o.items():
+            for b, y in f.items():
+                r = nf(a + b, x*y, P)
+                if r: n[r[0]] = n.get(r[0], 0) + r[1]
+        o = {k: c for k, c in n.items() if c}
+    return o
+L = lambda c: {(c,): Fr(1)}
+def part1(coef_conn=Fr(-1, 2)):
+    ok = True
+    for pg, ph in product((0, 1), repeat=2):
+        P = dict(q=1, n1=0, n2=0, g=pg, h=ph, w=1)
+        m = lambda *f: M(P, *f)
+        def br(a, b, pa, pb): return A(m(a, b), S(-(-1)**(pa*pb), m(b, a)))
+        q, g, h, w = L('q'), L('g'), L('h'), L('w')
+        n = {1: L('n1'), 2: L('n2')}
+        Aj = {j: br(q, n[j], 1, 0) for j in n}
+        pi = {(1, 2): Fr(1), (2, 1): Fr(-1)}
+        nab = lambda j, f: br(n[j], f, 0, 0)
+        Sg = lambda F: A(*[S(c/2, F(i, j)) for (i, j), c in pi.items()])
+        lift1 = lambda f: Sg(lambda i, j: m(nab(i, f), n[j]))
+        conn1 = A(m(w, n[1]), S(coef_conn*2, Sg(lambda i, j: m(Aj[i], n[j]))))
+        # arity 2
+        lhs = A(m(g, lift1(h)), m(lift1(g), h), S(-1, lift1(m(g, h))))
+        ok &= lhs == Sg(lambda i, j: m(nab(i, g), nab(j, h)))
+        # arity 1
+        dg = br(q, g, 1, pg)
+        lhs = A(br(conn1, g, 1, pg), br(q, lift1(g), 1, pg), S(-1, lift1(dg)))
+        rhs = A(m(w, nab(1, g)), Sg(lambda i, j: A(S((-1)**pg, m(nab(i, g), Aj[j])), S(-1, m(Aj[i], nab(j, g))))))
+        ok &= lhs == rhs
+        # arity 0 (the order-t part of conn^2, a right-linear operator)
+        lhs = A(m(q, conn1), m(conn1, q))
+        ok &= lhs == A(S(-1, m(w, Aj[1])), Sg(lambda i, j: m(Aj[i], Aj[j])))
+        # theta_j is a cocycle
+        ok &= A(br(q, nab(1, g), 1, pg), S(-1, nab(1, dg)), S(-1, br(Aj[1], g, 1, pg))) == {}
+    return ok
+assert part1() and not part1(Fr(1, 2))
+print("Part 1: order-t structure on Homs = cup products of theta_j = (-A_j, nabla_j): PASS (wrong sign in the connection fails)")
+
+# ---------- Part 2: exterior algebra on HH^1 ----------
+def wedge(a, b):
+    o = {}
+    for x, c in a.items():
+        for y, d in b.items():
+            if x == y: continue
+            k, s = ((x, y), 1) if x < y else ((y, x), -1)
+            o[k] = o.get(k, 0) + s*c*d
+    return {k: c for k, c in o.items() if c}
+e = lambda s, i: {(s, i): Fr(1)}
+# X x X with coordinates x = z + a, y = z.  Fields: moving x alone = d_a; moving y alone = d_z - d_a.
+Dx, Dy = (lambda i: e('Ta', i)), (lambda i: A(e('Tz', i), S(-1, e('Ta', i))))
+bx, by = (lambda i: A(e('Oz', i), e('Oa', i))), (lambda i: e('Oz', i))
+def image(cB, cpi, sgn2, e1, e2):
+    """Fourier-Mukai in z: translation d_z -> e1 * (flat line on X^), flat line in z -> e2 * translation of X^"""
+    f = lambda v: {('OX^' if s == 'Tz' else 'TX^' if s == 'Oz' else s, i): c*(e1 if s == 'Tz' else e2 if s == 'Oz' else 1) for (s, i), c in v.items()}
+    o = {}
+    for D, b, s in ((Dx, bx, 1), (Dy, by, sgn2)):
+        o = A(o, S(s*cpi, wedge(f(D(1)), f(D(2)))), S(s*cB, wedge(f(b(1)), f(b(2)))))
+    return o
+T = lambda s: s[0].startswith('T')
+for e1, e2, cB in product((1, -1), (1, -1), (15, -15, 7)):
+    v = image(Fr(cB), Fr(1), -1, e1, e2)
+    assert not any(T(a) and T(b) for a, b in v)
+    xi = {k: c for k, c in v.items() if T(k[0]) != T(k[1])}
+    keys = {frozenset(k) for k in xi}
+    assert keys == {frozenset(p) for p in ((('Ta', 1), ('OX^', 2)), (('Ta', 2), ('OX^', 1)), (('Oa', 1), ('TX^', 2)), (('Oa', 2), ('TX^', 1)))}
+    # antisymmetric in 1 <-> 2, i.e. xi in span(N_a, N_b)
+    val = lambda p, q: xi[(p, q)] if (p, q) in xi else -xi[(q, p)]
+    assert val(('Ta', 1), ('OX^', 2)) == -val(('Ta', 2), ('OX^', 1)) and val(('Oa', 1), ('TX^', 2)) == -val(('Oa', 2), ('TX^', 1))
+assert any(T(a) and T(b) for a, b in image(Fr(15), Fr(1), 1, 1, 1))
+print("Part 2: u - u has no wedge^2 T part on X x X^, xi in span(N_a, N_b), for all signs: PASS (u + u fails)")
+
+# ---------- Part 3 ----------
+with contextlib.redirect_stdout(io.StringIO()):
+    import q_p51_sec67_orlov as O
+Na = {b: f for b, f in O.N.items() if b % 6 == O.XA}
+Nb = {b: f for b, f in O.N.items() if b % 6 == O.YS}
+assert len(Na) == len(Nb) == 2
+# "xi kills ch(B)", B = G (x) L^-1, is P_xi(N) := r xi(ch G) - xi(c_1) ch G = 0.  ch(G) has degree <= 2 in N (theta_S^3 = 0),
+# so P_xi has degree <= 4 in N: five values determine it, the others are a check of the degree.
+assert O.mul(O.thS, O.mul(O.thS, O.thS)) == {}
+def P(xi, n):
+    G = O.Phi(O.chF1, O.mul(O.chV, O.exp(O.sc(O.thS, Fr(-n)))), range(4))
+    r = G.get(0, Fr(0)); c1 = {k: c for k, c in G.items() if bin(k).count('1') == 2}
+    return O.add(O.sc(O.deriv(xi, G), r), O.sc(O.mul(O.deriv(xi, c1), G), -1))
+def interp(vals):                     # coefficients of the polynomial through (n, value), low degree first
+    out = [Fr(0)]*len(vals)
+    for a, ya in vals:
+        q, d = [Fr(1)], Fr(1)
+        for b, _ in vals:
+            if b != a:
+                q = [x - b*y for x, y in zip([Fr(0)] + q, q + [Fr(0)])]; d *= a - b
+        out = [o + ya*x/d for o, x in zip(out, q)]
+    return out
+Ns = list(range(-3, 4))
+PA, PB = {n: P(Na, n) for n in Ns}, {n: P(Nb, n) for n in Ns}
+assert all(O.add(PA[n], PB[n]) == {} for n in Ns)          # N_a + N_b kills ch(B) for every N
+polys = {k: interp([(n, PA[n].get(k, Fr(0))) for n in Ns]) for k in set().union(*PA.values())}
+assert all(c[5] == c[6] == 0 for c in polys.values())      # degree <= 4, as claimed
+pos = [c for c in polys.values() if c[0] and c[1] == c[3] == 0 and c[0]*c[4] > 0 and c[0]*c[2] >= 0]
+assert pos                                                  # a coefficient of P_{N_a} without real zeros
+print("Part 3: for every N, (x N_a + y N_b) kills ch(B) iff x = y; a coefficient of P_{N_a} is", " + ".join("%s N^%d" % (c, i) for i, c in enumerate(pos[0]) if c), ": PASS")
+print("ALL ASSERTIONS PASS")
