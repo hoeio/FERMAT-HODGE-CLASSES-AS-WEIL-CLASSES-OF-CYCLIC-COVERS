@@ -8,6 +8,10 @@ The check of rStation paper 51 (claimed negative answer to Markman's Question 11
 `variational/q_paper51.md`, with scripts `variational/o_scripts/q_p51_*.py`. The summary at the top of that file
 is current; the sections below it are dated and kept in the order they were written. `variational/p51_comparison_note.tex` is a
 draft proof of the comparison steps; its four earlier gaps were repaired on 28 December 2026, reviewed by AI only. The PDF mentioned in the notes is not included.
+`variational/r_lastdim.md` (29 December 2026) asks whether a 7-dimensional (deficit-one) cover family inside an
+8-dimensional quartic Weil locus can be pushed to the whole locus; `variational/r_cusp_rank.py` checks that the
+`G_27` and `H_4 x mu_3` families really have period rank 7. Prior-art scan and referee report: `r_lastdim_prior_art.md`,
+`r_lastdim_referee.md`. Answer: not with current tools; the obstruction reduces to one semiregularity defect.
 
 Written by an AI system (Claude) under a human operator's direction, with further instances acting as
 referees. No human mathematician has checked any of it. The notes are dated and correct one another;

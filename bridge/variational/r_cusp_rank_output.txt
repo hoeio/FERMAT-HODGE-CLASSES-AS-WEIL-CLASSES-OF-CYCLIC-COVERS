@@ -1,0 +1,250 @@
+r_cusp_rank.py  (written by an AI sub-agent, 2026-12-28; not checked by a human)
+DEN = 16  numpy 1.24.4  sympy 1.13.3
+planar trivalent trees: s=6: 14, s=8: 132, s=10: 1430 (Catalan(s-2) = 14, 132, 1430)
+
+=== SANITY TESTS (known period rank) ===
+  hyperelliptic genus 2 (s=6): 1 tuples, 14 (tuple,tree) with mult=2; numerical rank distribution {2: 12, 3: 2}; Herm dim 3
+  max numerical rank 3 (min over these cases of smallest kept / largest singular value: 5.00e-01)
+  brute-force dual graph Gamma check (incl. one max-rank case): 4/4 agree (same rank, same space of linear relations among the N_e)
+  hyperelliptic genus 3 (s=8): 1 tuples, 132 (tuple,tree) with mult=3; numerical rank distribution {3: 96, 4: 32, 5: 4}; Herm dim 6
+  max numerical rank 5 (min over these cases of smallest kept / largest singular value: 4.17e-01)
+  brute-force dual graph Gamma check (incl. one max-rank case): 4/4 agree (same rank, same space of linear relations among the N_e)
+  hyperelliptic genus 4 (s=10): 1 tuples, 1430 (tuple,tree) with mult=4; numerical rank distribution {4: 880, 5: 440, 6: 100, 7: 10}; Herm dim 10
+  max numerical rank 7 (min over these cases of smallest kept / largest singular value: 3.84e-01)
+  brute-force dual graph Gamma check (incl. one max-rank case): 4/4 agree (same rank, same space of linear relations among the N_e)
+  Z2xZ2, 8 a-points + 2 b-points (true rank 5, Sym_3 dim 6, base 7): 31 tuples, 3100 (tuple,tree) with mult=3; numerical rank distribution {3: 2265, 4: 740, 5: 95}; Herm dim 6
+  max numerical rank 5 (min over these cases of smallest kept / largest singular value: 2.33e-01)
+  brute-force dual graph Gamma check (incl. one max-rank case): 4/4 agree (same rank, same space of linear relations among the N_e)
+  Z2xZ2, 10 a-points + 2 b-points, random trees (true rank 7, Sym_4 dim 10, base 9): 37 tuples, 111000 (tuple,tree) with mult=4; numerical rank distribution {4: 57856, 5: 37103, 6: 13204, 7: 2837}; Herm dim 10
+  max numerical rank 7 (min over these cases of smallest kept / largest singular value: 2.07e-01)
+  S3, 10 transpositions (trigonal genus 3 = all of M_3: true rank 6, Sym_3 dim 6, base 7): 41 tuples, 2460 (tuple,tree) with mult=3; numerical rank distribution {2: 33, 3: 1547, 4: 735, 5: 142, 6: 3}; Herm dim 6
+  max numerical rank 6 (min over these cases of smallest kept / largest singular value: 9.53e-02)
+  brute-force dual graph Gamma check (incl. one max-rank case): 4/4 agree (same rank, same space of linear relations among the N_e)
+  S3, 12 transpositions, random trees (genus 4 all trigonal: true rank 9, Sym_4 dim 10, base 9): 62 tuples, 167757 (tuple,tree) with mult=4; numerical rank distribution {2: 44, 3: 4498, 4: 69210, 5: 58428, 6: 25900, 7: 7850, 8: 1626, 9: 201}; Herm dim 10
+  max numerical rank 9 (min over these cases of smallest kept / largest singular value: 6.02e-02)
+  Z3xZ2, (w,w,w,z,w^-1,w^-1,w^-1,z) (rank <= 3 = moduli of 6 points; Herm_2(Q(w)) dim 4): 41 tuples, 1110 (tuple,tree) with mult=2; numerical rank distribution {2: 1017, 3: 93}; Herm dim 4
+  max numerical rank 3 (min over these cases of smallest kept / largest singular value: 3.05e-01)
+  brute-force dual graph Gamma check (incl. one max-rank case): 4/4 agree (same rank, same space of linear relations among the N_e)
+
+  test summary (family, max lower bound found, known generic rank):
+    hyperelliptic g=2 found 3  known 3  PASS
+    hyperelliptic g=3 found 5  known 5  PASS
+    hyperelliptic g=4 found 7  known 7  PASS
+    Z2xZ2 8+2        found 5  known 5  PASS
+    Z2xZ2 10+2       found 7  known 7  PASS
+    S3 s=10          found 6  known 6  PASS
+    S3 s=12          found 9  known 9  PASS
+    Z3xZ2 3+3+2      found 3  known 3  PASS
+  ALL TESTS PASS
+  [62s]
+
+=== FAMILY A: G_27 (Valentiner 3.A_6 x 2), sigma 3-dim, 10 reflections ===
+  H_3 from the 15 root lines: order 120
+  <H_3, s_v>, v = (1, e^{i pi/3}, 0): order 2160
+  generators unitary for the standard hermitian form (exact): yes
+  reflections: 45
+  character field = Q(sqrt5, sqrt-3): no nontrivial automorphism of F fixes all traces (exact)
+  sum |chi|^2 / |G| = 1
+  start tuple (r1,r1,r2,r2,r3,r3,r1,r1,r2,r2), <r1,r2,r3> = G (order 2160, exact)
+  m = 4
+    s5=+1*sqrt5 s3=+1i*sqrt3 h10=2 h01=2
+    s5=+1*sqrt5 s3=-1i*sqrt3 h10=2 h01=2
+    s5=-1*sqrt5 s3=+1i*sqrt3 h10=2 h01=2
+    s5=-1*sqrt5 s3=-1i*sqrt3 h10=2 h01=2
+  [63s]
+  multiplication table built [70s]
+  G27, plain braid walks (<=30 moves) from the start tuple: 251 tuples, 7530 (tuple,tree) with mult=2; numerical rank distribution {1: 80, 2: 3417, 3: 2990, 4: 899, 5: 138, 6: 6}; Herm dim 8
+  max numerical rank 6 (min over these cases of smallest kept / largest singular value: 5.66e-02)
+  G27, hill-climbing braid walks (<=8 moves from pool), all trees, 60s: 183 tuples, 243915 (tuple,tree) with mult=2; numerical rank distribution {1: 1857, 2: 104296, 3: 98493, 4: 33382, 5: 5829, 6: 58}; Herm dim 8
+  max numerical rank 6 (min over these cases of smallest kept / largest singular value: 8.80e-02)
+  brute-force dual graph Gamma check (incl. one max-rank case): 4/4 agree (same rank, same space of linear relations among the N_e)
+  [167s]
+  exact (Q-rank of the span of the 7 N_e in Herm_2(F), Fraction arithmetic) for 24 distinct (tuple, tree):
+   #0 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 10, 10, 1, 1345, 345, 276, 10, 276]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (0, 6), (0, 7), (2, 3), (2, 4)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1)]
+      N_0 = [[2, -3/2+1/2*s5+1/2*s3+1/2*s15],[., 4]]
+      N_1 = [[5/2+-1/2*s5, -5/2+-1/2*s15],[., 5+1*s5]]
+      N_2 = [[2, -5/2+-1/2*s5+-1/2*s3+-1/2*s15],[., 6+2*s5]]
+      N_3 = [[3, -1/4+3/4*s5+-1/4*s3+-1/4*s15],[., 4]]
+      N_4 = [[0, 0],[., 4]]
+      N_5 = [[0, 0],[., 18+6*s5]]
+      N_6 = [[0, 0],[., 0]]
+   #1 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 1345, 345, 10, 1345, 276]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (0, 6), (2, 4), (3, 4), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1)]
+      N_0 = [[2, -3/2+1/2*s5+1/2*s3+1/2*s15],[., 4]]
+      N_1 = [[5/2+-1/2*s5, -5/2+-1/2*s15],[., 5+1*s5]]
+      N_2 = [[2, -5/2+-1/2*s5+-1/2*s3+-1/2*s15],[., 6+2*s5]]
+      N_3 = [[3, -1/4+3/4*s5+-1/4*s3+-1/4*s15],[., 4]]
+      N_4 = [[0, 0],[., 4]]
+      N_5 = [[0, 0],[., 18+6*s5]]
+      N_6 = [[0, 0],[., 0]]
+   #2 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 345, 1, 10, 276, 10]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (0, 6), (0, 7), (2, 4), (3, 4)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1), (6, 1), (8, -1), (6, -1), (5, 1), (5, 1)]
+   #3 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 1345, 10, 400, 10, 1345]  tree edges (canonical intervals) [(0, 1), (0, 4), (2, 4), (3, 4), (5, 8), (6, 7), (6, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1), (8, 1), (6, -1)]
+   #4 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 1345, 345, 10, 276, 10]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (0, 6), (2, 4), (3, 4), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1), (6, 1), (8, -1), (6, -1), (5, 1), (5, 1), (5, 1)]
+   #5 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 10, 10, 1, 1345, 345, 10, 10, 1345]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (0, 6), (2, 3), (2, 4), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (4, 1), (7, -1), (0, 1), (8, 1), (4, -1)]
+   #6 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 10, 10, 1, 1345, 345, 276, 1345, 10]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (0, 6), (0, 7), (2, 3), (2, 4)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (8, 1)]
+   #7 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 1345, 345, 1345, 10, 10]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (0, 6), (0, 7), (2, 4), (3, 4)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1), (6, 1), (8, -1), (6, -1), (5, 1), (5, 1), (2, -1), (5, 1), (2, 1), (7, 1)]
+   #8 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 345, 1, 1345, 10, 10]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (0, 6), (2, 4), (3, 4), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1), (6, 1), (8, -1), (6, -1), (5, 1), (5, 1), (2, -1), (5, 1), (2, 1), (7, 1), (3, -1), (5, -1), (8, -1), (0, -1), (3, 1)]
+   #9 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 345, 1, 10, 10, 1345]  tree edges (canonical intervals) [(0, 1), (0, 4), (2, 4), (3, 4), (5, 6), (5, 8), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1), (5, 1), (5, 1), (3, 1), (5, -1), (8, 1), (5, 1)]
+   #10 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [1, 1386, 1386, 386, 8, 7, 1, 345, 10, 10]  tree edges (canonical intervals) [(0, 7), (1, 2), (1, 7), (3, 5), (3, 6), (3, 7), (4, 5)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1), (6, 1), (8, -1), (6, -1), (5, 1), (5, 1), (2, -1), (5, 1), (2, 1), (7, 1), (4, 1), (3, -1), (8, 1), (6, 1), (0, -1), (1, -1), (0, -1), (1, -1)]
+   #11 numerical 5 exact 5, sum N_e pos. def. at both places: True
+      tuple [276, 276, 10, 10, 345, 345, 276, 276, 10, 10]  tree edges (canonical intervals) [(0, 3), (0, 4), (0, 7), (1, 3), (2, 3), (5, 7), (6, 7)]
+      braid word from the start tuple (i, +-1), applied left to right: []
+   #12 numerical 5 exact 5, sum N_e pos. def. at both places: True
+      tuple [276, 276, 345, 14, 14, 1345, 7, 1, 276, 10]  tree edges (canonical intervals) [(0, 1), (0, 2), (0, 5), (3, 4), (3, 5), (6, 7), (6, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(7, 1), (5, 1), (6, -1), (3, -1), (2, -1), (0, -1), (5, -1)]
+   #13 numerical 5 exact 5, sum N_e pos. def. at both places: True
+      tuple [10, 276, 276, 345, 14, 8, 345, 276, 10, 10]  tree edges (canonical intervals) [(0, 3), (0, 4), (0, 5), (0, 6), (1, 3), (2, 3), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(0, 1), (1, -1), (3, -1), (5, 1), (1, -1), (0, 1)]
+   #14 numerical 5 exact 5, sum N_e pos. def. at both places: True
+      tuple [276, 276, 10, 10, 345, 8, 345, 276, 10, 10]  tree edges (canonical intervals) [(0, 1), (0, 3), (0, 4), (0, 5), (2, 3), (6, 7), (6, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(2, 1), (2, -1), (2, -1), (2, -1), (5, 1)]
+   #15 numerical 5 exact 5, sum N_e pos. def. at both places: True
+      tuple [276, 1345, 276, 400, 10, 276, 1345, 15, 276, 10]  tree edges (canonical intervals) [(0, 1), (0, 2), (3, 8), (4, 6), (4, 7), (4, 8), (5, 6)]
+      braid word from the start tuple (i, +-1), applied left to right: [(7, 1), (2, -1), (4, -1), (5, -1), (3, 1), (1, -1), (6, -1), (1, -1)]
+   #16 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 10, 10, 1, 1345, 345, 276, 10, 276]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (0, 6), (2, 3), (2, 4), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1)]
+   #17 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 1345, 345, 10, 1345, 276]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (0, 6), (0, 7), (2, 4), (3, 4)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1)]
+   #18 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 345, 1, 10, 276, 10]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (0, 6), (2, 4), (3, 4), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1), (6, 1), (8, -1), (6, -1), (5, 1), (5, 1)]
+   #19 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 1345, 10, 400, 10, 1345]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (2, 4), (3, 4), (6, 7), (6, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1), (8, 1), (6, -1)]
+   #20 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 1345, 10, 400, 10, 1345]  tree edges (canonical intervals) [(0, 1), (0, 4), (2, 4), (3, 4), (5, 8), (6, 8), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1), (8, 1), (6, -1)]
+   #21 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 1345, 10, 400, 10, 1345]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (2, 4), (3, 4), (6, 8), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1), (8, 1), (6, -1)]
+   #22 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 1, 7, 7, 1345, 345, 10, 276, 10]  tree edges (canonical intervals) [(0, 1), (0, 4), (0, 5), (0, 6), (0, 7), (2, 4), (3, 4)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (3, -1), (2, -1), (7, -1), (6, 1), (8, -1), (6, -1), (5, 1), (5, 1), (5, 1)]
+   #23 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [276, 276, 10, 10, 1, 1345, 345, 10, 10, 1345]  tree edges (canonical intervals) [(0, 1), (0, 4), (2, 3), (2, 4), (5, 8), (6, 8), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(4, -1), (4, -1), (7, -1), (6, 1), (5, 1), (2, 1), (8, -1), (4, -1), (4, 1), (7, -1), (0, 1), (8, 1), (4, -1)]
+  [168s]
+
+=== FAMILY B: H_4 x mu_3, sigma = refl (x) chi, 8 reflections + omega*g + omega^-1*g^-1 ===
+  H_4 root lines: 60
+  W(H_4) order: 14400
+  g in H_4 of order 3, trace -2 (eigenvalues w,w,w^-1,w^-1): found
+  group generated by the 10 local monodromies: order 43200
+  character field = Q(sqrt5, sqrt-3) (exact); sum|chi|^2/|G| = 1
+  dim fixed spaces of x1, x2: 2 2 ; orders 3 3
+  start tuple (ra,ra,rb,rb,rc,rc,rd,rd,x1,x2); m = 4
+    s5=+1*sqrt5 s3=+1i*sqrt3 h10=2 h01=2
+    s5=+1*sqrt5 s3=-1i*sqrt3 h10=2 h01=2
+    s5=-1*sqrt5 s3=+1i*sqrt3 h10=2 h01=2
+    s5=-1*sqrt5 s3=-1i*sqrt3 h10=2 h01=2
+  [172s]
+  H4xmu3, plain braid walks (<=30 moves) from the start tuple: 251 tuples, 7500 (tuple,tree) with mult=2; numerical rank distribution {1: 161, 2: 2046, 3: 2662, 4: 1895, 5: 622, 6: 112, 7: 2}; Herm dim 8
+  max numerical rank 7 (min over these cases of smallest kept / largest singular value: 2.46e-02)
+  H4xmu3, hill-climbing braid walks (<=8 moves from pool), all trees, 30s: 81 tuples, 93179 (tuple,tree) with mult=2; numerical rank distribution {1: 1082, 2: 20043, 3: 32740, 4: 27314, 5: 10141, 6: 1796, 7: 63}; Herm dim 8
+  max numerical rank 7 (min over these cases of smallest kept / largest singular value: 1.18e-02)
+  [208s]
+  exact (Q-rank of the span of the 7 N_e in Herm_2(F), Fraction arithmetic) for 16 distinct (tuple, tree):
+   #0 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['0', '0', '0', '-1', '1', '0', '0', '3'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -1/10 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 3, 3, 4, 4, 5, 6]  tree edges (canonical intervals) [(0, 1), (0, 7), (2, 7), (3, 5), (3, 7), (4, 5), (6, 7)]
+      braid word from the start tuple (i, +-1), applied left to right: []
+      N_0 = [[4/3, -2/3*s5+2/3*s3],[., 8/3]]
+      N_1 = [[3+-1/3*s5, 1/3+1*s3],[., 3+1/3*s5]]
+      N_2 = [[4, 4/3*s3],[., 4]]
+      N_3 = [[5+-1*s5, 0],[., 0]]
+      N_4 = [[6+-2*s5, 0],[., 0]]
+      N_5 = [[4/3, -1+1/3*s5+1/3*s3+1/3*s15],[., 8/3]]
+      N_6 = [[2, 0],[., 2]]
+   #1 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['0', '0', '0', '-1', '1', '3', '0', '0'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -7/40+-3/40*s5 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 3, 3, 4, 4, 6, 5]  tree edges (canonical intervals) [(0, 7), (1, 7), (2, 5), (2, 7), (3, 5), (4, 5), (6, 7)]
+      braid word from the start tuple (i, +-1), applied left to right: [(8, -1), (5, -1), (2, 1), (7, -1), (5, -1), (0, -1), (7, 1)]
+      N_0 = [[3+-1/3*s5, 1/3+1/3*s3],[., 3+1/3*s5]]
+      N_1 = [[3+-1/3*s5, 1/3+1*s3],[., 3+1/3*s5]]
+      N_2 = [[4+-2/3*s5, 2/3+1/3*s3+1/3*s15],[., 2+2/3*s5]]
+      N_3 = [[5+-1*s5, 0],[., 0]]
+      N_4 = [[6+-2*s5, 0],[., 0]]
+      N_5 = [[4/3, -1+1/3*s5+1/3*s3+1/3*s15],[., 8/3]]
+      N_6 = [[2, 0],[., 2]]
+   #2 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['0', '0', '0', '-2', '-1', '3', '3', '3'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -2/5 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 3, 3, 4, 6, 5, 4]  tree edges (canonical intervals) [(0, 1), (2, 5), (2, 6), (2, 8), (3, 5), (4, 5), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(8, -1), (5, -1), (2, 1), (7, -1), (5, -1), (8, -1)]
+   #3 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['-1', '-3', '-1', '-3', '0', '0', '6', '6'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -1/5 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 3, 3, 4, 106, 102, 4]  tree edges (canonical intervals) [(0, 1), (2, 3), (2, 8), (4, 5), (4, 8), (6, 8), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(8, -1), (5, -1), (2, 1), (7, -1), (5, -1), (0, -1), (7, 1), (2, -1), (7, 1), (2, 1), (8, 1)]
+   #4 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['0', '0', '0', '2', '1', '-3', '-3', '9'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -7/10+3/10*s5 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [33, 33, 2, 2, 3, 3, 4, 4, 5, 6]  tree edges (canonical intervals) [(0, 7), (1, 5), (1, 7), (2, 5), (3, 5), (4, 5), (6, 7)]
+      braid word from the start tuple (i, +-1), applied left to right: [(8, -1), (5, -1), (2, 1), (7, -1), (5, -1), (0, -1), (7, 1), (1, -1), (8, -1), (0, 1), (1, -1), (0, 1)]
+   #5 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['1', '3', '-1', '-3', '0', '-2', '0', '6'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -9/10+-3/10*s5 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 4, 2, 2, 3, 3, 4, 5, 6]  tree edges (canonical intervals) [(0, 1), (0, 2), (0, 4), (0, 6), (0, 7), (3, 4), (5, 6)]
+      braid word from the start tuple (i, +-1), applied left to right: [(3, -1), (6, -1), (5, -1), (3, 1), (4, -1), (0, 1), (7, 1), (2, 1), (7, -1), (6, 1), (3, 1), (0, -1), (6, 1), (2, 1), (3, 1), (3, 1)]
+   #6 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['-1', '-3', '-1', '-3', '0', '0', '6', '6'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -1/5 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 4, 3, 3, 106, 102, 4]  tree edges (canonical intervals) [(0, 1), (2, 3), (2, 8), (4, 8), (5, 6), (5, 8), (7, 8)]
+      braid word from the start tuple (i, +-1), applied left to right: [(3, -1), (6, -1), (5, -1), (3, 1), (4, -1), (0, 1), (7, 1), (2, 1), (0, 1), (5, 1), (8, 1), (7, 1)]
+   #7 numerical 6 exact 6, sum N_e pos. def. at both places: True
+      tuple [1, 1, 2, 3, 75, 3, 4, 4, 5, 6]  tree edges (canonical intervals) [(0, 7), (1, 5), (1, 6), (1, 7), (2, 5), (3, 4), (3, 5)]
+      braid word from the start tuple (i, +-1), applied left to right: [(3, -1)]
+   #8 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['0', '0', '0', '-1', '1', '0', '0', '0'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -1/16 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 3, 3, 4, 4, 5, 6]  tree edges (canonical intervals) [(0, 1), (0, 7), (2, 5), (2, 6), (2, 7), (3, 5), (4, 5)]
+      braid word from the start tuple (i, +-1), applied left to right: []
+   #9 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['0', '0', '0', '-1', '1', '3', '0', '0'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -7/40+-3/40*s5 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 3, 3, 4, 4, 5, 6]  tree edges (canonical intervals) [(0, 7), (1, 7), (2, 3), (2, 5), (2, 7), (4, 5), (6, 7)]
+      braid word from the start tuple (i, +-1), applied left to right: []
+   #10 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['0', '0', '0', '-1', '1', '3', '0', '0'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -7/40+-3/40*s5 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 3, 3, 4, 4, 5, 6]  tree edges (canonical intervals) [(0, 7), (1, 7), (2, 5), (2, 7), (3, 5), (4, 5), (6, 7)]
+      braid word from the start tuple (i, +-1), applied left to right: []
+   #11 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['0', '0', '0', '-2', '1', '1', '1', '1'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -1/10+-1/30*s5 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 3, 3, 4, 4, 5, 6]  tree edges (canonical intervals) [(0, 1), (0, 6), (0, 7), (2, 5), (2, 6), (3, 5), (4, 5)]
+      braid word from the start tuple (i, +-1), applied left to right: []
+   #12 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['1', '3', '-1', '-9', '3', '1', '3', '9'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -27/10+-9/10*s5 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 3, 3, 4, 4, 5, 6]  tree edges (canonical intervals) [(0, 1), (0, 7), (2, 3), (2, 5), (2, 7), (4, 5), (6, 7)]
+      braid word from the start tuple (i, +-1), applied left to right: []
+   #13 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['0', '0', '0', '-16', '7', '3', '3', '15'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -43/10+-9/10*s5 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 3, 3, 4, 4, 5, 6]  tree edges (canonical intervals) [(0, 1), (0, 7), (2, 5), (2, 7), (3, 5), (4, 5), (6, 7)]
+      braid word from the start tuple (i, +-1), applied left to right: []
+   #14 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['0', '0', '0', '-1', '1', '0', '0', '0'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -1/16 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 3, 3, 4, 4, 6, 5]  tree edges (canonical intervals) [(0, 1), (0, 7), (2, 5), (2, 6), (2, 7), (3, 5), (4, 5)]
+      braid word from the start tuple (i, +-1), applied left to right: [(8, -1), (5, -1), (2, 1), (7, -1), (5, -1), (0, -1), (7, 1)]
+   #15 numerical 7 exact 7, sum N_e pos. def. at both places: True
+      ell = ['0', '0', '0', '-1', '1', '0', '0', '3'] | Y signatures ['(1,1)', '(1,1)'] | det Y = -1/10 | class of det Y in F+*/N(F*): ([-1, -1], [], 1)
+      tuple [1, 1, 2, 2, 3, 3, 4, 4, 6, 5]  tree edges (canonical intervals) [(0, 1), (0, 7), (2, 7), (3, 5), (3, 7), (4, 5), (6, 7)]
+      braid word from the start tuple (i, +-1), applied left to right: [(8, -1), (5, -1), (2, 1), (7, -1), (5, -1), (0, -1), (7, 1)]
+  GL_2(F) x Q^* classes of Y (ell = Tr tr(Y .)) among these rank-7 cases (nondegenerate Y: signatures + det class, Landherr): 1
+     ([-1, -1], [], 1) <- cases [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15]
+
+  total time 209s
