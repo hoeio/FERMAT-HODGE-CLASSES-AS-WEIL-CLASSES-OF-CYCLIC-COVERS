@@ -32,6 +32,12 @@ Theorem A's transport through Orlov's equivalence) and paper 51's constructions 
 (`o_scripts/q_p51_s1_from_s2.py`); Theorem B(1) follows from A(1) by a Leray-Hirsch lemma without Perry. Third AI referee:
 no wrong step; its fixes applied. Estimates: W1 ~95%, weak (a) ~92%, (b) ~88%, (c) ~92% given (b). Still not treated: the
 Hodge clauses (2) and the existence of the first-order lifts in A and B. No human check.
+**Update 31 Dec 2026 (later).** New section `sec:hodge`: the Hodge clauses (2) and the first-order lifts of A and B,
+given (P) (sign of the dual polarization, checked in `q_p51_sec7.py`), the Orlov-transform computation, Cattani-Deligne-Kaplan,
+fine moduli, SGA4 XVI, Gabber-de Jong, GAGA. Paper 51 §7.4's family does lie in the Hodge locus (spelled out, no gap found
+in paper 51 after all). Fourth AI referee: no wrong mathematics; fixes applied. Section ~93%. The note (27 pp.) now treats
+clauses (1)-(3) of Theorems A and B; not covered: the Q(sqrt-15) action and the rank formula of Theorem A's statement.
+Overall 'Q11.4 false as printed' still ~78% (risk: categorical vs geometric deformations, Perry Rem. 2.5). No human check.
 
 **What is open.**
 1. A human check of the note.

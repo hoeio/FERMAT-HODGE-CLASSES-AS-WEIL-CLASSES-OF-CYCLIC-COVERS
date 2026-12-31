@@ -46,7 +46,17 @@ clause (1) of Theorem A; (T2) rests on Remark~2.5 of Perry's 2026 preprint arXiv
 property (V) of the companion bundle, and the constructions of paper 51, \S\S6.4--7.5. That section was revised on 31 December 2026 after a
 third referee report (again by an AI instance). Estimates there, given those inputs: $\approx95\%$ for $F_g$ (Proposition~\ref{prop:W1});
 $\approx92\%$ for $Q$; $\approx88\%$ for clause (1) of Theorem A; $\approx92\%$ for clause (1) of Theorem B given clause (1) of Theorem A.
-The Hodge clauses (2) of Theorems A and B are still \emph{not} treated.}}
+Later on 31 December 2026 a section on the remaining clauses (2) was added (Section~\ref{sec:hodge}); it was revised the same day after a fourth referee
+report (again by an AI instance). It shows that the Chern components of
+$\mathcal B$ and of $E$ stay of Hodge type on every fibre of the family, and that both bundles lift to first order. This uses $\ev_{F_1}(u)=0$ and (J2), an input (P) on the sign of
+the dual polarization, the cohomological (Orlov) transform computed in \texttt{q\_p51\_sec67\_orlov.py} (used through Part~3 of \texttt{q\_p51\_gaps.py}), and cited theorems
+(Mumford's fine moduli of polarized abelian varieties with level structure, Cattani--Deligne--Kaplan, the comparison theorem for finite coefficients, Gabber--de Jong, GAGA).
+The transform computation is the only reason that $\xi$ preserves the polarization, so the existence of any polarized algebraic family, not only (J3), rests on it.
+First-order horizontality alone does not suffice, and the family is
+built inside the Hodge locus, as paper 51 does; we spell out the local step of paper 51's Lemma~5, which is correct as written. Estimates there (those of the fourth
+report): $\approx99\%$ for Lemma~\ref{lem:graph}; $\approx94\%$ for the family, given (P), the transform computation and the cited theorems;
+$\approx95\%$ for the first-order lifts, given Proposition~\ref{prop:class}; $\approx96\%$ for Theorem B(2) given A(2). With this, the note covers all three clauses of Theorems A and B, each
+conditionally. Our estimate for those theorems as printed stays at $\approx78\%$.}}
 
 \begin{abstract}
 Paper 51 of the rStation Hodge series (``Weak semiregularity and obstructed bundles in algebraic
@@ -62,7 +72,11 @@ product and of a geometric family as cup products of classes in $\HH^1$, and use
 the commutative (gerby) family of eightfolds. A short last step passes to an ordinary bundle on a projective bundle over the family. Only the
 non-lifting clauses are proved in full (given the inputs). The weak semiregularity clauses are proved given Huang's formula for the
 characteristic map, two comparison statements for Hochschild homology (one of which rests on an unproved remark in a 2026 preprint), a
-property (V) of the companion bundle, and the constructions of paper 51. The Hodge clauses are not treated.
+property (V) of the companion bundle, and the constructions of paper 51. The Hodge clauses are proved given the vanishing $\ev_{F_1}(u)=0$
+(from (I1) for $F_1$) and (J2), a sign convention (P) for the dual polarization, the project's computation of the cohomological transform, and cited theorems
+(Mumford's fine moduli with level structure, the algebraicity of Hodge loci of Cattani--Deligne--Kaplan, Gabber--de Jong, the comparison theorem for finite
+coefficients and GAGA); they do not use the non-vanishing part of the non-lifting hypotheses. The family is constructed inside the Hodge
+locus; the first-order lifts follow from a twisted first-order criterion.
 \end{abstract}
 
 \section{Statement}
@@ -802,8 +816,8 @@ flat over $R$, with reduction $\mathcal B$. This is a flat second-order lift of 
 
 This uses neither a semiorthogonal decomposition of $P$ nor any further categorical input, and it applies to every first-order lift. We
 assume that the functor of Section~7.5 of paper 51 is $\mathsf F$; with the opposite convention for $\mathbf P(\mathcal H)$ one replaces $\cO_P(\pm1)$ by
-$\cO_P(\mp1)$, and the proof is unchanged. Weak semiregularity of $E$ is Theorem~\ref{thm:weak}(c) below. That $\mathrm{ch}(E_t)$ stays of Hodge type along
-$P\to C$ is \emph{not} treated here.
+$\cO_P(\mp1)$, and the proof is unchanged. Weak semiregularity of $E$ is Theorem~\ref{thm:weak}(c) below. That $\mathrm{ch}(E)$ stays of Hodge type along
+$P\to C$, and that $E$ lifts to first order, is Theorem~\ref{thm:hodge}(b).
 
 \section{The weak condition}\label{sec:weak}
 \sloppy
@@ -1079,9 +1093,7 @@ Lemmas~\ref{lem:W0}--\ref{lem:Wproj} and Theorem~\ref{thm:weak}. Taken as input:
  (as in Theorem~\ref{thm:family}).
 \item Standard deformation theory used in Proposition~\ref{prop:W1}: the first-order obstruction of a bundle along $\kappa$ is
  $\pm\kappa\lrcorner\at$, and $L$ extends along $\kappa$ iff $\kappa\lrcorner c_1(L)=0$.
-\item \emph{Not treated:} the Hodge clauses (2) of Theorems A and B (that the Chern components of $\mathcal B$, resp.\ of $E$, stay of Hodge type
- along $\mathcal Y\to C$, resp.\ $P\to C$; paper 51, \S\S7.1--7.4 and (39)), and the existence of first-order lifts there. The latter follows for
- $\mathcal B$ from $\ev_{\mathcal B}(\Phi_*v)=0$ (Proposition~\ref{prop:class}) and the twisted first-order criterion, which we have not written out.
+\item The Hodge clauses (2) of Theorems A and B and the existence of first-order lifts are treated in Section~\ref{sec:hodge}; they do not use (S2), (T1), (T2).
 \end{enumerate}
 Condition (W) is about injectivity on an image, so neither the HKR signs nor the Todd normalisation in (T2) matter for (W): only kernels of
 maps composed with isomorphisms enter. This is not true of the literal properties (K$_j$), which depend on the normalisation of $\mathrm{ch}$; see
@@ -1089,6 +1101,167 @@ the normalisation remark after Lemma~\ref{lem:S1}. We found no step that fails. 
 review of an AI write-up, with the same caveat on correlated errors as above): Proposition~\ref{prop:W1} given (S2), $\approx95\%$;
 Theorem~\ref{thm:weak}(a), $\approx92\%$; Theorem~\ref{thm:weak}(b) given all inputs, $\approx88\%$, the remaining risk being (T1)/(T2) for
 Orlov's equivalence; Theorem~\ref{thm:weak}(c) given (b), $\approx92\%$.
+
+\fussy
+\section{The Hodge clauses and the first-order lifts}\label{sec:hodge}
+\sloppy
+
+This section treats the rest of clause (2) of Theorems A and B of paper 51: the Chern components stay of Hodge type along the family,
+and the bundle has a first-order lift. Keep the notation of Sections~\ref{sec:product} and \ref{sec:weak}: $Y=X\times\widehat X$, $G$ the
+(untwisted) vector bundle with $\mathcal B=G\otimes\mathcal L^{-1}$, $r=\mathrm{rk}\,G$, and $\xi\in H^1(T_Y)$ the class of
+Proposition~\ref{prop:class}. Throughout we assume (J1), (J2), so that $\ev_Q(v)=0$ and Proposition~\ref{prop:class} applies. As in (29) of
+paper 51 the \emph{rational} Chern character of $\mathcal B$ is $\mathrm{ch}(\mathcal B):=\mathrm{ch}(G)\,e^{-c_1(G)/r}\in H^*(Y,\mathbf Q)$.
+It is of Hodge type, since $G$ is a vector bundle. As $\at_{\mathcal L}=\frac1r\mathrm{tr}\,\at_G$, we have
+$\mathrm{tr}\exp(\at_{\mathcal B})=\mathrm{tr}\exp(\at_G)\,e^{-\mathrm{tr}(\at_G)/r}$. So the Atiyah components of $\mathcal B$ are
+$\gamma^k\mathrm{ch}_k(\mathcal B)$, with $\gamma$ the universal factor of the normalisation remark after Lemma~\ref{lem:S1}. In particular
+Proposition~\ref{prop:class} gives $\xi\lrcorner\mathrm{ch}_k(\mathcal B)=0$ for the rational components too. The rational Chern classes are polynomials in the
+$\mathrm{ch}_k$, so everything said below for the $\mathrm{ch}_k$ holds for them as well. Of (J1) only $\ev_{F_1}(u)=0$ is used in this section; the non-vanishing part is not.
+
+\paragraph{What first-order horizontality gives.} By Griffiths transversality, along any family with Kodaira--Spencer class $\kappa$ at $0$, the first
+derivative of the $(p-1,p+1)$-component of the flat transport of a class $\alpha$ of type $(p,p)$ is $\pm\kappa\lrcorner\alpha$. So
+$\xi\lrcorner\mathrm{ch}(\mathcal B)=0$ says exactly that $\mathrm{ch}(\mathcal B)$ stays Hodge \emph{to first order} along any family with tangent $\xi$.
+It does not give Hodge type at the other points of such a family. By Lemma~\ref{lem:graph} below, a curve $t\mapsto N'(t)$ in the graph chart keeps
+$\alpha$ of Hodge type iff $\rho(N'(t))\alpha=0$ for all $t$. For $N'(t)=t\xi+t^2\zeta$ this means $\rho(\zeta)\alpha=0$, which need not hold even for $\zeta$ preserving the polarization: in the
+$64$-dimensional chart the linear Hodge locus of the components of $\mathrm{ch}(\mathcal B)$ has dimension $23$ and that of $\Lambda$ dimension $36$
+(\texttt{q\_p51\_sec7.py}, part (d)), so some $\zeta$ has $\rho(\zeta)\Lambda=0$ and $\rho(\zeta)\mathrm{ch}(\mathcal B)\neq0$. So (J3), which fixes only the tangent, does not imply clause (2):
+the family has to be chosen inside the Hodge locus. Paper 51 does this in \S7.4: its Lemma~5 is applied to the components of
+$\kappa(G)=\mathrm{ch}(\mathcal B)$ (with Tate twists), to $\eta$ and to the polarization $\Lambda$, and the curve is taken in the Hodge locus that
+Cattani--Deligne--Kaplan make algebraic. Below we check that construction and spell out its local step.
+
+\begin{lemma}[graph chart; paper 51, Lemmas~3 and 5]\label{lem:graph}
+Let $Y$ be an abelian variety, $H=H^1(Y,\bC)=F\oplus\overline F$ with $F=H^{1,0}$. For $N'\in\Hom(F,\overline F)$, extended by $0$ on $\overline F$, put
+$F_{N'}=(1+N')F$. For small $N'$ it is transverse to its conjugate, so it defines a complex torus $Y_{N'}$ with the same lattice. The filtration of
+$H^{2p}(Y_{N'})=\wedge^{2p}H$ is $\wedge(1+N')$ applied to that of $Y$, and $\wedge(1+N')=\exp\rho(N')$ for the induced derivation $\rho(N')$, which has
+type $(-1,1)$. Let $\alpha\in H^{2p}(Y,\mathbf Q)$ be of type $(p,p)$ on $Y$. Then $\alpha$ is of type $(p,p)$ on $Y_{N'}$ iff $\rho(N')\alpha=0$.
+Under $H^1(T_Y)=\Hom(F,\overline F)$, $\rho(N')\alpha=\pm N'\lrcorner\alpha$.
+\end{lemma}
+\begin{proof}
+$\alpha\in F^p_{N'}$ iff $e^{-\rho(N')}\alpha=\sum_k(-1)^k\rho(N')^k\alpha/k!$ lies in $F^p$ of $Y$. The term $\rho(N')^k\alpha$ has type $(p-k,p+k)$. For
+$k\ge1$ these types lie outside $F^p$ and are independent, so the condition is $\rho(N')\alpha=0$, which also kills the higher terms. As $\alpha$ is real, it then
+lies in $F^p_{N'}\cap\overline{F^p_{N'}}=H^{p,p}(Y_{N'})$. The last statement holds because contraction by a class in $H^1(T)=\overline F\otimes F^\vee$ is the derivation
+extending it. \texttt{q\_p51\_gaps.py}, Part~5, checks ``$\alpha\in F^p_{N'}$ iff $\rho(N')\alpha=0$'' by direct rank computations for $g=3$, $p=1,2$ and random
+integral $N'$, with classes in and out of $\ker\rho(N')$.
+\end{proof}
+
+So, for finitely many classes $\alpha_j$ of Hodge type, the local Hodge locus in the graph chart is an open part of the linear space
+$\{N':\rho(N')\alpha_j=0\ \forall j\}$. It is smooth. We take for the $\alpha_j$ the components of $\mathrm{ch}(\mathcal B)$ and the class $\Lambda=15\,\mathrm{pr}_X^*\theta+\mathrm{pr}_{\widehat X}^*\widehat\theta$ of
+(30) of paper 51. The polarized deformations are those with $\rho(N')\Lambda=0$. The class $\xi$ is a non-zero multiple of $N_a+N_b$: it lies in their span
+(Proposition~\ref{prop:class}), it kills $\mathrm{ch}(\mathcal B)$, and in that span only the line of $N_a+N_b$ does (\texttt{q\_p51\_gaps.py}, Part~3). Also
+$\rho(N_a+N_b)\Lambda=0$ (Part~5; also \texttt{q\_p51\_sec67\_orlov.py} and Lemma~4 of paper 51). So $t\mapsto t\xi$ is a disc in the local Hodge locus,
+which is paper 51's Lemma~3. We use one input here:
+\begin{itemize}
+\item[(P)] In the basis used by \texttt{q\_p51\_sec67\_orlov.py}, which is the basis of (32) of paper 51 and the one in which $N_a$, $N_b$ above and in the
+ script are written, the ample dual principal polarization of $\widehat X$ is $\sum_ix_i^*\wedge y_i^*$ (not its negative). Hence $\Lambda$
+ is ample of type $(1,1,1,1,15,15,15,15)$. (Paper 51, \S7.3. A referee of this project checked the sign by hand, and \texttt{q\_p51\_sec7.py}, part (a), checks positivity
+ numerically in the same basis in which $N$ and $\mathrm{ch}(\mathcal B)$ are computed; the indefinite $15\theta-\widehat\theta$ fails there. So (P) has the same status as
+ Part~3: a computation in the model, checked numerically. It does not depend on the sign of the identification $H^1(\widehat X)=H^1(X)^*$, as the two signs cancel in
+ $\wedge^2$.) (P) is load-bearing: among the classes $c\,\theta+\widehat\theta$, $N_a+N_b$ kills only $c=15$ (checked with the same script), so if the ample class were
+ $15\theta-\widehat\theta$, $\xi$ would preserve no ample class of this form.
+\end{itemize}
+
+\begin{proposition}[the algebraic family; paper 51, Lemma~5 and \S7.4]\label{prop:hodgefamily}
+Assume {\rm(J1), (J2), (P)}. Then there are a smooth affine pointed curve $(C,0)$ and a polarized abelian scheme $\mathcal Y\to C$ with $\mathcal Y_0=Y$ and
+Kodaira--Spencer class $\xi$ at $0$, such that, with $\varpi:\mathcal Y\to C$ the structure map, every component of $\mathrm{ch}(\mathcal B)$ extends to a flat section of $R^{2k}\varpi_*\mathbf Q$ which is of type
+$(k,k)$ on every fibre. There are also a $\mu_r$-gerbe $\mathcal G$ on $\mathcal Y$ restricting to $\mathcal G_Y$ and a $\chi$-twisted vector bundle $\mathcal H$ of
+positive rank on it. In particular this family satisfies {\rm(J3)}.
+\end{proposition}
+\begin{proof}
+Let $\mathcal M$ be a fine moduli scheme of polarized abelian eightfolds of type $(1,1,1,1,15,15,15,15)$ with level-$n$ structure, for a suitable $n\ge3$ prime to
+the degree (Mumford, \emph{Geometric Invariant Theory}, Chapter~7; we have not checked the theorem number, which is given as 7.9 or 7.10 depending on the source). It is
+quasi-projective. As the level subgroup $\Gamma(n)$ is torsion-free, $\mathcal M^{an}$ is smooth, locally $\Gamma(n)\backslash\mathfrak H_8$, and the period map is a local
+biholomorphism onto the Siegel chart; fixing the type picks out components. Let $s_0$ be the point of $(Y,\Lambda)$ with a level structure, and $\mathbb V=\bigoplus_kR^{2k}\varpi_{\mathcal M*}\mathbf Z(k)$
+for the universal family $\varpi_{\mathcal M}:\mathcal A\to\mathcal M$. With the Lefschetz-adjusted Hodge--Riemann form $Q$ (the form $\int a\,b\,\Lambda^{8-2k}$ on $H^{2k}$, with the
+sign $(-1)^j$ on the summand $\Lambda^jP^{2k-2j}$ of the Lefschetz decomposition, and the usual overall sign), which is rational and flat because $\Lambda$ is a flat
+section over $\mathcal M$, this is a polarized integral variation of weight $0$. (Alternatively, apply Cattani--Deligne--Kaplan to each $\mathrm{ch}_k$ separately and take the
+fibre product over $\mathcal M$, which is still finite.) Let $\alpha\in\mathbb V_{s_0}$ be an integral multiple of
+$(\mathrm{ch}_k(\mathcal B))_k$. By Cattani--Deligne--Kaplan (J.\ Amer.\ Math.\ Soc.\ 8 (1995), Theorem~1.1), the space $S^{(K)}$ of pairs $(s,w)$, $w\in\mathbb V_{\mathbf Z,s}$ of
+type $(0,0)$ with $Q(w,w)\le K$, is algebraic and finite over $\mathcal M$; take $K=Q(\alpha,\alpha)$, and give $S^{(K)}$ its reduced structure. Let $U$ be a simply connected
+neighbourhood of $s_0$ and $\tilde\alpha$ the flat section over $U$ with $\tilde\alpha(s_0)=\alpha$. As the lattice is discrete, near $(s_0,\alpha)$ the integral points of the
+bundle are exactly the points $\tilde\alpha(s)$, so near $z=(s_0,\alpha)$ the space $S^{(K)}$ is $\tilde\alpha(L)$, where $L\subset U$ is the local Hodge locus of $\alpha$. In the
+Siegel chart, which is the graph chart restricted to $\rho(N')\Lambda=0$, $L$ is by Lemma~\ref{lem:graph} a smooth germ containing the disc $t\xi$. Since $\tilde\alpha$ is a closed
+embedding of $U$ into the bundle, $S^{(K)}$ is smooth at $z$, a single irreducible component $Z$ passes through $z$, and $T_zZ$ maps isomorphically onto $T_{s_0}L\ni\xi$.
+$Z$ is quasi-projective, being finite over $\mathcal M$. This is the statement of paper 51 that the analytic germ of the Cattani--Deligne--Kaplan space at the point is the
+smooth local locus, followed by ``choose an étale coordinate chart in its smooth locus''; we only spell it out. Cut $Z$, in a projective embedding, by
+$\dim Z-1$ hyperplane sections through $z$ whose tangent hyperplanes are general among those containing the preimage of $\xi$. Their differentials are independent in
+$\mathfrak m_z/\mathfrak m_z^2$, so they cut a curve, smooth at $z$ with that tangent. Let $C_1$ be a smooth affine open neighbourhood of $z$ in the irreducible component
+of this curve through $z$, and pull back the universal family. The second coordinate of $S^{(K)}$ is a
+continuous choice of lattice vectors, hence a flat section over the connected $C_1$, the transport of $\alpha$. It is of type $(0,0)$ at every point by the definition of $S^{(K)}$. The polarization
+$\Lambda$ is preserved automatically, since the family is pulled back from polarized moduli. The Kodaira--Spencer class
+at $z$ is the image of the tangent vector, so after rescaling the parameter it is $\xi$.
+
+The gerbe is constructed as in \S7.4 of paper 51. The class $\beta\in H^2_{\rm et}(Y,\mu_r)$ of $\mathcal G_Y$ lies in the finite local system
+$R^2\varpi_*\mu_r$. After a finite étale cover of $C_1$ trivialising it, and passing to the connected component $C$ through a point $0$ over $z$, it extends to a global
+section. $C^{an}$ is homotopy equivalent to a
+graph, so the Leray spectral sequence gives a surjection $H^2(\mathcal Y^{an},\mathbf Z/r)\to H^0(C,R^2\varpi_*\mathbf Z/r)$. By the comparison theorem for finite
+coefficients (SGA~4, XVI), a preimage gives a class in $H^2_{\rm et}(\mathcal Y,\mu_r)$, that is, a banded $\mu_r$-gerbe restricting to $\mathcal G_Y$. A finite
+étale base change keeps the flat Hodge sections and the Kodaira--Spencer class. $\mathcal H$ exists by Gabber's theorem in de Jong's form (``A result of
+Gabber'', Theorem~1.1 and Lemma~2.14), as $\mathcal Y$ is quasi-projective (projective over the affine $C$). That theorem is stated for $\mathbb G_m$-gerbes ($\mathrm{Br}=\mathrm{Br}'$);
+$\chi$-twisted sheaves on the $\mu_r$-gerbe $\mathcal G$ are the same as $1$-twisted sheaves on the $\mathbb G_m$-gerbe $\chi_*\mathcal G$, whose class is torsion, hence the class of an
+Azumaya algebra, which gives a twisted locally free sheaf of positive rank. Finally (J3) holds because $\xi$ is a non-zero element of the line of (J3) (see above).
+\end{proof}
+
+\begin{lemma}[first-order criterion, twisted]\label{lem:firstorder}
+Let $Y_{(1)}$ be a first-order deformation of an abelian variety $Y$. As in the proof of Proposition~\ref{prop:family}, its structure sheaf is
+$\ker(\db+tW)$ on $\cA^{0,0}_Y[t]/t^2$, for a constant $W=\sum_jw_jD_j$ representing its Kodaira--Spencer class. Let the gerbe be given by the same
+locally constant $\mu_r$-cocycle as on $Y$. If a $\chi$-twisted vector bundle $T$ on $Y$ satisfies $\ev_T(0,W,0)=0$, that is, $\sum_jw_jA_j=[\db,\alpha]$ for
+some $\alpha\in\cA^{0,1}(\End T)$, then $T$ has a lift to a locally free $\chi$-twisted sheaf $T_{(1)}$ on $Y_{(1)}$, flat over $\bC[t]/t^2$.
+\end{lemma}
+\begin{proof}
+The cocycle is constant, so the $\nabla_j$ and $\alpha$ are global on the smooth twisted bundle. Put $D=\db_T+t(w_j\nabla_j+\alpha)$ on $T\otimes\cA^{0,\bullet}[t]/t^2$.
+It satisfies $D(fs)=((\db+tW)f)s+fDs$. Its square is $t(-w_jA_j+[\db,\alpha])=0$. This is the arity-$0$ identity of Lemma~\ref{lem:dolb}(b) with $\pi=0$, checked in
+\texttt{q\_p51\_gaps.py}, Part~1. Let $T_{(1)}=\ker(D)$ in degree $0$. It is a module over $\ker(\db+tW)$. Locally, let $e$ be a holomorphic frame of $T$. Then
+$\rho=-(w_j\nabla_j+\alpha)e$ is $\db$-closed, by the order-$t$ part of $D^2=0$ applied to $e$, so on a polydisc $\rho=\db f$, and $e+tf$ lies in $\ker D$. As in
+Lemma~\ref{lem:Onu}, $T_{(1)}$ is then locally isomorphic to $T\otimes\bC[t]/t^2$, so it is locally free, flat, and reduces to $T$. The algebraic version: twisted coherent sheaves
+on $\mathcal G|_{Y_{(1)}}$ correspond to coherent modules over the Azumaya algebra $\End(\mathcal H)|_{Y_{(1)}}$, via $T\mapsto T\otimes\mathcal H^\vee$. $Y_{(1)}$ is proper
+over $\bC$, so GAGA (SGA~1, XII, 4.4) applies to such modules. (The analytic gerbe of $\mathcal G|_{Y_{(1)}}$ is the one of the constant cocycle, since a
+$\mu_r$-gerbe on an infinitesimal thickening is determined by its restriction. The equivalence can be chosen to restrict to the given one on $Y$: two choices differ by a
+class in $H^1(Y_{(1)},\mu_r)=H^1(Y,\mu_r)$, and a class on $Y$ extends uniquely to the thickening. So the reduction of $T_{(1)}$ is the given $T$, as a twisted sheaf on $\mathcal G_Y$.)
+\end{proof}
+
+\begin{theorem}[clauses (2) of Theorems A and B]\label{thm:hodge}
+Assume {\rm(J1), (J2), (P)}, and let $\mathcal Y\to C$, $\mathcal G$, $\mathcal H$ be as in Proposition~\ref{prop:hodgefamily}, with $\pi:P\to\mathcal Y$ the Brauer--Severi scheme of
+$\mathcal H$ and $E=\mathsf F(\mathcal B)$ as in Proposition~\ref{prop:B}.
+\begin{itemize}
+\item[\rm(a)] {\rm(Theorem A(2))} Every rational Chern component of $\mathcal B$ extends to a flat section of $R^{2k}\varpi_*\mathbf Q$, $\varpi:\mathcal Y\to C$, that is of type $(k,k)$ on every fibre. $\mathcal B$ has
+ a first-order lift on $\mathcal Y_{(1)}$, a locally free $\chi$-twisted sheaf.
+\item[\rm(b)] {\rm(Theorem B(2))} Every rational Chern component of $E$ extends to a flat section of the local system $R^{2k}(P\to C)_*\mathbf Q$ that is of type $(k,k)$ on every fibre. $E$ has
+ a first-order lift on $P_{(1)}$, a vector bundle.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+(a) The first statement is Proposition~\ref{prop:hodgefamily}. For the lift: by the proof of Proposition~\ref{prop:class}, $\ev_{\mathcal B}(\Phi_*v)=0$ with
+$\Phi_*v=\pm c(0,\xi,0)$, and $b'=0$. So $\sum_jw_jA_j$ is exact for the constant representative $W$ of $\xi$, i.e.\ $\ev_{\mathcal B}(0,W,0)=0$. The
+Kodaira--Spencer class of $\mathcal Y\to C$ at $0$ is $\xi$ (up to the universal sign of Proposition~\ref{prop:family}, which does not matter, as $\ev$ is linear), and by Proposition~\ref{prop:hodgefamily} and the étale invariance used there, the gerbe on
+$\mathcal Y_{(1)}$ is that of the constant cocycle. Lemma~\ref{lem:firstorder} gives the lift.
+
+(b) Let $M=\cO_P(1)^{\otimes r}$. Its character is $\chi^{-r}=1$, so $M$ is a line bundle on the scheme $P$, defined over all of $C$. On $P_0$ the Atiyah class is
+$\at_E=\pi_0^*\at_{\mathcal B}+\frac1r\at_M\,\id$, as in the proof of Lemma~\ref{lem:Wproj}. As $\id$ is central, $\mathrm{tr}\exp(\at_E)=\pi_0^*\mathrm{tr}\exp(\at_{\mathcal B})\,
+\exp(\frac1r\at_M)$. The rescaling by $\gamma^k$ is a ring automorphism, so
+\[
+ \mathrm{ch}(E)=\pi_0^*\mathrm{ch}(\mathcal B)\cdot e^{c_1(M_0)/r}\quad\text{in }H^*(P_0,\mathbf Q),
+\]
+which is (39) of paper 51, whose $M$ is our $M^{-1}$ (its $L$ is $\cO_P(-1)$). Now $\pi^*:R^*(\mathcal Y\to C)_*\mathbf Q\to R^*(P\to C)_*\mathbf Q$ is a morphism of variations of Hodge structure. $c_1(M)$ is a global flat section,
+of type $(1,1)$ on every fibre, since $M$ is algebraic on $P$. So $\pi^*(\text{flat transport of }\mathrm{ch}(\mathcal B))\cdot e^{c_1(M)/r}$ is a flat extension of
+$\mathrm{ch}(E)$ that is Hodge on every fibre, by (a). Conversely, $h=c_1(M)/r$ restricts to the hyperplane class on the fibres $\mathbf P^{n-1}$, so Leray--Hirsch gives
+$R^*(P\to C)_*\mathbf Q=\bigoplus_{i<n}\pi^*R^{*-2i}(\mathcal Y\to C)_*\mathbf Q\cdot h^i$ as variations, with Tate twists. As $e^h$ is invertible, the flat transport of
+$\mathrm{ch}(E)$ is Hodge at a point iff that of $\mathrm{ch}(\mathcal B)$ is. So the Hodge part of B(2) is equivalent to that of A(2) for this $E$.
+
+For the lift, let $\mathcal B_{(1)}$ be the lift of (a), and put $E_{(1)}=\pi^*\mathcal B_{(1)}\otimes\cO_{P_{(1)}}(1)$. The characters cancel, so it is a sheaf on $P_{(1)}$. It is locally free,
+and flat over $\bC[t]/t^2$ because $\pi$ is flat. Its reduction is $\pi_0^*\mathcal B\otimes\cO_{P_0}(1)=E$. (So it is $\mathsf F(\mathcal B_{(1)})$; Lemma~\ref{lem:W6} and \eqref{eq:36}
+are not needed for this.)
+\end{proof}
+
+With Proposition~\ref{prop:B}, which excludes second-order lifts of $E$ for \emph{every} first-order lift, and Theorem~\ref{thm:family}, which does the same for
+$\mathcal B$, all three clauses of Theorems A and B of paper 51 are now covered by the note, conditionally on the inputs listed.
+
+\paragraph{What this rests on.} Proved here: Lemma~\ref{lem:graph} (checked in \texttt{q\_p51\_gaps.py}, Part~5), Proposition~\ref{prop:hodgefamily}, Lemma~\ref{lem:firstorder}
+and Theorem~\ref{thm:hodge}, from $\ev_{F_1}(u)=0$, (J2) (through Proposition~\ref{prop:class}), (P) and the transform computation. Cited: Cattani--Deligne--Kaplan's algebraicity theorem; fine moduli of
+polarized abelian varieties with level structure; the comparison theorem for finite coefficients; Gabber--de Jong; GAGA for proper schemes; and the
+standard identification of a first-order deformation with $\ker(\db+tW)$. The cohomological transform behind $N_a$, $N_b$ and Part~3 (\texttt{q\_p51\_sec67\_orlov.py}) is
+taken as given, as in Section~\ref{sec:product}; it is the only reason that $\xi$ preserves $\Lambda$, so the existence of the polarized family rests on it. Clauses (2) need neither (T1), (T2) nor (S2). Subjective estimates (those of the fourth referee report, an AI review; the same caveat on
+correlated errors): Lemma~\ref{lem:graph}, $\approx99\%$; Proposition~\ref{prop:hodgefamily} given (P), the transform computation and the cited theorems, $\approx94\%$
+(the local step is direct, so the remaining risk lies mainly in the inputs and in the application of the cited theorems); the first-order lifts and
+Theorem~\ref{thm:hodge}(a), given Proposition~\ref{prop:class}, $\approx95\%$; Theorem~\ref{thm:hodge}(b) given (a), $\approx96\%$.
 
 \fussy
 \section{Relation to the original argument, and what is not covered}
@@ -1137,12 +1310,28 @@ Simplicity and the construction of $F_2$ and $\mathcal B$ are Sections 6.2--6.5 
 
 \emph{(J3) and the rest.} The first part of (J3) holds for every $N$ in (22) of paper 51, by an exact
 computation in $H^*(Y,\mathbf Q)$ (\texttt{q\_p51\_gaps.py}, Part~3): the condition is polynomial of degree at most $4$ in $N$; it holds identically for $N_a+N_b$, and for $N_a$ alone the coefficient
-$-24300000-108000N^4$ has no real zero. It rests on the cohomological transform of \texttt{q\_p51\_sec67\_orlov.py}, which is taken as given. The existence of $\mathcal Y$ is Section 7.4 there, the
-stability used for $F_g$ is Section 6.2, and $\mathcal H$ exists by Gabber's theorem; these are cited, not reproved.
-\item \textbf{Not treated.} The Hodge clauses (2) of Theorems A and B (that the Chern components of $\mathcal B$, resp.\ $\mathrm{ch}(E_t)$, stay of
-Hodge type along $\mathcal Y\to C$, resp.\ $P\to C$), and the existence of the first-order lifts there, are not proved in this note. The weak
-semiregularity assertions (1) are treated in Section~\ref{sec:weak} (31 December 2026), conditionally on (S2), (T1), (T2), (V) and the constructions of paper 51, \S\S6.4--7.5, listed
-there ((S1) is proved there from (S2), and (T2) rests on Perry's Remark~2.5, stated without proof); the non-lifting clauses are conditional on the inputs above.
+$-24300000-108000N^4$ has no real zero. It rests on the cohomological transform of \texttt{q\_p51\_sec67\_orlov.py}, which is taken as given. The existence of $\mathcal Y$, of its gerbe and of $\mathcal H$
+(Section 7.4 there) is Proposition~\ref{prop:hodgefamily}, given (P), the transform computation and cited theorems (Mumford's fine moduli, Cattani--Deligne--Kaplan,
+the comparison theorem, Gabber--de Jong). So the non-lifting clause for \emph{this} family also depends on (P): an algebraic family must be polarized, so (P), or some
+$\xi$-invariant ample class, is unavoidable. The
+stability used for $F_g$ is Section 6.2 there, cited, not reproved.
+\item \textbf{Coverage of Theorems A and B (31 December 2026).} All three clauses are now treated, each conditionally.
+(1) Weak semiregularity: Section~\ref{sec:weak}, given (S2), (T1), (T2), (V) and the constructions of paper 51, \S\S6.4--7.5 ((S1) is proved there from (S2);
+(T2) rests on Perry's Remark~2.5, stated without proof). (2) Hodge type along the family and first-order lifts: Section~\ref{sec:hodge}, given $\ev_{F_1}(u)=0$ (from (I1) for $F_1$), (J2),
+(P) and the transform computation of \texttt{q\_p51\_sec67\_orlov.py} (Part~3 of \texttt{q\_p51\_gaps.py}), on which the polarization-preservation of $\xi$ rests, and the cited
+theorems: Mumford's fine moduli with level structure, Cattani--Deligne--Kaplan, Gabber--de Jong, the finite comparison theorem and GAGA. There the family is \emph{constructed} inside the Hodge
+locus of $\mathrm{ch}(\mathcal B)$ and $\Lambda$, as paper 51, \S7.4, does; first-order horizontality alone, which is what (J3) gives, would not suffice. The first-order lifts
+follow from $\ev_{\mathcal B}(\Phi_*v)=0$ and the twisted criterion (Lemma~\ref{lem:firstorder}), and for $E$ by applying $\mathsf F$ over $P_{(1)}$. (3) Non-lifting:
+Theorem~\ref{thm:family} and Proposition~\ref{prop:B}, given (I1)--(I4) for $F_g$, (J1)--(J3) and the comparison of Sections 2--5. (J3) is now supplied by
+Proposition~\ref{prop:hodgefamily}, so for this family non-lifting also depends on (P), the transform computation and the theorems cited there.
+\textbf{Not treated:} the rational $\mathbf Q(\sqrt{-15})$-action of split Weil type that the family keeps according to the unnumbered sentence after the clauses of
+Theorem~A of paper 51 (it is not among clauses (1)--(3); Lemma~\ref{lem:graph} extends verbatim to tensors in $\End(H^1)$, so adding $\eta$ to its classes would do it, given
+$N\eta=\eta N$, which \texttt{q\_p51\_sec67\_orlov.py} checks, and the joint locus is non-empty, of dimension $7$ in \texttt{q\_p51\_sec7.py}, part (d)); the rank formula
+$r=120N^2-1800$ of the printed statement; and a human check of all of this.
+Subjective estimate for Theorems A and B as printed, all clauses together (an AI estimate; the inputs computed in the project's model are included; the
+$\mathbf Q(\sqrt{-15})$ sentence and the rank formula are not covered by the note): $\approx78\%$,
+unchanged. The new section removes a gap in coverage but not where the main risk lies, which remains the comparison of categorical and geometric deformations
+(Sections~\ref{sec:abstract}--\ref{sec:product}) and (T2).
 \end{enumerate}
 
 \end{document}

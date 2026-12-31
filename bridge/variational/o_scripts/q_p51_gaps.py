@@ -12,7 +12,10 @@ the order-t structure on Homs must be the cup products of the cocycles theta_j =
 Part 2. HH^1 of X x X -> HH^1 of X x X^: v = u - u' has no wedge^2 T component, and xi lies in span(N_a, N_b).
 Part 3. In that span, the xi killing ch(B) form exactly one line, that of the N of paper 51 (32), for every N in (22).
 Part 4. Linear algebra of the section "The weak condition": Cayley-Hamilton in rank two, injectivity of Xi^1 for ch(F), ch(V),
-Lefschetz, the kappa-part of ker Xi_F is symmetric, and the kernels for O_S."""
+Lefschetz, the kappa-part of ker Xi_F is symmetric, and the kernels for O_S.
+Part 5. Section "The Hodge clauses and the first-order lifts": N_a + N_b maps H^{1,0}(Y) to H^{0,1}(Y), is zero on H^{0,1},
+kills Lambda = 15 theta + theta^ (N_a alone does not); and in a model (g = 3, random integral N') a class alpha of type (p,p)
+lies in F^p of the graph point F' = (1+N')F iff rho(N') alpha = 0 (linearity of the Hodge locus in the graph chart)."""
 import io, contextlib
 from fractions import Fraction as Fr
 from itertools import product
@@ -171,4 +174,61 @@ assert len(K) == 16 and sp.Matrix(T1).rank() == 10
 assert all(r[4*i + j] == r[4*j + i] for r in T1 for i in range(4) for j in range(4))   # kappa-part symmetric
 assert W.matrix_of(chO, 2)[0].rank() == 1                                   # O_S: ker Xi^2 = all but H^2(O)
 print("Part 4: Cayley-Hamilton (rank 2), Xi^1 injective for ch(F), ch(V), Lefschetz H^{0,2}->H^{1,3}, kappa-part of ker Xi_F symmetric (16 = 10 + 6), O_S kernels: PASS")
+# ---------- Part 5: Hodge clauses ----------
+Nsum = {b: O.add(Na.get(b, {}), Nb.get(b, {})) for b in set(Na) | set(Nb)}
+assert Nsum == {b: f for b, f in O.N.items() if f}                          # N_a + N_b is the N of the transform
+gen_t = lambda f: {b % 6 for k in f for b in range(64) if k >> b & 1}
+assert all(b % 6 in (O.XA, O.YS) and gen_t(f) <= {O.YA, O.XS} for b, f in Nsum.items())   # H^{1,0} -> H^{0,1}, zero on H^{0,1}
+assert O.deriv(Nsum, O.Lam(15)) == {} and O.deriv(Na, O.Lam(15)) != {}
+assert all(O.deriv(Nsum, f) == {} for f in Nsum.values())                     # N^2 = 0 on H^1
+# linear Hodge locus: H^1 = F (+) Fbar, F = <f_1..f_g>, Fbar = <b_1..b_g>; a point of the graph chart is F' = (1+N')F
+import random
+from itertools import combinations
+random.seed(5)
+g = 3
+vecs = ['f%d' % i for i in range(g)] + ['b%d' % i for i in range(g)]
+def wedge_list(vs):                   # vs: list of 1-forms {name: coeff}; returns {sorted tuple: coeff}
+    out = {(): sp.Integer(1)}
+    for v in vs:
+        n = {}
+        for k, c in out.items():
+            for x, d in v.items():
+                if x in k: continue
+                kk = k + (x,); perm = sorted(range(len(kk)), key=lambda i: vecs.index(kk[i]))
+                sgn = sp.Matrix(sp.eye(len(kk))[:, perm]).det() if kk else 1
+                key = tuple(kk[i] for i in perm); n[key] = n.get(key, 0) + sgn*c*d
+        out = {k: c for k, c in n.items() if c != 0}
+    return out
+def rho(Np, form):                     # derivation induced by N' (zero on Fbar)
+    out = {}
+    for k, c in form.items():
+        for pos, x in enumerate(k):
+            if x.startswith('f'):
+                for y, d in Np[x].items():
+                    t = wedge_list([{z: 1} for z in k[:pos]] + [{y: d}] + [{z: 1} for z in k[pos+1:]])
+                    for kk, cc in t.items(): out[kk] = out.get(kk, 0) + c*cc
+    return {k: c for k, c in out.items() if c != 0}
+def typ(k): return sum(1 for x in k if x.startswith('f'))
+ntests = nfalse = 0
+for trial in range(6):
+    Np = {'f%d' % i: {'b%d' % j: sp.Integer(random.randint(-3, 3)) for j in range(g)} for i in range(g)}
+    Fp = [dict([('f%d' % i, sp.Integer(1))] + list(Np['f%d' % i].items())) for i in range(g)]
+    B = [{'b%d' % j: sp.Integer(1)} for j in range(g)]
+    for p in (1, 2):
+        basis = [k for k in combinations(vecs, 2*p) if typ(k) == p]          # H^{p,p} at the base point
+        keys = list(combinations(vecs, 2*p))
+        # F^p at F': spanned by f'_I ^ b_J (|I| >= p) and f'_I ^ b_J with more f' (all with >= p factors from F')
+        span = [wedge_list([Fp[i] for i in I] + [B[j] for j in J]) for a in range(p, 2*p + 1)
+                for I in combinations(range(g), a) for J in combinations(range(g), 2*p - a)]
+        Sm = sp.Matrix([[w.get(k, 0) for k in keys] for w in span])
+        rS = Sm.rank()
+        R = sp.Matrix([[rho(Np, {k: 1}).get(kk, 0) for k in basis] for kk in keys])   # rho(N') on H^{p,p}
+        ker = R.nullspace()
+        for v in ker + [sp.Matrix([random.randint(-2, 2) for _ in basis])]:
+            alpha = {k: v[i] for i, k in enumerate(basis) if v[i] != 0}
+            if not alpha: continue
+            inF = sp.Matrix.vstack(Sm, sp.Matrix([[alpha.get(k, 0) for k in keys]])).rank() == rS
+            assert inF == (rho(Np, alpha) == {}); ntests += 1; nfalse += not inF
+assert ntests > 12 and 0 < nfalse < ntests
+print("Part 5: N_a + N_b : H^{1,0} -> H^{0,1}, N^2 = 0, N Lambda = 0 (N_a alone fails); Hodge locus in the graph chart is {rho(N') alpha = 0} (%d tests, g = 3, p = 1, 2): PASS" % ntests)
 print("ALL ASSERTIONS PASS")
