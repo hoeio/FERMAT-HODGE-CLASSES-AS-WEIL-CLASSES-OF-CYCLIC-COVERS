@@ -13,7 +13,7 @@
 |---|---|
 | Theorem 1 for geometric deformations | ≈ 88% |
 | Theorem 1 as stated (all categorical deformations) | ≈ 87% (was 80%) |
-| Theorems A and B, so a negative answer to Question 11.4 as printed | ≈ 78% (was 68%) |
+| Theorems A and B, so a negative answer to Question 11.4 as printed | ≈ 80% (was 78%) |
 
 These are subjective. All checks were made by AI instances of one project, so their errors may be correlated. No human mathematician has checked this file.
 
@@ -39,10 +39,20 @@ in paper 51 after all). Fourth AI referee: no wrong mathematics; fixes applied. 
 clauses (1)-(3) of Theorems A and B; not covered: the Q(sqrt-15) action and the rank formula of Theorem A's statement.
 Overall 'Q11.4 false as printed' still ~78% (risk: categorical vs geometric deformations, Perry Rem. 2.5). No human check.
 
+**31 Dec 2026 (last update).** Perry's Remarks 2.3 and 2.5 are no longer inputs. New lemma in `p51_paper.tex` (Section 8): for a vector
+bundle on an abelian variety, (W) holds iff rk ev_E = dim C^2 ch(E), where C is spanned by the operators beta^ (beta in H^{0,1}) and
+i_D (D in H^0(T)); both numbers are preserved by automorphisms, line-bundle twists, shifts and partial Fourier-Mukai transforms. So
+clause (1) of Theorems A and B rests only on Huang's Theorem A (published) and paper 51's constructions. Exact check:
+`o_scripts/q_p51_rank_transport.py` (70 for Q, G and B; controls fail as they should). The rank formula r = 120N^2 - 1800 is now also
+proved, given those constructions. Separate AI reviews: `p51_referee5.md` (whole paper: 0 fatal, 2 major, both about stated hypotheses
+and the dependency table, fixed) and `p51_referee6.md` (the new lemma: correct, minor points fixed). Bibliography checked against
+online sources: `p51_bibcheck.md`. Estimate for 'Q11.4 false as printed': ~80%; the main remaining risk is the comparison of
+categorical with geometric deformations. No human check.
+
 **What is open.**
 1. A human check of the note.
 2. The inputs of the note that were reviewed only by AI: §6.3 for general g, stability (§6.2), the existence of the family (§7.4).
-3. Theorem B (§7.5) and the weak condition are not treated in the note; they rest on the reviews below.
+3. The Q(sqrt-15)-action asserted in Theorem A (outside its numbered clauses) is not proved in the paper draft.
 
 **What is settled, in the model.**
 - The second obstruction is non-zero at the curves (g₂,g₃) = (4,1) and (2,3), with Ψ = 40 at both.

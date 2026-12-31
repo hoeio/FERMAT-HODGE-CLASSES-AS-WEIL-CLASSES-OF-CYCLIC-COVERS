@@ -1,0 +1,5 @@
+(1) Psi C_M = C_N Psi: PASS; control with the wrong Hodge type fails as it should
+(2) N=4 rk(G)=-120  rk Xi_Q=70  rk Xi_G=70  rk Xi_B=70  (of 120)
+(2) N=5 rk(G)=-1200  rk Xi_Q=70  rk Xi_G=70  rk Xi_B=70  (of 120)
+(2) N=7 rk(G)=-4080  rk Xi_Q=70  rk Xi_G=70  rk Xi_B=70  (of 120)
+ALL ASSERTIONS PASS
