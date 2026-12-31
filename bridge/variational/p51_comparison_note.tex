@@ -22,17 +22,31 @@
 \newcommand{\sHom}{\mathcal{H}\!\mathit{om}}
 \newcommand{\End}{\mathrm{End}}
 \newcommand{\At}{\mathrm{At}}
+\newcommand{\at}{\mathrm{at}}
 \newcommand{\ev}{\mathrm{ev}}
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\dg}[1]{|#1|}
 \title{Second-order lifting of a vector bundle:\\ from a curved Thom--Whitney model to geometric\\ and categorical deformations}
 \author{}
-\date{28 December 2026}
+\date{31 December 2026}
 \begin{document}
 \maketitle
 
 \noindent\fbox{\parbox{0.97\linewidth}{\textbf{Draft.} Written by an AI system; no human mathematician has checked it. The four gaps
-listed in the version of 24 December 2026 are addressed in this version.}}
+listed in the version of 24 December 2026 were addressed on 28 December. This version implements the changes required by a second
+referee report (also by an AI instance, 30 December 2026), and adds the non-lifting clause of Theorem B of paper 51
+(Proposition~\ref{prop:B}). Subjective estimates, after these changes (an AI review of an AI proof in the same project, so errors may be
+correlated): Theorem~\ref{thm:main}, given (I1)--(I4), $\approx95\%$; Section~\ref{sec:abstract}, $\approx92\%$;
+Theorems~\ref{thm:product} and \ref{thm:family}, given (J1)--(J3), $\approx90\%$; Proposition~\ref{prop:B}, given
+Theorem~\ref{thm:family}, $\approx95\%$. The question about the symmetry group acting on $F_g$ (last section, item 4) was settled on
+31 December 2026: the group acts on the source and $f$ is invariant, so every $F_g$ is linearised. Also on 31 December 2026 a section on the
+weak semiregularity clauses (1) of Theorems A and B was added (Section~\ref{sec:weak}): the weak condition is proved for $F_g$ and transported
+to $Q$, $\mathcal B$ and $E$, given Huang's formula (S2) (from which (S1) is now proved), the comparisons (T1), (T2) (which are used only for
+clause (1) of Theorem A; (T2) rests on Remark~2.5 of Perry's 2026 preprint arXiv:2604.00511, which is stated there without proof), the
+property (V) of the companion bundle, and the constructions of paper 51, \S\S6.4--7.5. That section was revised on 31 December 2026 after a
+third referee report (again by an AI instance). Estimates there, given those inputs: $\approx95\%$ for $F_g$ (Proposition~\ref{prop:W1});
+$\approx92\%$ for $Q$; $\approx88\%$ for clause (1) of Theorem A; $\approx92\%$ for clause (1) of Theorem B given clause (1) of Theorem A.
+The Hodge clauses (2) of Theorems A and B are still \emph{not} treated.}}
 
 \begin{abstract}
 Paper 51 of the rStation Hodge series (``Weak semiregularity and obstructed bundles in algebraic
@@ -45,7 +59,10 @@ it needs neither the converse direction nor lifting of idempotents. In a second 
 second-order deformations of $\mathrm{Perf}(X)$. We show that the lifting problem for an object is governed by a pair of
 dg Lie algebras and is invariant under derived equivalence. We compute the first-order classes of the model, of the
 product and of a geometric family as cup products of classes in $\HH^1$, and use this for the passage to $X\times X$ and to
-the ordinary eightfold family.
+the commutative (gerby) family of eightfolds. A short last step passes to an ordinary bundle on a projective bundle over the family. Only the
+non-lifting clauses are proved in full (given the inputs). The weak semiregularity clauses are proved given Huang's formula for the
+characteristic map, two comparison statements for Hochschild homology (one of which rests on an unproved remark in a 2026 preprint), a
+property (V) of the companion bundle, and the constructions of paper 51. The Hodge clauses are not treated.
 \end{abstract}
 
 \section{Statement}
@@ -126,25 +143,43 @@ Both are commutative dg algebras with $D_j$ acting on coefficients, commuting wi
 $B_0$, and let $V=\sum_jV^jD_j$ with $V^j\in\cA^1$ satisfy $[d,V]=-\{B_T,\cdot\}$, where
 $\{a,h\}=\pi^{ij}D_ia\,D_jh$. Then $(\cA_2,\star_\pi,d+t^2V,-tB_T)$ is a curved base.
 
+\paragraph{The characteristic map.} Let $G$ be a bounded complex of holomorphic vector bundles, and let $\nabla_0$ be the
+differential of $\cC\otimes G$ (the tensor differential). Scalar forms act on the left by $w\cdot s=(-1)^{\dg w\dg s}s\,w$.
+Choose covariant derivatives $\nabla_j$ of degree $0$ on $\cC\otimes G$ with
+$\nabla_j(sf)=\nabla_js\,f+s\,D_jf$; they exist by partitions of unity on $X$. Then $A_j=[\nabla_0,\nabla_j]$ is right-linear of degree one
+and $[\nabla_0,A_j]=0$. It represents, up to sign, the contraction of the Atiyah class of $G$ with $D_j$. Define
+\[
+ \ev_G:\HH^2(X)\to\Ext^2(G,G),\qquad (B,W,\pi)\mapsto\Bigl[-B\cdot\id-\sum_jw_jA_j+\tfrac12\pi^{ij}A_iA_j\Bigr],
+\]
+using Lemma~\ref{lem:hom}(c) below. The three terms are closed, since $B$ and the $w_j$ are constant and $[\nabla_0,A_j]=0$. The class does not
+depend on the $\nabla_j$: another choice changes $A_j$ by $[\nabla_0,h_j]$ with $h_j$ right-linear of degree $0$, and $A_iA_j$ by
+$[\nabla_0,h_iA_j-A_ih_j+h_i[\nabla_0,h_j]]$. The map is natural: if $g_0:\cC\otimes G\to\cC\otimes G'$ is closed of degree $0$, then
+$A^{G'}_jg_0-g_0A^G_j=[\nabla_0,\nabla_jg_0-g_0\nabla_j]$, so $g_0\,\ev_G(\nu)=\ev_{G'}(\nu)\,g_0$ in $\Ext^2(G,G')$. The same formula on
+$\cA^{0,\bullet}\otimes G$ gives the same class. By Lemma~\ref{lem:dolb}(b) below, $\ev_G(\nu)$ is the value at $G$ of the arity-$0$ component of a
+Hochschild cocycle representing $\nu$, i.e.\ the characteristic map of Lemma~\ref{lem:sub}. Only the \emph{image} of $\ev_G$ is used in Part~I,
+and a change of sign of one of the three types of terms does not change it.
+
 \paragraph{Inputs.} Let $F$ be a holomorphic vector bundle on $X$, and $E_0$ a finite complex of algebraic vector bundles
 isomorphic to $F$ in $D^b(X)$. Let $p:\Ext^2(F,F)\to T$ be linear. We assume:
 \begin{itemize}
-\item[(I1)] $\cT(E_0)[t]/t^3$ carries the structure of a first-order flat module $E$ over
+\item[(I1)] The sheaf $\cT(E_0)[t]/t^3$ carries the structure of a first-order flat module $E$ over the curved base
  $(\cA_2,\star_\pi,d+t^2V,-tB_T)$ (as a sheaf of locally free modules over the sheaf version of $\cA_2$),
  reducing to $E_0$ modulo $t$.
 \item[(I2)] $p[O_E]\neq0$.
 \item[(I3)] $p[O_{E^a}]=p[O_E]$ for every closed $a\in\End^1(E_0)$, where $E^a$ has connection $\nabla+t\tilde a$ with $\tilde a$ a right-linear lift of $a$.
  (Lifts exist: $\cT_i(G)$ is in each degree a sum of push-forwards of $G$ from affine open sets, so the terms of $\cT_1\cdots\cT_4G$ are acyclic on $X_{Zar}$ and the
  argument of Lemma~\ref{lem:hom}(b) applies. The class does not depend on the lift, by the proof of Lemma~\ref{lem:adjust}.)
-\item[(I4)] $p(\ev_F(\nu))=0$ for all $\nu\in\HH^2(X)$.
+\item[(I4)] $p$ kills the image of the characteristic map: $p(\ev_F(\nu))=0$ for all $\nu\in\HH^2(X)$.
 \end{itemize}
+Classes in $\Ext^2(E_0,E_0)$ are compared with $\Ext^2(F,F)$ through the isomorphism $g_0$ of the proof of Theorem~\ref{thm:main}, and
+$p$ is applied after this identification; by the naturality above, $g_0$ takes $\ev_{E_0}$ to $\ev_F$.
 
 \begin{theorem}\label{thm:main}
 Under {\rm(I1)--(I4)}, $F$ has no second-order lift along $\nu$, for any $\nu=(B_2,W,\pi_2)$.
 \end{theorem}
 
 In paper 51, $E_0$ is the Horrocks--Mumford line complex twisted by $L^{-5}$, with terms $2L^{-5}\to10L^{-3}\to15L^{-1}\to5L$.
-The map $p$ is the projection to the part invariant under the sign changes $\Gamma=(C_2)^4$ (and two transpositions). Section~\ref{sec:inputs} says how each
+The map $p$ is the projection to the part invariant under the sign changes $\Gamma=(C_2)^4$ (the transpositions are not needed). Section~\ref{sec:inputs} says how each
 input is supplied.
 
 \section{The common resolution}
@@ -167,7 +202,9 @@ $\cC^p\otimes G$ is a module over the sheaf of smooth functions on $X$, so it is
 
 In the algebraic case the open sets are affine, so $\Gamma(X_{Zar},\cT_1\cdots\cT_4G)$ computes the (hyper)cohomology $H^*(X_{Zar},G)$, being the
 Thom--Whitney form of the \v Cech complex of the product cover. By the first part the target computes $H^*(X^{an},G)$, and the map between them is
-the comparison map. It is an isomorphism by GAGA.
+the comparison map: both complexes are resolutions, of $G$ on $X_{Zar}$ and of $G^{an}$ on $X^{an}$, and the map
+$\cT_1\cdots\cT_4(G)^{an}\to\cC\otimes G^{an}$ is compatible with the two augmentations, so the induced map on hypercohomology is the canonical one.
+It is an isomorphism by GAGA.
 \end{proof}
 
 From now on, modules over a curved base on $\cC_2$ are \emph{sheaves} of locally free graded right $\cC_2$-modules of
@@ -180,7 +217,7 @@ $\Hom(P,Q)$ is the graded space of global right-linear maps, with
 \begin{lemma}\label{lem:hom}
 {\rm(a)} $D^2g=K_Qg-gK_P$.
 {\rm(b)} Every $g_0\in\Hom(P_0,Q_0)$ lifts to $\Hom(P,Q)$.
-{\rm(c)} If $P_0=\cC\otimes G$ and $Q_0=\cC\otimes G'$ come from bounded complexes of holomorphic bundles, then
+{\rm(c)} If $P_0=\cC\otimes G$ and $Q_0=\cC\otimes G'$, with the tensor differentials, come from bounded complexes of holomorphic bundles, then
 $H^k\Hom(P_0,Q_0)=\Ext^k_X(G,G')$, compatibly with composition.
 \end{lemma}
 \begin{proof}
@@ -235,12 +272,11 @@ first-order flat module $E''$ over
 \[
  \mathfrak c_\nu=(\cC_2,\star_{\pi+t\pi_2},d+t^2W,-B_t)
 \]
-with the same reduction modulo $t^2$ and $[O_{E''}]-[O_{E'}]\in\ev_{E_0}(\HH^2(X))$.
+with the same reduction modulo $t^2$ and $[O_{E''}]-[O_{E'}]=\ev_{E_0}(B_2,W-W^0,\pi_2)$.
 \end{lemma}
 \begin{proof}
-Choose covariant derivatives $\nabla_j$ of degree $0$ on $\cC\otimes E_0$ with $\nabla_j(sf)=\nabla_js\,f+s\,D_jf$; they exist by partitions of
-unity on $X$. We fix them once for all $E'$. Scalar forms act on the left by $w\cdot s=(-1)^{\dg w\dg s}s\,w$. Put $A_j=[\nabla_0,\nabla_j]$. This is right-linear of degree one, and $[\nabla_0,A_j]=0$ since
-$\nabla_0^2=0$. It represents, up to sign, the contraction of the Atiyah class of $E_0$ with $D_j$. Write $W-W^0=\sum w_jD_j$. Define
+Choose covariant derivatives $\nabla_j$ on $\cC\otimes E_0$ and put $A_j=[\nabla_0,\nabla_j]$, as in the definition of $\ev_{E_0}$ in Section~1. We fix them once for all $E'$.
+Write $W-W^0=\sum w_jD_j$. Define
 \[
  s\star''f=s\star f+\tfrac{t^2}2\pi_2^{ij}\nabla_is\,D_jf,\qquad
  \nabla''=\nabla+t^2\sum_jw_j\nabla_j-\tfrac{t^2}2\pi_2^{ij}A_i\nabla_j .
@@ -252,8 +288,8 @@ $[\nabla_0,-\tfrac12\pi_2^{ij}A_i\nabla_j]=\tfrac12\pi_2^{ij}A_iA_j$. Hence
 \[
  O_{E''}=O_{E'}-B_2-\sum_jw_jA_j+\tfrac12\pi_2^{ij}A_iA_j .
 \]
-The three added terms lie in the images under $\ev_{E_0}$ of $H^2(\cO)$, $H^1(T)$ and $H^0(\wedge^2T)$ respectively. The
-statement concerns only the sum of these images, so sign conventions do not matter.
+The added terms are the representative of $\ev_{E_0}(B_2,W-W^0,\pi_2)$ in the definition of Section~1. Only the image of
+$\ev_{E_0}$ is used below, so the sign conventions do not matter.
 \end{proof}
 
 \section{Moving a geometric lift to the same base}
@@ -353,8 +389,11 @@ $(g_2,g_3)=(4,1)$ and $(2,3)$.
 \item[(I3)] Section 2 of paper 51. The difference is $L(a)+a^2$. The first lift $E$ is taken with first-order part of $\Gamma$-character $\{1,2\}$, as the explicit $Q_1$ of paper 51 is. Then $L$ shifts $\Gamma$-characters by $\{1,2\}$, and
 $\Ext^1(F,F)$ has no part of character $\{1,2\}$. The squares vanish because every class in $\Ext^1(F,F)$ is tangent to an
 actual family of bundles. The character decomposition $79+2+2+2+2$ was recomputed independently.
-\item[(I4)] The $\Gamma$-invariant part of $\HH^2(X)$ is spanned by the four deformations of the single factors $E_i$, along which $F$
-deforms; so $p\circ\ev_F=0$.
+\item[(I4)] $F$ is $\Gamma$-linearised, and $\Gamma$ acts on $X$ by automorphisms, hence on $\HH^2(X)$ by transport of forms and fields. For
+this action $\ev_F$ is $\Gamma$-equivariant: the formula of Section~1 is natural under automorphisms of $X$ that lift to $F$ (transport the
+$\nabla_j$). So $\ev_F$ maps each non-trivial isotypic part of $\HH^2(X)$ into the same isotypic part of $\Ext^2(F,F)$, which $p$ kills, because $p$
+factors through the projection to the $\Gamma$-invariant part. The $\Gamma$-invariant part of $\HH^2(X)$ is spanned by the four deformations of the single factors $E_i$, along which $F$
+deforms, so $\ev_F$ vanishes on it. Hence $p\circ\ev_F=0$. The transpositions are not used here.
 \end{description}
 
 \section{Abstract deformations and derived equivalence}\label{sec:abstract}
@@ -406,7 +445,10 @@ arity $0$ has no inputs, $[\varphi,\delta]=\varphi\{\delta\}$, and the gauge act
 $\sum_n(\mathsf m+\mu)\{\delta,\dots,\delta\}$. Its component of arity $0$ at $M$ is the expression in
 Definition~\ref{def:abstract}. This proves ``only if''. Conversely let $\gamma$ be a gauge parameter with
 $e^\gamma\cdot\mu\in K_M\otimes\mathfrak m$. The degree-zero part of $\mathfrak g(\cA)$ is the sum of the subalgebras $K_M^0$ and
-$\Delta=\cA^1(M,M)$, and $\Delta$ is abelian. As $\mathfrak m$ is nilpotent,
+$\Delta=\cA^1(M,M)$, and $\Delta$ is abelian. So $\mathfrak g^0\otimes\mathfrak m=K_M^0\otimes\mathfrak m\oplus\Delta\otimes\mathfrak m$ is a
+vector-space sum of two subalgebras of a nilpotent Lie algebra, and the product map
+$\exp(K_M^0\otimes\mathfrak m)\times\exp(\Delta\otimes\mathfrak m)\to\exp(\mathfrak g^0\otimes\mathfrak m)$ is bijective: by induction on $k$ it is
+bijective modulo $\mathfrak m^k$, since on $\mathfrak m^k/\mathfrak m^{k+1}$ the group law is addition. Hence
 $e^\gamma=e^\kappa e^\delta$ with $\kappa\in K_M^0\otimes\mathfrak m$ and $\delta\in\Delta\otimes\mathfrak m$. Then
 $e^\delta\cdot\mu=e^{-\kappa}\cdot(e^\gamma\cdot\mu)\in K_M\otimes\mathfrak m$.
 \end{proof}
@@ -417,7 +459,8 @@ $\phi:L\to L'$ be a filtered morphism of dg Lie algebras which is a quasi-isomor
 $\mathrm{MC}(L)/\!\sim\;\to\mathrm{MC}(L')/\!\sim$ of gauge classes. No boundedness of the grading is assumed.
 \end{lemma}
 \begin{proof}
-For $L=\mathfrak g\otimes\mathfrak m$ this is Yekutieli [1103.1035, Theorem 0.3]. The general case is proved by induction on $N$. Let $I=F^N$, which is central, and
+For $L=\mathfrak g\otimes\mathfrak m$ this is Yekutieli [1103.1035, Theorem 0.3]. The general case is proved by induction on $N$. For $N=1$, $L$ and $L'$ are abelian, $\mathrm{MC}=Z^1$, the gauge action
+is translation by $-dg$, so the gauge classes are $H^1$, and $\phi$ is a quasi-isomorphism. For the step, let $I=F^N$, which is central, and
 $\bar L=L/I$; bars denote images there. For $x\in\mathrm{MC}(L)$ let $d_x=d+[x,\cdot]$. It has square zero and equals $d$ on the graded pieces, so
 $\phi:(L,d_x)\to(L',d_{\phi x})$ is a quasi-isomorphism. Since $e^g\cdot x=x-\sum_{n\ge0}\frac{(\mathrm{ad}\,g)^n}{(n+1)!}d_xg$, the stabiliser of $x$ is $\exp Z^0(L,d_x)$. The boundaries
 $B^0(L,d_x)$ form an ideal in $Z^0(L,d_x)$. For $w\in I^0$ we have $e^w\cdot x=x-dw$.
@@ -455,6 +498,18 @@ Lemma~\ref{lem:sub} and Lemma~\ref{lem:GM}, the images of $\mathrm{MC}(K_M)$, $\
 for $\mathcal G$ coincide. Apply Lemma~\ref{lem:liftMC} twice. The last statement is the same argument with only the first step.
 \end{proof}
 
+\begin{remark}[identification of $\HH^2$ across enhancements]\label{rem:ident}
+The bijection of (a), and the induced isomorphism on $\HH^*$, depend on the bimodule $\mathcal X$ (only through its class in the derived
+category of bimodules), and autoequivalences act non-trivially on $\HH^2$. For the several dg enhancements of $\mathrm{Perf}(X)$ used below (the
+algebraic Thom--Whitney category, the Dolbeault category $\mathcal P_X$, the categories of modules over $\cC$) we always use bimodules that
+induce the identity functor of $\mathrm{Perf}(X)$: extension of scalars along $\cA\to\Gamma(X,\cC)$ and $\cA^{0,\bullet}_X\subset\cC$, which induce the
+GAGA identification by Lemma~\ref{lem:res}. Two such bimodules are isomorphic in the derived category, so the identification of all these
+$\HH^2$ with $\HH^2(X)$ is canonical. ``First-order class $u$'' always refers to it, and so does the characteristic map $\ev$: the
+characteristic maps of Lemma~\ref{lem:sub} commute with these identifications, because for a Hochschild cocycle $\varphi$ on the glued category $\mathcal G$ the cocycle condition in arity one, evaluated on the closed
+element $e\in\mathcal X^0(M,N)$ that represents the identity, reads $\varphi_0(N)e-e\varphi_0(M)=\pm d(\varphi_1(e))$. So $e$ takes the class of the
+arity-$0$ value at $M$ to that at $N$, and the image of the characteristic map in $\Ext^2(M,M)\cong\Ext^2(N,N)$ is intrinsic.
+\end{remark}
+
 \paragraph{Second-order obstructions.} Now $R=\bC[t]/t^3$, so $\mathfrak g\otimes\mathfrak m=t\mathfrak g\oplus t^2\mathfrak g$. Put
 \[
  L_M=tK_M\oplus t^2\mathfrak g(\cA),\qquad L_e=tK_e\oplus t^2\mathfrak g(\cA),\qquad F^2=t^2\mathfrak g(\cA).
@@ -476,8 +531,16 @@ $\mathrm{Ob}(M,\mu)=\{o_M(e^{ta}\cdot\mu):a\in\cA^1(M,M),\ da=0\}$, and $o_M(e^{
 (a) Let $\kappa=t\kappa_1+t^2\kappa_2$ with $\kappa_1\in K_M$. The coefficient of $t^2$ in $e^\kappa\cdot(\mathsf m+\mu)$ is that of $\mu$ plus $[\kappa_2,\mathsf m]$, $[\kappa_1,\mu_1]$ and
 $\frac12[\kappa_1,[\kappa_1,\mathsf m]]$. The last two satisfy the condition defining $K_M$, since $\kappa_1$, $\mu_1$ and $\mathsf m$ do. The first contributes $\pm d(\kappa_{2,0}(M))$ in arity $0$ at $M$. So $O$ changes by an exact element.
 (b) Let $\mu'=e^\gamma\cdot\mu\in L_M$. As in Lemma~\ref{lem:liftMC}, $e^\gamma=e^\kappa e^\delta$ with $\kappa\in K_M^0\otimes\mathfrak m\subset L_M$ and $\delta=ta+t^2b$ in the abelian algebra $\Delta\otimes\mathfrak m$. Then
-$e^\delta\cdot\mu\in L_M$, whose order-$t$ part says $da=0$. As $e^\delta=e^{t^2b}e^{ta}$ with $t^2b\in L_M$, (a) gives $o_M(\mu')=o_M(e^{ta}\cdot\mu)$. Conversely $e^{ta}\cdot\mu\in L_M$ if $da=0$. If $a'=a+dh$, view $h$ as an
-element of $\Delta$ of degree one less; $e^{ta'}$ and $e^{ta}$ differ, up to $\exp(L^0_M)$, by the gauge transformation with parameter $[\mathsf m+\mu,th]$, which stabilises $\mu$. Indeed, modulo $t^2$ this parameter is $t\,dh\in\Delta$ plus the arity-one cochain $t[\mathsf m_2,h]$, which lies in $K_M$.
+$e^\delta\cdot\mu\in L_M$, whose order-$t$ part says $da=0$. As $e^\delta=e^{t^2b}e^{ta}$ with $t^2b\in L_M$, (a) gives $o_M(\mu')=o_M(e^{ta}\cdot\mu)$. Conversely $e^{ta}\cdot\mu\in L_M$ if $da=0$. Let $a'=a+dh$ with $h\in\cA^0(M,M)$, viewed as a cochain of arity $0$ and gauge degree $-1$. Put
+$\psi=[\mathsf m+\mu,th]$, of degree $0$. As $\mathsf m+\mu$ is a Maurer--Cartan element, $[\mathsf m+\mu,\psi]=0$, so
+$s=\exp\psi$ stabilises $\mathsf m+\mu$ (by the formula for the gauge action in the proof of Lemma~\ref{lem:GM}). Modulo $t^2$,
+$\psi$ is $t\,dh\in\Delta$ plus the arity-one cochain $t[\mathsf m_2,h]$, which lies in $K_M$. By the Baker--Campbell--Hausdorff formula,
+$g=e^{t\,dh}s^{-1}=\exp(-t[\mathsf m_2,h]+t^2Y)$ for some $Y$, so $g\in\exp(L^0_M)$. Since $\Delta$ is abelian,
+\[
+ e^{ta'}=e^{ta}e^{t\,dh}=e^{ta}\,g\,s=(e^{ta}ge^{-ta})\,e^{ta}s,
+\]
+so $e^{ta'}\cdot\mu=(e^{ta}ge^{-ta})\cdot(e^{ta}\cdot\mu)$. The element $e^{ta}ge^{-ta}=\exp\bigl(e^{\mathrm{ad}\,ta}\log g\bigr)$ has the same order-$t$ part
+as $g$, so it lies in $\exp(L^0_M)$. By (a), $o_M(e^{ta'}\cdot\mu)=o_M(e^{ta}\cdot\mu)$.
 (c) If $[O]=0$, say $O=dx$, a gauge transformation by $\pm t^2x$ moves $\mu'$ into $K_M\otimes\mathfrak m$. Conclude by Lemma~\ref{lem:liftMC}. The converse is clear.
 \end{proof}
 
@@ -492,24 +555,41 @@ In terms of modules, $o_M(e^{ta}\cdot\mu)$ is the class $[O_{E^a}]$ of (I3): the
 with $\tilde\nu|_\cA$ equivalent to $\nu$ under $\exp L_M(\cA)^0$, so $o_M(\tilde\nu)=o_M(\nu)$ by Lemma~\ref{lem:Obgauge}(a). As $\tilde\nu|_\cA\sim\mu|_\cA$, also $\tilde\nu\sim\mu$, by Lemma~\ref{lem:GM} for $C(\mathcal G)\to C(\cA)$.
 (b) By (a) we may work in $\mathcal G$. By Lemma~\ref{lem:sub}, $L_e\to L_M$ and $L_e\to L_N$ are quasi-isomorphisms on graded pieces. So every element of $\mathrm{MC}(L_M)$ is equivalent under $\exp L_M^0$ to one of $\mathrm{MC}(L_e)$, and
 likewise for $N$. For $\mu\in\mathrm{MC}(L_e)$ write $\mu_0(M)=t^2O_M$, $\mu_0(N)=t^2O_N$, and $t^2r$ for the value on $e$ of the arity-one component. The coefficient of $t^2$ in the Maurer--Cartan equation in arity one, evaluated on $e$, is
-$O_Ne-eO_M\pm dr=0$, because $[\mu_1,\mu_1]\in K_e$. So $e$ takes $o_M(\mu)$ to $o_N(\mu)$.
+$O_Ne-eO_M\pm dr=0$, because $[\mu_1,\mu_1]\in K_e$ and $\mathsf m_0=0$. Here the two $O$-terms come from $[\mathsf m_2,\mu_{2}]$ evaluated on
+$e$, which is the same expression that gives the cone differential $(x,y)\mapsto ex-ye$ of Lemma~\ref{lem:sub}; so they enter with opposite
+signs, and only the sign of $dr$ depends on conventions. So $e$ takes $o_M(\mu)$ to $o_N(\mu)$. (For the non-lifting statements only $0\notin\mathrm{Ob}$
+is used, which is insensitive even to a universal sign.)
 \end{proof}
 
 \begin{theorem}\label{thm:abstract}
 Let $\cA$ be the algebraic Thom--Whitney dg category of the line bundles $L^m$, $m$ odd, on $X$, with its curved deformation given by formulas
-{\rm(10), (11)} of paper 51, and let $u\in\HH^2(X)$ be its first-order class. Under {\rm(I1)--(I4)}, for every categorical deformation $\mu$ of $\mathrm{Perf}(X)$
+{\rm(10), (11)} of paper 51, and let $u\in\HH^2(X)$ be its first-order class, for the identification of Remark~\ref{rem:ident}. Under {\rm(I1)--(I4)}, for every categorical deformation $\mu$ of $\mathrm{Perf}(X)$
 over $\bC[t]/t^3$ with first-order class $u$, the set $p(\mathrm{Ob}(F,\mu))$ is the single non-zero element $p[O_E]$. In particular $F$ does not lift
-along $\mu$.
+along $\mu$, in the sense of Definition~\ref{def:abstract}.
 \end{theorem}
 \begin{proof}
-The $L^m$ generate $\mathrm{Perf}(X)$. Add the object $E_0$ to $\cA$. The module $E$ of (I1) extends the curved dg structure $\mu^{TW}=t\mu_1+t^2\mu_2$ to
+The $L^m$, $m$ odd, generate $\mathrm{Perf}(X)$: the powers $(L^2)^{-k}$ form an ample sequence, and tensoring by $L^{-1}$ is an
+autoequivalence, so the $L^{-2k-1}$ generate. Add the object $E_0$ to $\cA$. The module $E$ of (I1) extends the curved dg structure $\mu^{TW}=t\mu_1+t^2\mu_2$ to
 $\cA\cup\{E_0\}$, with $\mu^{TW}_0(E_0)=t^2O_E$. By Proposition~\ref{prop:inv} we may work on this category. After a gauge change,
 $\mu=t\mu_1+t^2\mu_2'$ with the same $\mu_1$; this does not affect $\mathrm{Ob}(F,\mu)$, by Definition~\ref{def:Ob}. The Maurer--Cartan equation gives $[\mathsf m,\mu_2'-\mu_2]=0$. So
-$\mu_2'-\mu_2$ represents a class $\nu\in\HH^2(X)$. By Lemma~\ref{lem:Obgauge}(b) the elements of $\mathrm{Ob}(E_0,\mu)$ are the classes $[O_{E^a}]+\ev_F(\nu)$ with $a$ closed. Apply $p$ and use (I3) and (I4), then (I2). Lemma~\ref{lem:ob} takes
+$\mu_2'-\mu_2$ represents a class $\nu\in\HH^2(X)$. By Lemma~\ref{lem:Obgauge}(b) the elements of $\mathrm{Ob}(E_0,\mu)$ are the classes $[O_{E^a}]+\ev_{E_0}(\nu)$ with $a$ closed, where
+$\ev_{E_0}$ is the characteristic map $\HH^2(\cA\cup\{E_0\})\to\Ext^2(E_0,E_0)$ of Lemma~\ref{lem:sub}. Its image is intrinsic and is the image of
+the map $\ev_{E_0}$ of Section~1 (Remark~\ref{rem:ident} and Lemma~\ref{lem:dolb}(b),(c)), so (I4), in the form ``$p$ kills the image of the
+characteristic map'', applies without any choice of HKR conventions. Apply $p$ and use (I3) and (I4), then (I2). Lemma~\ref{lem:ob} takes
 the result from $E_0$ to $F$.
 \end{proof}
 
-Theorem~\ref{thm:abstract} is the non-lifting clause of Theorem 1 of paper 51, for all categorical deformations. The weak condition (1) there is not discussed here. The proof also uses that the $L^m$ are modules over the same curved base as $E$, with the Homs (10), (11); see (I1) in Section~\ref{sec:inputs}. It does not use Sections 2--5, which treat the geometric deformations $(\cO_\nu,B_t)$ directly.
+\begin{remark}[lifts as twisted complexes]\label{rem:tw}
+One may instead call $M$ liftable if some twisted complex over the deformed category reduces to a twisted complex isomorphic to $M$. This
+reduces to Definition~\ref{def:abstract}: add the reduced twisted complex $T$ as an object. By the last clause of Proposition~\ref{prop:inv} the deformation extends,
+uniquely up to gauge, to the enlarged category; a deformation of the twisting cochain of $T$ is a solution $\delta$ of the equation of
+Definition~\ref{def:abstract} at $T$; and by Proposition~\ref{prop:inv}(b) and Lemma~\ref{lem:ob}(b), applied to a closed element representing the given isomorphism $T\simeq M$,
+the lifting problems and the obstruction sets for $T$ and for $M$ correspond. So Theorem~\ref{thm:abstract}, and Theorem~\ref{thm:product} below,
+hold for this broader notion as well.
+\end{remark}
+
+Theorem~\ref{thm:abstract} is the non-lifting clause of Theorem 1 of paper 51, for all categorical deformations, with the notion of lift of
+Definition~\ref{def:abstract} (or of Remark~\ref{rem:tw}). The weak condition (1) there is Proposition~\ref{prop:W1}. The proof also uses that the $L^m$ are modules over the same curved base as $E$, with the Homs (10), (11); see (I1) in Section~\ref{sec:inputs}. It does not use Sections 2--5, which treat the geometric deformations $(\cO_\nu,B_t)$ directly.
 
 \section{First-order classes on abelian varieties}\label{sec:classes}
 
@@ -525,7 +605,7 @@ $A_j=[\db_G,\nabla_j]$ and $\nabla_jg=\nabla_j\circ g-g\circ\nabla_j$ for a morp
 \]
 Here $\beta$ is a constant $(0,1)$-form. The cocycle conditions are $\db\beta=0$ and $[\db,\nabla_jg]-\nabla_j[\db,g]=[A_j,g]$. The class of $\theta_j$ does not depend on $\nabla_j$.
 
-For constant $(B,W,\pi)$ let $\mathcal P_Z(B,W,\pi)$ be the curved dg category over $\bC[t]/t^3$ defined as follows. Objects are the bundles $G$, each with a locally free right module $P_G$ over $(\cA_Z^{0,0}[t]/t^3,\star_\pi)$ lifting $G$ and a connection on
+For constant $(B,W,\pi)$ let $\mathcal P_Z(B,W,\pi)$ be the curved dg category over $\bC[t]/t^3$ defined as follows. Objects are bundles $G$, each with a locally free right module $P_G$ over $(\cA_Z^{0,0}[t]/t^3,\star_\pi)$ lifting $G$ and a connection on
 $P_G\otimes\cA_Z^{0,\bullet}[t]/t^3$ over $(\star_\pi,\db+tW,-tB)$ lifting $\db_G$. Morphisms are right-linear maps, and the curvature is $K_{P_G}$. (If $W\neq0$ we use it only modulo $t^2$.)
 
 \begin{lemma}\label{lem:dolb}
@@ -538,7 +618,10 @@ a product meaning a cup product, up to signs which depend only on the type of th
 \end{lemma}
 \begin{proof}
 (a) Lifts $P_G$ exist, since the obstruction to lifting transition functions through a square-zero step lies in $H^2$ of a fine sheaf. Connections exist locally and form an affine space over sections of a fine sheaf. The curved dg identities are $D^2g=K_{P'}g-gK_P$ and
-$DK=0$. The Homs are flat over $\bC[t]/t^3$ with reduction $\mathcal P_Z$, so a graded linear splitting gives a Maurer--Cartan element. Twisted bundles generate $\mathrm{Perf}(Z)_\chi$ (proof of Proposition~\ref{prop:family}).
+$DK=0$. The Homs are flat over $\bC[t]/t^3$ with reduction $\mathcal P_Z$, so a graded linear splitting gives a Maurer--Cartan element. Twisted bundles generate $\mathrm{Perf}(Z)_\chi$ (proof of Proposition~\ref{prop:family}). The gauge class does not depend on the
+choice of the $P_G$ and of their connections: put two choices for each $G$ into one curved dg category; both restrictions are full subcategories
+generating the same perfect category, so by the last clause of Proposition~\ref{prop:inv}, with the identity bimodule, each corresponds to the
+deformation of the enlarged category.
 
 (b) Modulo $t^2$ take $P_G=G\otimes\cA_Z[t]/t^2$ with $s\star f=sf+\frac t2\pi^{ij}\nabla_is\,D_jf$ and connection
 $\db+tw_j\nabla_j-\frac t2\pi^{ij}A_i\nabla_j$, as in Lemma~\ref{lem:ambient}. For $g:G\to G'$ the map $\tilde g=g+\frac t2\pi^{ij}(\nabla_ig)\nabla_j$ is right-linear for $\star$. In this splitting the order-$t$ part of the structure is
@@ -547,12 +630,17 @@ $\db+tw_j\nabla_j-\frac t2\pi^{ij}A_i\nabla_j$, as in Lemma~\ref{lem:ambient}. F
  \text{arity }1:&\ \ w_j\nabla_jg+\tfrac12\pi^{ij}\bigl((-1)^{\dg g}(\nabla_ig)A_j-A_i\nabla_jg\bigr),\\
  \text{arity }0:&\ \ -B-w_jA_j+\tfrac12\pi^{ij}A_iA_j .
 \end{align*}
-These are the components of the stated cup products. The sign conventions inside one product are not free: given the component of arity $2$, the cocycle condition determines the coefficients in arity $1$, and then the one in arity $0$. So only one overall sign for each of the three types of term is
-left open. (The three identities hold in the free graded algebra on $\db,\nabla_j,g,h,w$ with $\db^2=0$; they were also checked by computer there, \texttt{q\_p51\_gaps.py}.)
+These are exact cochain identities: the three components are, term by term, the components of the stated cup products of the cocycles
+$\hat\beta$ and $\theta_j$, for the sign conventions used here. They were checked by hand, and by computer in the free graded algebra on
+$\db,\nabla_j,g,h,w$ with $\db^2=0$ (\texttt{q\_p51\_gaps.py}, Part~1, where a wrong sign in the connection fails). So the structure \emph{equals} the
+stated combination of cup products; another sign convention changes only the overall sign of each of the three types of term. (The cocycle
+condition alone would not fix the lower arities: it determines them from the arity-$2$ part only up to cocycles of vanishing arity-$2$ part, that
+is, up to classes of $H^1(T)$- and $H^2(\cO)$-type. This is why the identities are checked exactly.) The arity-$0$ component at $G$ is the
+representative of $\ev_G(B,W,\pi)$ of Section~1.
 
 (c) Consider the curved dg category of modules over $(\cC_2,\star_\pi,d,-tB_0)$ modulo $t^2$. Extension of scalars from $\cA^{0,\bullet}_X$, and extension of scalars from the algebraic $\cA$ followed by the gauge step of Proposition~\ref{prop:move}, are strict curved dg
 functors to it. Modulo $t$ they are quasi-fully faithful by Lemma~\ref{lem:res}, with images generating the same category. A strict functor extends the glued category $\mathcal G$ to a curved dg category over $\bC[t]/t^2$ restricting to both sides, so the classes correspond
-under Proposition~\ref{prop:inv}(a).
+under Proposition~\ref{prop:inv}(a). The functors induce the identity of $\mathrm{Perf}(X)$, so this is the identification of Remark~\ref{rem:ident}.
 \end{proof}
 
 \begin{lemma}\label{lem:HH1}
@@ -562,6 +650,8 @@ bundle over $\bC[\epsilon]/\epsilon^2$ of class $\epsilon\beta$, and $\theta_j$ 
 \item[\rm(i)] for the pull-back along an automorphism of $Z$, $\Psi_*$ transports fields and $(0,1)$-forms;
 \item[\rm(ii)] for the Fourier--Mukai equivalence $\mathrm{Perf}(Z)\simeq\mathrm{Perf}(\widehat Z)$, $\Psi_*$ takes $\theta_D$ to $\hat\beta$ for the class $\beta\in H^1(\cO_{\widehat Z})=\mathrm{Lie}\,Z$ of $D$, and $\hat\beta$ to $\theta_{D}$ for the field $D$ on $\widehat Z$ given by
  $\beta\in H^1(\cO_Z)=\mathrm{Lie}\,\widehat Z$;
+\item[\rm(ii$'$)] for the partial transform $\id_{Z'}\boxtimes\Psi:\mathrm{Perf}(Z'\times Z)\simeq\mathrm{Perf}(Z'\times\widehat Z)$, with $\Psi$ as in (ii) and $Z'$ another
+ abelian variety, $\Psi_*$ fixes the classes $\theta_{D'}$, $\hat\beta'$ coming from $Z'$ and acts on those coming from $Z$ as in (ii);
 \item[\rm(iii)] for tensoring with a ($\chi$-twisted) line bundle $N$, $\Psi_*\hat\beta=\hat\beta$ and $\Psi_*\theta_j=\theta_j+\hat h_j$ with $h_j=\pm D_j\lrcorner c_1(N)$.
 \end{itemize}
 \end{lemma}
@@ -570,6 +660,10 @@ On the glued category $\mathcal G$ of Proposition~\ref{prop:inv} both restrictio
 $\epsilon\varphi_0(G)$ and sends $g$ to $g+\epsilon\varphi_1(g)$. A cocycle on $\mathcal G$ is a pair of these with an isomorphism between the two composites with the bimodule. For $\theta_j$ the parallel transport along $\epsilon D_j$ identifies this
 functor with pull-back by a translation. (i) is clear. (ii) is $\Psi\circ T_z^*\simeq P_{-z}\otimes\Psi$ and $\Psi\circ(P_\alpha\otimes\cdot)\simeq T_\alpha^*\circ\Psi$ [Mukai, \emph{Duality between $D(X)$ and $D(\widehat X)$}, (3.1)], applied over the base $\bC[\epsilon]/\epsilon^2$. These are identities
 of kernels, which hold over any local base by the biextension property of the Poincar\'e bundle.
+(ii$'$) The kernel of $\id_{Z'}\boxtimes\Psi$ is $\cO_{\Delta_{Z'}}\boxtimes\mathcal P$. For a translation or flat line bundle on $Z'$ the first-order autoequivalence
+is of the form $\phi\boxtimes\id$ and commutes with this kernel; for one on $Z$ it is $\id\boxtimes\phi$, and the relations of (ii) tensored with
+$\cO_{\Delta_{Z'}}$ give the claim. By the K\"unneth formula, $\HH^1(Z'\times Z)=\HH^1(Z')\oplus\HH^1(Z)$, since $\HH^0=\bC$ on both factors, so these
+classes span $\HH^1$, and as $\Psi_*$ is a map of algebras this determines it on the subalgebra they generate, which contains all classes used below.
 (iii) Use the connection $\nabla_j\otimes1+1\otimes\nabla_j^N$ on $G\otimes N$. Then $A_j$ changes by the scalar form $[\db,\nabla_j^N]$, which is cohomologous to a constant one.
 \end{proof}
 
@@ -591,15 +685,18 @@ Under {\rm(J1), (J2)}, $Q$ does not lift along any categorical deformation of $\
 \begin{proof}
 By Lemma~\ref{lem:dolb}, $\mu^0=\mathcal P_{X\times X}(B_0\boxplus B_0',0,\pi\boxplus\pi')$ is a categorical deformation of $\mathrm{Perf}(X\times X)$ with first-order class $v$. If $P$ and $P'$ are objects of $\mathcal P_X(B_0,0,\pi)$ and $\mathcal P_X(B_0',0,\pi')$ over $G$ and $G'$, their
 external product over $\bC[t]/t^3$, extended to smooth forms on $X\times X$, is an object of $\mu^0$ over $G\boxtimes G'$: the Moyal product of a block-diagonal bivector is the product of the two Moyal products. Its curvature is $K_P\otimes1+1\otimes K_{P'}$. The order-$t$ part of
-$K$ represents $\ev(u)$, resp.\ $\ev(u')$, which vanish by (J1), (J2). So we can choose both connections first-order flat. The object $Q$ then has the obstruction $[O_1]\otimes1+1\otimes[O_2]$.
+$K$ represents $\ev(u)$, resp.\ $\ev(u')$, which vanish by (J1), (J2). So we can choose both connections first-order flat. The object $Q$ then has the obstruction $[O^{(1)}]\otimes1+1\otimes[O^{(2)}]$, where $O^{(1)}$, $O^{(2)}$ are the obstruction classes of the two factors.
 
 By the K\"unneth formula and simplicity, $\Ext^1(Q,Q)=\Ext^1(F_1,F_1)\otimes1\oplus1\otimes\Ext^1(F_2',F_2')$. Let $\rho$ be the projection of $\Ext^2(Q,Q)$ to
 $\Ext^2(F_1,F_1)\otimes\Ext^0(F_2',F_2')=\Ext^2(F_1,F_1)$. By Lemma~\ref{lem:Obgauge}(b) the set $\mathrm{Ob}(Q,\mu^0)$ is obtained by changing the first lift by closed elements $a\otimes1+1\otimes b$. Since $a\otimes1$ and $1\otimes b$ anticommute, and each
-supercommutes with the connection of the other factor, the resulting curvature is that of the pair $(P^a,P'^b)$. So its obstruction is $[O_{1}^a]\otimes1+1\otimes[O_{2}^b]$, and its image under $\rho$ is $[O_1^a]$, an element of $\mathrm{Ob}(F_1,\mathcal P_X(B_0,0,\pi))$. By (J1),
+supercommutes with the connection of the other factor, the resulting curvature is that of the pair $(P^a,P'^b)$. So its obstruction is $[O^{(1)}_a]\otimes1+1\otimes[O^{(2)}_b]$, and its image under $\rho$ is $[O^{(1)}_a]$, an element of $\mathrm{Ob}(F_1,\mathcal P_X(B_0,0,\pi))$. By (J1),
 $p\rho$ takes the same non-zero value on all of $\mathrm{Ob}(Q,\mu^0)$.
 
 As in the proof of Theorem~\ref{thm:abstract}, for a general $\mu$ with first-order class $v$ the set $\mathrm{Ob}(Q,\mu)$ is the translate of $\mathrm{Ob}(Q,\mu^0)$ by $\ev_Q(\nu)$ for some
-$\nu\in\HH^2(X\times X)=\bigoplus_{i+j=2}\HH^i(X)\otimes\HH^j(X)$. Evaluation is compatible with external products, so $\rho\,\ev_Q(\nu)=\ev_{F_1}(\nu_{20})$, where $\nu_{20}$ is the component in $\HH^2(X)\otimes\HH^0(X)$. This is killed by $p$. So
+$\nu\in\HH^2(X\times X)=\bigoplus_{i+j=2}\HH^i(X)\otimes\HH^j(X)$. Two standard facts are used here: the K\"unneth decomposition of $\HH^*(X\times X)$ and
+$\ev_{F\boxtimes G}(\alpha\boxtimes\beta)=\ev_F(\alpha)\boxtimes\ev_G(\beta)$. Both follow by writing $\HH^*=\Ext^*(\cO_\Delta,\cO_\Delta)$, with $\cO_{\Delta_{X\times X}}=\cO_{\Delta_X}\boxtimes\cO_{\Delta_X}$, from
+$R\sHom(F\boxtimes G,F'\boxtimes G')=R\sHom(F,F')\boxtimes R\sHom(G,G')$ for bounded complexes of bundles and the K\"unneth formula for coherent
+cohomology, and by noting that $\ev_F$ is induced by convolution of kernels with $F$, which is compatible with external products. So $\rho\,\ev_Q(\nu)=\ev_{F_1}(\nu_{20})$, where $\nu_{20}$ is the component in $\HH^2(X)\otimes\HH^0(X)$. This is killed by $p$. So
 $0\notin\mathrm{Ob}(Q,\mu)$.
 \end{proof}
 
@@ -616,7 +713,9 @@ summand of $(T\otimes\mathcal H_0^\vee)\otimes\mathcal H_0$, and the $\Lambda_0^
 $\sHom$ between twisted bundles form a dg category, flat over $\bC[t]/t^3$, whose reduction is the corresponding category on $Y$. Applied to the restrictions of
 $\mathcal H\otimes\Lambda^n$ and an $R$-linear graded splitting, this gives a Maurer--Cartan element with $\mu_0=0$. That is $\mu(\mathcal Y)$. If $\mathcal B$ has a lift $\mathcal B_{(2)}$, which is locally
 free, add it to the family of bundles. This gives a Maurer--Cartan element on the category with
-$\mathcal B$ added, which has $\mu_0(\mathcal B)=0$ and restricts to $\mu(\mathcal Y)$. Apply the last statement of Proposition~\ref{prop:inv}.
+$\mathcal B$ added, which has $\mu_0(\mathcal B)=0$ and restricts to $\mu(\mathcal Y)$. Here ``$\mathcal B$ lifts along $\mu(\mathcal Y)$'' is meant in the category
+with $\mathcal B$ added, for the extension of $\mu(\mathcal Y)$ to it, which is unique up to gauge by the last statement of Proposition~\ref{prop:inv}; that
+statement also makes the conclusion independent of the choice of generators.
 
 For the first-order class, a smooth trivialisation of $\mathcal Y_{(1)}$ identifies its structure sheaf with $\ker(\db+tW)$ on $\cA^{0,0}_Y[t]/t^2$, for a representative $W$ of the Kodaira--Spencer class; changing the trivialisation, $W$ is constant. The gerbe has a cocycle with values in
 $\mu_r$, which is locally constant and does not involve $t$. So $H\mapsto H\otimes(\cA^{0,\bullet}_Y[t]/t^2,\db+tW)$ is a strict dg functor from twisted bundles on $\mathcal Y_{(1)}$ to $\mathcal P_Y(0,W,0)$ modulo $t^2$, after enlarging the target by the Thom--Whitney resolution as in
@@ -640,13 +739,14 @@ Use coordinates $(a,z)$ on $X\times X$, the point being $(z+a,z)$. The field $D_
  \theta_{a_1}\theta_{a_2}-(\theta_{z_1}-\theta_{a_1})(\theta_{z_2}-\theta_{a_2})
  =\theta_{z_1}\theta_{a_2}+\theta_{a_1}\theta_{z_2}-\theta_{z_1}\theta_{z_2}.
 \]
-Similarly $B_0\boxplus B_0'$ gives $\lambda(\beta^z_1\beta^a_2+\beta^a_1\beta^z_2+\beta^a_1\beta^a_2)$. The Fourier--Mukai transform in $z$ exchanges the classes $\theta_z$ and $\beta^z$ for classes $\hat\beta$ and $\theta$ on $\widehat X$, by Lemma~\ref{lem:HH1}(ii). In
+Similarly $B_0\boxplus B_0'$ gives $\lambda(\beta^z_1\beta^a_2+\beta^a_1\beta^z_2+\beta^a_1\beta^a_2)$. The Fourier--Mukai transform in $z$ exchanges the classes $\theta_z$ and $\beta^z$ for classes $\hat\beta$ and $\theta$ on $\widehat X$, by Lemma~\ref{lem:HH1}(ii$'$) with $Z'$ the $a$-factor (the change of coordinates is Lemma~\ref{lem:HH1}(i)). In
 neither expression do two $\theta$'s survive. So the image is $\hat b+\sum w_j\theta_j$, with $w_j\otimes D_j$ a combination of
 $x_1^*\otimes\partial_{a_2}-x_2^*\otimes\partial_{a_1}$ and $y_1\otimes\hat\partial_2-y_2\otimes\hat\partial_1$. These are multiples of $N_a$ and $N_b$, whatever the signs in Lemma~\ref{lem:HH1}. The twist by $\mathcal L^{-1}$ changes only $b$, to a class $b'$, by Lemma~\ref{lem:HH1}(iii).
 
 Evaluation commutes with equivalences, so $\pm b'\,\id\pm\sum w_jA_j=0$ in $\Ext^2(\mathcal B,\mathcal B)$. The class $\sum_jA_j\,dz_j$ is the Atiyah class up to sign. The trace gives $\mathrm{rk}(\mathcal B)\,b'=\pm\xi\lrcorner c_1(\mathcal B)=0$, so $b'=0$. Now multiply $\sum w_jA_j=0$ by
-$\At^{k-1}$ and take the trace. By cyclicity $\xi\lrcorner\mathrm{tr}(\At^k)=\pm k\,\mathrm{tr}((\xi\lrcorner\At)\At^{k-1})=0$. Finally $v\neq0$. Indeed, evaluate it on $L^n\boxtimes\cO$, where $L=\boxtimes L_i$ is ample on $X$ and $A_j=nh_j$ with $h_j$ a non-zero multiple of $\bar\beta_j$. The value is $\pm\lambda\bar\beta_1\bar\beta_2\pm n^2h_1h_2$, which is non-zero in
-$H^2(\cO_{X\times X})$ for all but at most two $n$. As $\Phi_*$ is injective, $\xi\neq0$.
+$\At^{k-1}$ and take the trace. By cyclicity $\xi\lrcorner\mathrm{tr}(\At^k)=\pm k\,\mathrm{tr}((\xi\lrcorner\At)\At^{k-1})=0$. Finally $\xi\neq0$: its $N_a$-component is the image of $\theta_{z_1}\theta_{a_2}+\theta_{a_1}\theta_{z_2}$, which is
+$\pm(\hat\beta_1\theta_{a_2}-\hat\beta_2\theta_{a_1})$ with the same universal sign for both terms, so the $N_a$-coefficient of $\xi$ is non-zero ($\pm1$ when $x_i^*$ is identified with $\hat\beta_i$), whatever the signs in
+Lemma~\ref{lem:HH1} (\texttt{q\_p51\_gaps.py}, Part~2, asserts this for all signs). The twist by $\mathcal L^{-1}$ does not change it.
 \end{proof}
 
 \begin{theorem}\label{thm:family}
@@ -658,10 +758,339 @@ Then $\mathcal B$ has no flat second-order lift on $\mathcal Y_{(2)}$.
 \end{theorem}
 \begin{proof}
 By (J1), (J2), $\ev_Q(v)=\ev_{F_1}(u)\otimes1+1\otimes\ev_{F_2'}(u')=0$. By Propositions~\ref{prop:class} and \ref{prop:family}, the first-order class of $\mu(\mathcal Y)$ is $s\,\Phi_*v$ with $s\in\bC^*$. The automorphism $t\mapsto s^{-1}t$ of $\bC[t]/t^3$ takes $\mu(\mathcal Y)$ to a categorical deformation $\mu$
-with first-order class $\Phi_*v$, and $\mathcal B$ lifts along one iff it lifts along the other. If $\mathcal B$ had a flat second-order lift, it would lift along $\mu(\mathcal Y)$ and hence along $\mu$. By Proposition~\ref{prop:inv}(b), $Q$ would lift along the corresponding deformation of
+with first-order class $\Phi_*v$, and $\mathcal B$ lifts along one iff it lifts along the other. If $\mathcal B$ had a flat second-order lift, it would lift along $\mu(\mathcal Y)$ and hence along $\mu$. Lifting is invariant under shift
+(a solution $\delta$ at $M$ gives one at $M[k]$), and $\mathcal B$ is the image of $Q$ up to shift; so, by Proposition~\ref{prop:inv}(b) applied to the
+composite equivalence and to $\mathcal B[k]$, $Q$ would lift along the corresponding deformation of
 $\mathrm{Perf}(X\times X)$. The bijection in Proposition~\ref{prop:inv}(a) is compatible with $R\to\bC[t]/t^2$, so its first-order class is $v$. This contradicts Theorem~\ref{thm:product}.
 \end{proof}
 
+\paragraph{The ordinary bundle of Theorem B.} Keep the hypotheses of Theorem~\ref{thm:family}, and let $\mathcal H$ be the $\chi$-twisted bundle of
+rank $n>0$ of Proposition~\ref{prop:family}. Let $\pi:P\to\mathcal Y$ be the Brauer--Severi scheme of lines in $\mathcal H$. It is a scheme, projective and smooth over
+$\mathcal Y$: it is the closed subscheme of the Grassmannian of the (untwisted) bundle $\End(\mathcal H)$ formed by the right ideals of rank $n$ (a line
+$\ell\subset\mathcal H$ corresponds to $\Hom(\mathcal H,\ell)$), and étale-locally on $\mathcal Y$, where $\mathcal G$ is
+trivial and $\mathcal H$ is a vector bundle, it is the projective bundle of lines. On the pulled-back gerbe $\mathcal G\times_{\mathcal Y}P$ the tautological line
+$\cO_P(-1)\subset\pi^*\mathcal H$ is $\chi$-twisted, so its dual $\cO_P(1)$ is $\chi^{-1}$-twisted. For $k\le2$ write $\mathcal Y_{(k)}$, $P_{(k)}$ for the
+restrictions to $\operatorname{Spec}\bC[t]/t^{k+1}$, and $P_0=P_{(0)}$. Put
+\[
+ \mathsf F(T)=\pi^*T\otimes\cO_P(1),\qquad \mathsf R(G)=R\pi_*\bigl(G\otimes\cO_P(-1)\bigr),
+\]
+for $\chi$-twisted perfect complexes $T$ on $\mathcal G|_{\mathcal Y_{(k)}}$ and perfect complexes $G$ on $P_{(k)}$. The character of $\mathsf F(T)$ is trivial, so $\mathsf F(T)$
+is (the pull-back of) a perfect complex on the scheme $P_{(k)}$; $\mathsf R(G)$ is $\chi$-twisted. $\mathsf R$ is right adjoint to $\mathsf F$.
+
+\begin{proposition}[non-lifting clause of Theorem B]\label{prop:B}
+Under the hypotheses of Theorem~\ref{thm:family}, the vector bundle $E=\mathsf F(\mathcal B)=\pi_0^*\mathcal B\otimes\cO_{P_0}(1)$ on $P_0$ has no
+second-order lift along $P\to C$: there is no perfect complex $E_2$ on $P_{(2)}$ with $E_2\otimes^L_{\bC[t]/t^3}\bC\simeq E$. In particular $E$ has
+no flat second-order lift, for any first-order lift.
+\end{proposition}
+\begin{proof}
+All statements about $\mathsf F$ and $\mathsf R$ below are étale-local on $\mathcal Y$, where twisted sheaves are sheaves and $\pi$ is the projective bundle of a
+vector bundle; so they reduce to the untwisted case. The map $\pi$ is flat, proper and smooth with fibres $\mathbf P^{n-1}$, so
+$R\pi_*\cO_P=\cO_{\mathcal Y}$, and the projection formula gives $\mathsf R\mathsf F(T)\simeq T\otimes R\pi_*\cO_P\simeq T$. As $\pi$ is proper and
+smooth, $\mathsf R$ takes perfect complexes to perfect complexes.
+
+Suppose $E_2$ exists, and put $T_2=\mathsf R(E_2)$, a perfect $\chi$-twisted complex on $\mathcal Y_{(2)}$. Let $i:\mathcal Y_0\to\mathcal Y_{(2)}$ and
+$j:P_0\to P_{(2)}$ be the inclusions. Since $\pi$ is flat the square formed by $i$, $j$ and $\pi$ is Tor-independent, and derived base change gives
+$Li^*R\pi_*G'\simeq R\pi_{0*}Lj^*G'$ for $G'=E_2\otimes\cO_P(-1)$. As $\mathcal Y_{(2)}$ and $P_{(2)}$ are flat over $R=\bC[t]/t^3$ (because $\mathcal Y\to C$ is
+smooth), $Li^*$ and $Lj^*$ are $-\otimes^L_R\bC$. Hence
+\[
+ T_2\otimes^L_R\bC\simeq\mathsf R_0(E_2\otimes^L_R\bC)\simeq\mathsf R_0\mathsf F_0(\mathcal B)\simeq\mathcal B .
+\]
+The proof of Lemma~\ref{lem:perfect} uses only that the local rings are $R$-flat and that the reduction is a vector bundle in degree $0$. Applied
+étale-locally on $\mathcal Y_{(2)}$, it shows that $T_2$ has cohomology only in degree $0$ and that $H^0(T_2)$ is a locally free $\chi$-twisted sheaf,
+flat over $R$, with reduction $\mathcal B$. This is a flat second-order lift of $\mathcal B$ on $\mathcal Y_{(2)}$, which Theorem~\ref{thm:family} excludes.
+\end{proof}
+
+This uses neither a semiorthogonal decomposition of $P$ nor any further categorical input, and it applies to every first-order lift. We
+assume that the functor of Section~7.5 of paper 51 is $\mathsf F$; with the opposite convention for $\mathbf P(\mathcal H)$ one replaces $\cO_P(\pm1)$ by
+$\cO_P(\mp1)$, and the proof is unchanged. Weak semiregularity of $E$ is Theorem~\ref{thm:weak}(c) below. That $\mathrm{ch}(E_t)$ stays of Hodge type along
+$P\to C$ is \emph{not} treated here.
+
+\section{The weak condition}\label{sec:weak}
+\sloppy
+
+This section treats clause (1) of Theorems A and B of paper 51. It proves the weak condition for $F_g$ on $X$, and transports it to $Q$, to
+the twisted bundle $\mathcal B$ and to $E=\mathsf F(\mathcal B)$, \emph{given} the inputs (S2), (T1), (T2) and (V) below and the
+constructions of paper 51. (S2) is a published theorem (Huang, J.\ Pure Appl.\ Algebra 2021); (S1) is proved from it below. (T1) and (T2) are
+taken from Perry, arXiv:2604.00511 (v2), a 2026 preprint; (T2) rests on a remark stated there without proof. All varieties are smooth and
+projective.
+
+\paragraph{Markman's condition.} We use the definitions of [Markman, arXiv:2509.23403v2]. In \S2, p.~6: ``Let $Y$ be an
+$N$-dimensional compact K\"ahler manifold and let $E$ be a coherent sheaf over $Y$. Denote by $at_E\in\Ext^1(E,E\otimes\Omega^1_Y)$ the
+Atiyah class of $E$. Let $\sigma_q$, $0\le q\le N-2$, be the composition $\Ext^2(E,E)\xrightarrow{at_E^q/q!}\Ext^{2+q}(E,E\otimes\Omega^q_Y)
+\xrightarrow{tr}H^{q,q+2}(Y)$. The semi-regularity map is $\sigma_E:=(\sigma_0,\dots,\sigma_{N-2}):\Ext^2(E,E)\to\oplus_{q=0}^{N-2}H^{q,q+2}(Y)$.''
+The same section extends the Atiyah class and $\sigma$ to $\mu_r$-twisted sheaves. In \S11.4, p.~19: ``The second Hochschild cohomology
+$HH^2(Y)$ of a smooth projective variety $Y$ consists of natural transformations from the identity endo-functor $id$ of $D^b(Y)$ to $id[2]$.
+Given a coherent sheaf $E$ over $Y$, let $ev_E:HH^2(Y)\to\mathrm{Hom}(E,E[2])$ be the evaluation of a natural transformation on the object
+$E$.'' Question~11.4, p.~20: ``Is the surjectivity of $ev_E$ needed in Lemma 11.3? Does the Semi-regularity Theorem 2.1 hold under the
+weaker assumption that $\sigma_E$ restricts to the image of $ev_E$ as an injective map (considering also twisted sheaves as we did in
+Section 2)?'' In our notation,
+\[
+ \sigma_E:\Ext^2(E,E)\to\bigoplus_{q=0}^{N-2}H^{q+2}(Y,\Omega^q_Y),\qquad x\mapsto\bigl(\mathrm{tr}(x\circ\at_E^q/q!)\bigr)_q ,
+\]
+and $\ev_E:\HH^2(Y)\to\Ext^2(E,E)$ is the characteristic map of Lemma~\ref{lem:sub}. We say that $E$ satisfies the \emph{weak condition}
+(W) if $\sigma_E$ is injective on $\mathrm{im}(\ev_E)$. Markman states (W) for coherent, possibly twisted, sheaves. All objects to which (W) is
+applied below ($F_g$, $V^\vee$, $Q'$, $Q$, $G$, $\mathcal B$, $E$) are (twisted) vector bundles; $G$ is one because $\mathcal B$ is a twisted
+vector bundle by Theorem A of paper 51.
+
+Write $\HH^j(Y)\cong\bigoplus_{p+q=j}H^q(\wedge^pT_Y)$ (HKR) and $\Xi^j_E(z)=z\lrcorner\mathrm{ch}(E)\in\bigoplus_pH^{p,p+j}(Y)$, where
+$H^q(\wedge^pT)$ acts on $H^{*,*}$ by contraction in the $T$-factor and wedge product in the $(0,q)$-factor. Here and in $\Xi$ we use the
+Atiyah normalisation $\mathrm{ch}_k(E):=\mathrm{tr}(\at_E^k)/k!$. Put $\Xi_E=\Xi^2_E$ and $\ev^j_E$ for evaluation on $\HH^j$. We use:
+\begin{itemize}
+\item[(S2)] [Huang, arXiv:2011.10207, Theorem~A] For a vector bundle $E$ on $Y$, $\ev_E\circ I_{\rm HKR}=(-)\lrcorner\exp(\at_E)$, with
+ the untwisted $I_{\rm HKR}$ and Huang's contraction convention. So $\ev^0_E(1)=\id$ and
+ \[\ev^1_E(\beta,D)=\beta\,\id+D\lrcorner\at_E,\qquad
+ \ev_E(B,\kappa,\pi)=B\,\id+\kappa\lrcorner\at_E+\tfrac12\,\pi\lrcorner\at_E^2.\]
+ Huang states this for vector bundles; every object to which (S2) is applied here ($F_g$, $V^\vee$, $V'$, $\cO_S$, and box products of
+ these) is one. Huang's Theorem~B gives $\ker\ev_E\subset\ker\Xi_E$, consistent with Lemma~\ref{lem:W0}. In the parametrisation of
+ Section~\ref{sec:classes} this is Lemma~\ref{lem:dolb}(b) together with multiplicativity of HKR on abelian varieties; we do not re-derive
+ that comparison.
+\end{itemize}
+
+\begin{lemma}[(S1)]\label{lem:S1}
+Let $Y$ be an abelian variety and $E$ a vector bundle on $Y$. Given {\rm(S2)}, $\sigma_E\circ\ev_E=\Xi_E$.
+\end{lemma}
+\begin{proof}
+Let $dz_1,\dots,dz_N$ be a basis of $H^0(\Omega^1_Y)$, $D_i$ the dual vector fields and $\iota_i$ contraction by $D_i$. Then
+$\at_E=\sum_iA_i\,dz_i$ with $A_i=\iota_i\at_E=\ev^1_E(D_i)\in\Ext^1(E,E)$ by (S2). The $A_i$ lie in the image of $\HH^1$, which is in the
+graded centre of $\Ext^*(E,E)$, so they graded-commute with each other and with all of $\Ext^*(E,E)$; also $H^*(\cO_Y)$ acts centrally.
+Contraction by a vector field is an odd derivation, so
+\[
+ \iota_i\bigl(\at^{q+1}/(q+1)!\bigr)=\iota_i(\at)\,\at^q/q!,\qquad
+ \iota_j\iota_i\bigl(\at^{q+2}/(q+2)!\bigr)=\iota_j\iota_i(\at^2/2)\,\at^q/q! .
+\]
+These identities are checked in the free supercommutative algebra on odd $A_1,\dots,A_n,dz_1,\dots,dz_n$ for $n=4$, $q=0,1,2$ in
+\texttt{q\_p51\_s1\_from\_s2.py} (output: PASS). For $z=(B,\kappa,\pi)$, (S2) gives $\ev_E(z)=B\,\id+\kappa\lrcorner\at+\pi\lrcorner(\at^2/2)$.
+Multiply by $\at^q/q!$ and apply the trace, which is $H^*(\cO_Y)$-linear and commutes with $\iota_i$. The three terms give $B\,\mathrm{ch}_q$,
+$\kappa\lrcorner\mathrm{ch}_{q+1}$ and $\pi\lrcorner\mathrm{ch}_{q+2}$. Their sum is the $q$-th component of $\Xi_E(z)$, so $\sigma_q(\ev_Ez)=\Xi_E(z)_q$.
+\end{proof}
+
+Markman, in the proof of his Lemma~11.3, takes this identity from Buchweitz--Flenner [Adv.\ Math.\ 217 (2008) 243--281, Prop.~6.2.1 and
+Cor.~6.3.2] for coherent sheaves; Lemma~\ref{lem:S1} removes that input for vector bundles. The proof uses graded-centrality of the components
+of $\at_E$, which is where the abelian hypothesis enters.
+
+\emph{Normalisation.} If $\mathrm{ch}$ is taken with the topological normalisation, then $\mathrm{ch}^{\rm top}_k=\gamma^k\mathrm{ch}_k$ for a universal
+$\gamma\neq0$ (a power of $\pm2\pi i$), and $\Xi$ changes by the automorphism $s:(B,\kappa,\pi)\mapsto(B,\gamma\kappa,\gamma^2\pi)$ of $HT^2$ (and a
+non-zero scalar on each component). The literal properties (K$_j$) below refer to the Atiyah normalisation, for which Lemma~\ref{lem:S1} is
+exact. The proofs of Proposition~\ref{prop:W1} and Lemmas~\ref{lem:W2}, \ref{lem:W3} use only which $\mathrm{ch}_k$ vanish and that the others
+are non-zero multiples of the stated classes, so they are unchanged under $s$; condition (W) does not involve $\mathrm{ch}$. Numerical values of
+$\mathrm{ch}$ below are topological and differ from the Atiyah ones by the factors $\gamma^k$.
+
+For $j=0,1,2$ let (K$_j$) be the property $\ker\Xi^j_E\subset\ker\ev^j_E$.
+
+\begin{lemma}\label{lem:W0}
+For $Y$ abelian and $E$ a vector bundle, given {\rm(S2)}: {\rm(W)} $\Leftrightarrow$ {\rm(K$_2$)} $\Leftrightarrow$ $\ker\ev_E=\ker\Xi_E$.
+The last form is condition {\rm(1)} of paper 51.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:S1}, $\ker\ev_E\subset\ker\Xi_E$ always. If (K$_2$) holds and $\sigma_E(\ev_Ez)=0$, then $\Xi_Ez=0$, so $\ev_Ez=0$.
+Conversely, if (W) holds and $\Xi_Ez=0$, then $\sigma_E(\ev_Ez)=0$, so $\ev_Ez=0$. Paper 51 writes its condition (1) as
+$\ker\ev_E=\mathrm{Ann}_{\HH^2}\mathrm{ch}(E)$ for the module action of $\HH^*$ on $\HH_*$. Its identification with $\ker\Xi_E$ uses that the
+Kontsevich-twisted HKR maps respect the module structures (Calaque--Rossi--Van den Bergh, Ann.\ Math.\ 176 (2012)); on an abelian variety
+$\mathrm{td}=1$, so twisted and untwisted HKR agree.
+\end{proof}
+
+\paragraph{The bundle on $E^4$.} For $g\in\mathrm{PGL}_5$ put $F_g=(g\circ f)^*H\otimes L^{-5}$, so $F=F_{\id}$. As $(g\circ f)^*\cO(1)=L^2$,
+the bundle $F_g$ has rank $2$, $\det F_g\cong\cO_X$, $\mathrm{ch}_1=\mathrm{ch}_3=0$ and $\mathrm{ch}_2(F_g)=-15\theta^2$, for every $g$.
+
+\begin{proposition}\label{prop:W1}
+Given {\rm(S2)}, every $F_g$ satisfies {\rm(K$_0$), (K$_1$), (K$_2$)}, hence {\rm(W)}.
+\end{proposition}
+\begin{proof}
+(K$_0$): $\Xi^0(1)=\mathrm{ch}(F_g)\ne0$. (K$_1$): $\Xi^1$ is injective. Its $H^{0,1}$-component is $2\beta$, and, as $\mathrm{ch}_1=0$, its $H^{1,2}$-component is $D\lrcorner\mathrm{ch}_2=-30\,\theta\wedge(D\lrcorner\theta)$
+for every $\beta$; for $D\neq0$,
+$D\lrcorner\theta\in H^{0,1}$ is non-zero, as $\theta$ is non-degenerate, and $\theta\wedge$ is injective on $H^{0,1}$ and on $H^{0,2}$ (hard
+Lefschetz on a fourfold).
+
+(K$_2$): let $z=(B,\kappa,\pi)\in\ker\Xi_{F_g}$. As $\mathrm{ch}_1=\mathrm{ch}_3=0$, the $H^{1,3}$-component of $\Xi(z)$ is
+$\kappa\lrcorner\mathrm{ch}_2=-30\,\theta\wedge(\kappa\lrcorner\theta)$, so $\kappa\lrcorner\theta=0$ in $H^2(\cO_X)$. Hence
+$L$ extends to the first-order deformation $X_\kappa$ of $X$ along $\kappa$. As $H^1(X,L^2)=0$, the five sections of $L^2$ defining $g\circ f$
+extend to sections of $L_\kappa^2$; they generate it by Nakayama, so $g\circ f$ extends to $f_\kappa:X_\kappa\to\mathbf P^4$ and
+$f_\kappa^*H\otimes L_\kappa^{-5}$ is a first-order lift of $F_g$. The obstruction to such a lift is $\kappa\lrcorner\at_{F_g}$ up to sign
+(Illusie; Huybrechts--Thomas), so $\ev(\kappa)=0$ by (S2).
+
+Next, $\ev(B,0,\pi)$ is a multiple of $\id$. Choose a hermitian metric on $F_g$ whose determinant metric on $\cO_X$ is flat, and let
+$\Theta$ be the $(1,1)$-curvature of its Chern connection; up to a universal non-zero factor it represents $\at_{F_g}$, it is traceless, and $\Theta\wedge\Theta$ represents
+$\at_{F_g}^2$ up to the square of that factor. The entries of $\Theta$ are even forms, so they commute, and Cayley--Hamilton for traceless $2\times2$ matrices gives
+$\Theta\wedge\Theta=\frac12\mathrm{tr}(\Theta\wedge\Theta)\,\id$. Contraction by the constant $\pi$ commutes with multiplication by $\id$ and preserves $\db$-closedness, so $\pi\lrcorner\at^2_{F_g}=\mu\,\id$ with
+$\mu\in H^2(\cO_X)$ a universal multiple of $[\frac12\pi\lrcorner\mathrm{tr}(\Theta\wedge\Theta)]$, and by (S2)
+$\ev(z)=\ev(B,0,\pi)=\lambda\,\id$ with $\lambda=B+\mu/2$. By Lemma~\ref{lem:S1}, $\sigma(\ev z)=\Xi(z)=0$. The component $q=0$ of $\sigma$ is the trace, so
+$2\lambda=\mathrm{tr}(\lambda\,\id)=0$ (only the elementary component $q=0$ of Lemma~\ref{lem:S1} is used here). Hence $\ev(z)=0$. (W) follows by Lemma~\ref{lem:W0}.
+\end{proof}
+
+This is, we believe, the ``rank-two Atiyah identity and polarized lifting argument'' that paper 51 takes from its reference [2]; we have
+not read that reference, and the proof above is self-contained given (S2). It uses no computer. It agrees with the computation on the
+cochains (rank $12$ of $28$ at three choices of $g$, \texttt{q\_p51\_sec66.py}), where $A_iA_j=-15\,e_ie_j$ is the identity
+$\Theta^2=\frac12\mathrm{tr}(\Theta^2)\id$ in coordinates. The linear algebra (injectivity of $\Xi^1$, the Lefschetz step, and the fact that the
+$H^1(T)$-part of every element of $\ker\Xi_F$ is symmetric, with $\dim\ker\Xi_F=16=10+6$) is checked in \texttt{q\_p51\_gaps.py}, Part~4.
+
+\paragraph{The product.}
+\begin{lemma}\label{lem:W2}
+Let $E,E'$ be vector bundles on abelian varieties $Y,Y'$ satisfying {\rm(K$_a$)} for all $a\le j$. Then $E\boxtimes E'$ satisfies {\rm(K$_j$)}.
+\end{lemma}
+\begin{proof}
+HKR is compatible with the K\"unneth decompositions $\HH^j(Y\times Y')=\bigoplus_{a+b=j}\HH^a(Y)\otimes\HH^b(Y')$ and
+$H^{*,*}(Y\times Y')=H^{*,*}(Y)\otimes H^{*,*}(Y')$, and contraction satisfies $(\alpha\boxtimes\beta)\lrcorner(c\boxtimes c')=\pm(\alpha\lrcorner
+c)\boxtimes(\beta\lrcorner c')$. With $\mathrm{ch}(E\boxtimes E')=\mathrm{ch}(E)\boxtimes\mathrm{ch}(E')$, $\Xi^j_{E\boxtimes E'}$ is, up to signs on
+the summands, $\bigoplus_{a+b=j}\Xi^a_E\otimes\Xi^b_{E'}$, and the summand $(a,b)$ lands in $\bigoplus H^{p,p+a}\otimes\bigoplus H^{p',p'+b}$;
+these targets are independent for different $(a,b)$. Likewise $\ev^j_{E\boxtimes E'}=\bigoplus\pm\ev^a_E\otimes\ev^b_{E'}$, by (S2) and
+$\exp(\at_{E\boxtimes E'})=\exp(\at_E)\boxtimes\exp(\at_{E'})$, so that both sides are written in the same K\"unneth decomposition of $HT$, with independent targets $\Ext^a(E,E)\otimes\Ext^b(E',E')$. So if $\Xi^j(z)=0$, each component $z_{ab}$ lies in
+$\ker(\Xi^a\otimes\Xi^b)=\ker\Xi^a\otimes\HH^b+\HH^a\otimes\ker\Xi^b\subset\ker\ev^a\otimes\HH^b+\HH^a\otimes\ker\ev^b\subset\ker(\ev^a\otimes\ev^b)$.
+\end{proof}
+
+\begin{lemma}\label{lem:W3}
+Given {\rm(S2)}: {\rm(i)} $\cO_S$ on an abelian surface $S$ satisfies {\rm(K$_0$)--(K$_2$)}; {\rm(ii)} a simple bundle $V'$ of rank $2$ on an
+abelian surface $A$ with $c_1=0$ and $\mathrm{ch}_2\ne0$ satisfies {\rm(K$_0$)--(K$_2$)}.
+\end{lemma}
+\begin{proof}
+(i) $\at_{\cO}=0$, so by (S2) $\ev^j_{\cO}$ is a non-zero multiple of the projection to the summand $H^j(\cO_S)$; contraction kills $1$, so
+$\Xi^j_{\cO}$ is the same projection. (ii) (K$_0$) is clear. (K$_1$): $\Xi^1(\beta,D)$ has components $2\beta$ and $D\lrcorner\mathrm{ch}_2$, and contraction
+with a non-zero class in $H^{2,2}(A)$ is injective on $H^0(T_A)$. (K$_2$): by Serre duality and simplicity $\Ext^2(V',V')\cong
+\Hom(V',V')^\vee=\bC$, and $\omega\mapsto\mathrm{tr}(\omega\,\id)=2\omega$ shows that the trace $\Ext^2(V',V')\to H^2(\cO_A)$ is an
+isomorphism. So $\sigma_{V'}$ is injective, and $\ker\Xi=\ker(\sigma\circ\ev)=\ker\ev$ by Lemma~\ref{lem:S1}.
+\end{proof}
+
+\begin{lemma}[twist by a line bundle]\label{lem:Wtwist}
+Let $N$ be a line bundle, or a twisted line bundle for a locally constant $\mu_r$-cocycle, and $E$ as above. Then $E$ satisfies {\rm(W)} iff
+$E\otimes N$ does. Here, for twisted objects, $\ev$ is the characteristic map of the twisted category, and its image does not depend on an
+identification of $\HH^2$ of that category with $\HH^2(Y)$.
+\end{lemma}
+\begin{proof}
+Identify $\End(E\otimes N)=\End(E)$. Local holomorphic connections exist since the cocycle is constant, and
+$\at_{E\otimes N}=\at_E+n\,\id$ with $n=\at_N\in H^1(\Omega^1)$ central. So, as elements of $\bigoplus_qH^{q,q+2}$,
+$\sigma_{E\otimes N}(x)=\mathrm{tr}(x\exp(\at_E))\,e^n=\sigma_E(x)e^n$, and multiplication by $e^n$ mixes the components but is unipotent (components above $N-2$ vanish), so $\ker\sigma_{E\otimes N}=\ker\sigma_E$. As $-\otimes N$ is an
+equivalence, Remark~\ref{rem:ident} (the arity-one cocycle condition on the glued category) gives $\mathrm{im}\,\ev_{E\otimes N}=
+\mathrm{im}\,\ev_E$ in $\Ext^2(E,E)$.
+\end{proof}
+
+\paragraph{Equivalences and fully faithful functors.} For a smooth proper dg category $\cC$ and $M\in\cC$ let
+$\tau_M:\Ext^2(M,M)\to\HH_{-2}(\cC)$ be the trace (the map induced on Hochschild homology by the inclusion of the full subcategory on $M$; so
+$\tau_M(\id)$ in degree $0$ is the Chern character). Say that $M$ satisfies (W$^{\rm cat}$) if $\tau_M$ is injective on $\mathrm{im}(\ev_M)$, with
+$\ev_M$ on all of $\HH^2(\cC)$. We use:
+\begin{itemize}
+\item[(T1)] For a functor $\Psi:\cC\to\cD$ given by a kernel (a bimodule), $\tau_{\Psi M}(\Psi x)=\Psi_*\tau_M(x)$; moreover $(\Psi'\Psi)_*=\Psi'_*\Psi_*$,
+ isomorphic kernels induce the same map, and the trace is invariant under conjugation by an isomorphism: $\tau_{M'}(exe^{-1})=\tau_M(x)$ for
+ $e:M\xrightarrow{\sim}M'$ in the same category. [Perry, arXiv:2604.00511v2 (2026 preprint), Remark~2.3: for a functor $\Psi:\cC\to\cD$
+ between $S$-linear categories there is a commutative square $\sigma_{\Psi(E)}\circ\Psi=\Psi_*\circ\sigma_E$, with $\Psi_*$ the induced map on
+ Hochschild homology, referred to [Perry 2022, \S3.1]; Perry's $\sigma^2_E:\Ext^2(E,E)\to\HH_{-2}(\cC)$ is our $\tau_E$, and his Remark~2.1 gives
+ $\sigma^0(\id)=\mathrm{ch}$. This is standard for Hochschild homology of dg categories (Keller); for $x=\id$ it is the functoriality of the
+ Chern character (C\u{a}ld\u{a}raru, The Mukai pairing I).]
+\item[(T2)] For a smooth projective variety $Y$ there is an isomorphism\\ $I_Y:\HH_{-2}(Y)\to\bigoplus_qH^{q+2}(\Omega^q_Y)$ with
+ $I_Y\circ\tau_E=\sigma_E$ for every vector bundle $E$ (HKR, possibly composed with multiplication by a power of the Todd class). [Perry,
+ arXiv:2604.00511v2, Remark~2.5, verbatim: ``When $\cC=D_{perf}(X)$ for a smooth proper complex variety $X$, then $\sigma^2_E$ can be
+ identified (after applying an HKR isomorphism) with the semiregularity map of Buchweitz and Flenner [BF03].'' This remark is stated
+ \emph{without proof}; it does not say which HKR isomorphism, and its [BF03] is Buchweitz--Flenner, Compositio Math.\ 137 (2003). For
+ $x=\id$ this is Markarian's identification of the Chern character. So (T2) rests on an unproved remark in a preprint. It is used only on
+ the abelian varieties $X\times X$ and $Y$, where $\mathrm{td}=1$; only injectivity of $I_Y$ and $I_Y\circ\tau_E=\sigma_E$ are needed.]
+\end{itemize}
+By (T2) and the fact that $\ev_E$ is defined without HKR, (W) and (W$^{\rm cat}$) are equivalent for vector bundles on a variety for which
+(T2) holds.
+
+\begin{lemma}\label{lem:Wtransport}
+Let $\Psi:\cC\simeq\cC'$ be an equivalence given by a kernel, and $M'\cong\Psi M$. Given {\rm(T1)}, $M$ satisfies {\rm(W$^{\rm cat}$)} iff $M'$ does.
+\end{lemma}
+\begin{proof}
+By Remark~\ref{rem:ident}, conjugation by the closed element $e$ representing $\Psi M\cong M'$ maps $\mathrm{im}\,\ev_M$ onto
+$\mathrm{im}\,\ev_{M'}$, because $\Psi_*$ is an isomorphism on $\HH^2$ (Proposition~\ref{prop:inv}(a)). By (T1) (naturality and conjugation
+invariance), $\tau_{M'}(exe^{-1})=\tau_{\Psi M}(\Psi x)=\Psi_*\tau_M(x)$,
+and $\Psi_*$ is injective on $\HH_*$ since $(\Psi^{-1}\Psi)_*=\id$.
+\end{proof}
+
+\begin{lemma}[paper 51, Lemma 6]\label{lem:W6}
+Let $\mathsf F:\cC\to\cD$ be a fully faithful functor between smooth proper dg categories, given by a kernel, with right adjoint $\mathsf R$
+given by a kernel, such that the unit $\id\to\mathsf R\mathsf F$ is an isomorphism of kernels. Then \eqref{eq:36} below holds, with no further
+input. Given {\rm(T1)}, if $M$ satisfies {\rm(W$^{\rm cat}$)} then so does $\mathsf FM$, for all of $\HH^2(\cD)$.
+\end{lemma}
+\begin{proof}
+Let $\mathrm{res}:\HH^2(\cD)\to\HH^2(\cC)$ send $\nu$ to $\mathsf R\nu\mathsf F$, transported to $\id_\cC$ by the unit $\eta$. Evaluated at $M$,
+$\mathrm{res}(\nu)_M=\eta_M^{-1}\,\mathsf R(\nu_{\mathsf FM})\,\eta_M$. By full faithfulness $\nu_{\mathsf FM}=\mathsf F(y)$ for a unique
+$y\in\Ext^2(M,M)$, and by naturality of $\eta$, $\mathsf R\mathsf F(y)=\eta_My\eta_M^{-1}$. Hence $\mathrm{res}(\nu)_M=y$, i.e.
+\begin{equation}\label{eq:36}
+ \ev_{\mathsf FM}(\nu)=\mathsf F\bigl(\ev_M(\mathrm{res}\,\nu)\bigr).
+\end{equation}
+By (T1), $\tau_{\mathsf FM}(\mathsf Fy)=\mathsf F_*\tau_M(y)$, and $\mathsf F_*$ is injective because $\mathsf R_*\mathsf F_*=(\mathsf R\mathsf F)_*=\id$.
+If $\tau_{\mathsf FM}(\ev_{\mathsf FM}\nu)=0$, then $\tau_M(\ev_M(\mathrm{res}\,\nu))=0$, so $\ev_M(\mathrm{res}\,\nu)=0$ by (W$^{\rm cat}$) for
+$M$, and $\ev_{\mathsf FM}(\nu)=0$ by \eqref{eq:36}.
+\end{proof}
+
+The derivation of \eqref{eq:36} is purely categorical. Only \eqref{eq:36}, not the (W$^{\rm cat}$) statement, is used in
+Theorem~\ref{thm:weak}(c), through the following classical lemma.
+
+\begin{lemma}[projective bundle]\label{lem:Wproj}
+Let $\pi_0:P_0\to Y$ be the projective bundle $\mathbf P(\mathcal H)$ of a $\chi$-twisted vector bundle on a smooth projective $Y$, so that
+$P_0$ is a smooth projective variety, let $\mathcal B$ be a $\chi$-twisted vector bundle on $Y$, $\mathsf F=\pi_0^*(-)\otimes\cO_{P_0}(1)$ and
+$E=\mathsf F(\mathcal B)$. Put $h=\at_{\cO_{P_0}(1)}\in H^1(\Omega^1_{P_0})$. Then for $y\in\Ext^2(\mathcal B,\mathcal B)$,
+\[
+ \sigma_E(\mathsf Fy)=e^h\cdot\pi_0^*\sigma_{\mathcal B}(y)\quad\text{in }\textstyle\bigoplus_qH^{q+2}(P_0,\Omega^q_{P_0}),
+\]
+with $\sigma_{\mathcal B}$ Markman's twisted semiregularity map. If $\mathcal B$ satisfies {\rm(W)} (twisted, with $\ev_{\mathcal B}$ on
+$\HH^2$ of the twisted category), then $E$ satisfies {\rm(W)}, for all of $\HH^2(P_0)$.
+\end{lemma}
+\begin{proof}
+We have $\End(E)=\pi_0^*\End(\mathcal B)$ and $\mathsf F(y)=\pi_0^*y\otimes\id$. The cocycles are locally constant, so local holomorphic
+connections exist, and the Atiyah class is functorial: $\at_E=\pi_0^*\at_{\mathcal B}+h\,\id$, where $\pi_0^*\at_{\mathcal B}$ is pushed along
+$\pi_0^*\Omega^1_Y\to\Omega^1_{P_0}$. As $h\,\id$ is central, $\exp(\at_E)=\pi_0^*\exp(\at_{\mathcal B})\,e^h$. The trace commutes with $\pi_0^*$,
+so $\mathrm{tr}(\mathsf F(y)\exp(\at_E))=e^h\,\pi_0^*\mathrm{tr}(y\exp(\at_{\mathcal B}))$, which is the displayed identity. (Components
+$\pi_0^*\sigma_{\mathcal B}(y)_a$ with $a>\dim Y-2$ vanish, as $H^{a+2}(Y,\Omega^a_Y)=0$, so no truncation intervenes.) Now $e^h$ is invertible
+($h$ is nilpotent), and $\pi_0^*:H^{a+2}(Y,\Omega^a_Y)\to H^{a+2}(P_0,\Omega^a_{P_0})$ is injective by the Leray--Hirsch theorem, which is compatible
+with Hodge types (equivalently, $\pi_{0*}(\pi_0^*\alpha\cdot h^{r})$ is a non-zero multiple of $\alpha$, with $r$ the relative dimension). Let
+$\nu\in\HH^2(P_0)$ with $\sigma_E(\ev_E\nu)=0$. By \eqref{eq:36}, $\ev_E(\nu)=\mathsf F(y)$ with $y=\ev_{\mathcal B}(\mathrm{res}\,\nu)$. Then
+$\pi_0^*\sigma_{\mathcal B}(y)=0$, so $\sigma_{\mathcal B}(y)=0$, so $y=0$ by (W) for $\mathcal B$, and $\ev_E(\nu)=0$.
+\end{proof}
+
+\paragraph{Clause (1) of Theorems A and B.} Keep the notation of Section~\ref{sec:product} and of the last section, item 4: $F_1=F_g$,
+$F_2'=F_2^\vee=V^\vee\boxtimes M$ on $X=A\times S$, $Q=F_1\boxtimes F_2'$, $\Phi_0$ Orlov's equivalence, $G=\Phi_0(Q)[k]$ and
+$\mathcal B=G\otimes\mathcal L^{-1}$, so that $\mathcal B$ is $\Phi(Q)$ up to shift. We also assume:
+\begin{itemize}
+\item[(V)] $V$ is simple with $c_1(V)=0$ and $\mathrm{ch}_2(V)\neq0$ (paper 51, \S6.4; $v(V)=(2,0,-30)$).
+\end{itemize}
+
+\begin{theorem}\label{thm:weak}
+Given {\rm(S2), (T1), (T2)} and {\rm(V)}:
+{\rm(a)} $Q$ satisfies {\rm(W)} on $X\times X$;
+{\rm(b)} $G$ satisfies {\rm(W)} on $Y=X\times\widehat X$, and $\mathcal B$ satisfies {\rm(W)} (with the Atiyah class of a twisted bundle) and
+{\rm(W$^{\rm cat}$)} in $\mathrm{Perf}(\mathcal G_Y)_\chi$; this is clause (1) of Theorem A of paper 51;
+{\rm(c)} $E=\mathsf F(\mathcal B)$ on $P_0$ satisfies {\rm(W)}, for all of $\HH^2(P_0)$; this is clause (1) of Theorem B. Part {\rm(c)} uses
+{\rm(T1)}, {\rm(T2)} only through {\rm(b)}.
+\end{theorem}
+\begin{proof}
+(a) $V^\vee$ satisfies the hypotheses of Lemma~\ref{lem:W3}(ii). By Lemmas~\ref{lem:W3} and \ref{lem:W2}, $V^\vee\boxtimes\cO_S$ satisfies
+(K$_0$)--(K$_2$) on $A\times S$; with Proposition~\ref{prop:W1} and Lemma~\ref{lem:W2} again, $Q'=F_1\boxtimes(V^\vee\boxtimes\cO_S)$
+satisfies (K$_2$), hence (W) by Lemma~\ref{lem:W0}. Then $Q=Q'\otimes\mathrm{pr}^*M$ satisfies (W) by Lemma~\ref{lem:Wtwist}.
+(b) By (T2) on $X\times X$, $Q$ satisfies (W$^{\rm cat}$); by Lemma~\ref{lem:Wtransport} for $[k]\circ\Phi_0$, so does $G$, and by (T2) on $Y$,
+$G$ satisfies (W). Lemma~\ref{lem:Wtwist} gives (W) for $\mathcal B$, and Lemma~\ref{lem:Wtransport} for $-\otimes\mathcal L^{-1}$ gives
+(W$^{\rm cat}$) for $\mathcal B$.
+(c) For $\mathsf F=\pi_0^*(-)\otimes\cO_{P_0}(1)$ and $\mathsf R=R\pi_{0*}(-\otimes\cO_{P_0}(-1))$ the composite kernel is
+$K_{\mathsf R}\circ K_{\mathsf F}=\Delta_*R\pi_{0*}\cO_{P_0}=\Delta_*\cO_Y$, and the unit is induced by $\cO_Y\xrightarrow{\sim}R\pi_{0*}\cO_{P_0}$, so it
+is an isomorphism of kernels (it is the isomorphism $T\to T\otimes R\pi_{0*}\cO_{P_0}$ of the proof of Proposition~\ref{prop:B}). So
+\eqref{eq:36} holds by Lemma~\ref{lem:W6}, and Lemma~\ref{lem:Wproj} with (W) for $\mathcal B$ from (b) gives (W) for $E$. Neither (T1) nor
+(T2) on $P_0$, nor (W$^{\rm cat}$) for $\mathcal B$, is used in this step.
+\end{proof}
+
+\paragraph{What this rests on.} Proved here, given the inputs: Lemma~\ref{lem:S1} (that is, (S1)), Proposition~\ref{prop:W1},
+Lemmas~\ref{lem:W0}--\ref{lem:Wproj} and Theorem~\ref{thm:weak}. Taken as input:
+\begin{enumerate}
+\item (S2), Huang's Theorem~A, $\ev\circ I_{\rm HKR}=(-)\lrcorner\exp(\at)$ for vector bundles (J.\ Pure Appl.\ Algebra 2021). The identity
+ (S1) on abelian varieties is derived from it (Lemma~\ref{lem:S1}, \texttt{q\_p51\_s1\_from\_s2.py}) and is used for $F_g$, $V^\vee$, $V'$, $Q'$.
+\item (T1), naturality and conjugation invariance of the trace and functoriality of $\HH_*$ for functors given by kernels (Perry,
+ arXiv:2604.00511v2, Remark~2.3, checked in v2); and (T2), comparison of the categorical trace with $\sigma$ under HKR, now used only on
+ $X\times X$ and on $Y$. (T2) rests on Perry's Remark~2.5, which is stated without proof in a 2026 preprint; it is the weakest input of this
+ section.
+\item (V) and the construction of $V$, $F_2$, $\Phi_0$, $\mathcal L$ (paper 51, \S\S6.4--6.5 and 7.2); the existence of $\mathcal H$ and of the family
+ (as in Theorem~\ref{thm:family}).
+\item Standard deformation theory used in Proposition~\ref{prop:W1}: the first-order obstruction of a bundle along $\kappa$ is
+ $\pm\kappa\lrcorner\at$, and $L$ extends along $\kappa$ iff $\kappa\lrcorner c_1(L)=0$.
+\item \emph{Not treated:} the Hodge clauses (2) of Theorems A and B (that the Chern components of $\mathcal B$, resp.\ of $E$, stay of Hodge type
+ along $\mathcal Y\to C$, resp.\ $P\to C$; paper 51, \S\S7.1--7.4 and (39)), and the existence of first-order lifts there. The latter follows for
+ $\mathcal B$ from $\ev_{\mathcal B}(\Phi_*v)=0$ (Proposition~\ref{prop:class}) and the twisted first-order criterion, which we have not written out.
+\end{enumerate}
+Condition (W) is about injectivity on an image, so neither the HKR signs nor the Todd normalisation in (T2) matter for (W): only kernels of
+maps composed with isomorphisms enter. This is not true of the literal properties (K$_j$), which depend on the normalisation of $\mathrm{ch}$; see
+the normalisation remark after Lemma~\ref{lem:S1}. We found no step that fails. Subjective confidence after the third referee report (an AI
+review of an AI write-up, with the same caveat on correlated errors as above): Proposition~\ref{prop:W1} given (S2), $\approx95\%$;
+Theorem~\ref{thm:weak}(a), $\approx92\%$; Theorem~\ref{thm:weak}(b) given all inputs, $\approx88\%$, the remaining risk being (T1)/(T2) for
+Orlov's equivalence; Theorem~\ref{thm:weak}(c) given (b), $\approx92\%$.
+
+\fussy
 \section{Relation to the original argument, and what is not covered}
 
 \begin{enumerate}
@@ -674,13 +1103,46 @@ curved modules is used.
 [math/0407019, Thms 3.6--3.9] has the same shape, but for complexes with $d^2=0$ and linear differentials. Lowen
 [0707.2602, Section 4] treats first order. Block [math/0509284, Section 4.2] treats twisted sheaves without a Moyal product. Baranovsky--Huey
 [2607.12910, Theorem 1] requires a symplectic form.
-\item Theorem~\ref{thm:abstract} is the non-lifting clause of Theorem 1 of paper 51, given (I1)--(I4). Theorem~\ref{thm:family} is the non-lifting assertion (3) of Theorem A of paper 51,
-given (J1)--(J3). It replaces the appeal to ``derived Morita invariance of Hochschild deformation theory''
+\item Theorem~\ref{thm:abstract} is the non-lifting clause of Theorem 1 of paper 51, given (I1)--(I4), with the notion of categorical deformation and of lift
+of Definition~\ref{def:abstract} (or Remark~\ref{rem:tw}) and the identification of Remark~\ref{rem:ident}; whether this matches the notion intended in paper 51
+and by Markman is a question of definitions, not settled here. Theorem~\ref{thm:family} is the non-lifting assertion (3) of Theorem A of paper 51,
+given (J1)--(J3), and Proposition~\ref{prop:B} is the non-lifting clause of Theorem B. Theorem~\ref{thm:family} replaces the appeal to ``derived Morita invariance of Hochschild deformation theory''
 in Section 7.2 there. Proposition~\ref{prop:class} replaces the use of [Markman, Lemma 8.5.1] and of the compatibility of the Hochschild--Kostant--Rosenberg isomorphism with $\Phi$.
-\item \textbf{Taken from elsewhere.} (J1) for the bundle $F_1=F_g$, for general $g$, is Theorem~\ref{thm:abstract} applied to $F_g$. Section 6.3 of paper 51 supplies (I1)--(I4) for $F_g$: the first lift exists by constancy of the $\Gamma$-characters of $\Ext^1$ near $g=1$, the non-vanishing (I2) by openness, (I3) and (I4) as for $F$. In (J2), simplicity and the construction of $F_2$ and $\mathcal B$ are Sections 6.2--6.5 there. The condition
-$\ev_{F_2'}(u')=0$ holds because $\Ext^2(V^\vee,V^\vee)$ is one-dimensional and detected by the trace, and the trace is determined by $\mathrm{rk}$ and $\mathrm{ch}_2$ along $A$, which are the same for $V^\vee$ and $F_1$; and $\ev_{F_1}(u)=0$ by (I1). The first part of (J3) holds for every $N$ in (22) of paper 51, by an exact
-computation in $H^*(Y,\mathbf Q)$ (\texttt{q\_p51\_gaps.py}): the condition is polynomial of degree at most $4$ in $N$; it holds identically for $N_a+N_b$, and for $N_a$ alone some coefficient has no real zero. The existence of $\mathcal Y$ is Section 7.4 there, and $\mathcal H$ exists by Gabber's theorem.
-We have not discussed the weak semiregularity assertion (1) of Theorem A, nor Theorem B.
+\item \textbf{Taken from elsewhere.} (J1) for the bundle $F_1=F_g$, for general $g$, is Theorem~\ref{thm:abstract} applied to $F_g$, and needs
+(I1)--(I4) for $F_g$. Section 6.3 of paper 51 supplies them: the first lift exists by constancy of the $\Gamma$-characters of $\Ext^1$ near $g=1$,
+the non-vanishing (I2) by openness, (I3) and (I4) as for $F$.
+
+\emph{The symmetry group for $F_g$ (settled, 31 December 2026).} The arguments for (I3) and (I4) in Section~\ref{sec:inputs}, and the definition of $p$, need a group acting on $F_g$
+by a linearisation, for the general $g\in\mathrm{PGL}_5$ of Section 6.2 of paper 51. This holds. The group $\Gamma\rtimes S_4$, $\Gamma=(C_2)^4$, acts on the
+\emph{source} $X=E^4$ (elliptic involutions and permutations of the factors), not on the five sections. The map $f$ is the composite of
+$q^4:X\to(\mathbf P^1)^4$, with $q:E\to\mathbf P^1$ the quotient by $-1$, and the multiplication map $(\mathbf P^1)^4\to\mathrm{Sym}^4\mathbf P^1=\mathbf P^4$
+(paper 51, display before (2)); both are invariant, so $f\circ\gamma=f$ for every $\gamma$, hence $(g\circ f)\circ\gamma=g\circ f$ for every $g$. Thus
+$(g\circ f)^*H$ carries the canonical linearisation $\gamma^*(g\circ f)^*H=((g\circ f)\circ\gamma)^*H=(g\circ f)^*H$, and $L^{-5}$ carries a fixed one ($L=L_E^{\boxtimes4}$ with $L_E=\cO(0)$
+symmetric). So $F_g$ is $\Gamma\rtimes S_4$-linearised for every $g$, by linearisations that vary algebraically with $g$; this is what Section 6.3 of paper 51
+asserts, and our earlier worry (that $g$ must commute with an action on the sections) misread it. Consequently (I3) and (I4) hold for $F_g$ exactly as for $F$,
+and the $\Gamma$-isotypic dimensions of $\Ext^i(F_g,F_g)$ are constant near $g=\id$ (paper 51, Section 6.3), so (I2) for the $\Gamma$-invariant projection follows by
+openness. The functional $\Psi$ is a certificate at $g=\id$; at other $g$ non-vanishing is by openness. (In the project's model the full obstruction was computed only
+at a diagonal $g$, which is consistent with, but not needed for, this argument.)
+
+\emph{The condition $\ev_{F_2'}(u')=0$ in (J2).} Write $X=A\times S$ with $A=E_1\times E_2$, $S=E_3\times E_4$. In paper 51, $F_2'=F_2^\vee=V^\vee\boxtimes M$ with $V$ the
+rank-two companion bundle on $A$ of Section 6.4 there and $M$ a power of a line bundle $L_S$ on $S$. The class $u'=c(-B_0,0,-\pi)$ is pulled back from a class $u'_A$ on $A$,
+since $B_0$ and $\pi$ live on $A$. By the K\"unneth argument in the proof of Theorem~\ref{thm:product}, $\ev_{F_2'}(u')=\ev_{V^\vee}(u'_A)\boxtimes\id_M$, so the twist by
+$M$ plays no role. Now $\Ext^2(V^\vee,V^\vee)\cong\Ext^2(V,V)$ is one-dimensional (computed for an explicit $V$; Section 6.4 there), and the trace to $H^2(\cO_A)$ is an isomorphism,
+as it is split by $\id$. By Section~1, $\mathrm{tr}\,\ev_G(B,0,\pi)=-\mathrm{rk}(G)\,B\pm\pi\lrcorner\mathrm{ch}_2(G)$ with a universal sign, since
+$\frac12\pi^{ij}\mathrm{tr}(A_iA_j)$ is a universal multiple of $\pi\lrcorner\mathrm{ch}_2$. As $\ev$ is linear,
+$\mathrm{tr}\,\ev_{V^\vee}(u'_A)=-\bigl(-2B_0\pm\pi\lrcorner\mathrm{ch}_2(V^\vee)\bigr)$. For $F_1$ (which has $c_1=0$ and $\mathrm{ch}_2(F_1)=-15\theta^2$, $\theta=\sum_i\theta_i$), $\pi=D_1\wedge D_2$ kills $\theta_i\theta_j$ unless $\{i,j\}=\{1,2\}$, so
+$\pi\lrcorner\mathrm{ch}_2(F_1)$ only involves the term $-15\cdot2\,\theta_1\theta_2=-30[\mathrm{pt}_A]$, pulled back from $A$; and $\mathrm{tr}\,\ev_{F_1}(u)=-2B_0\pm\pi\lrcorner\mathrm{ch}_2(F_1)$ vanishes since $\ev_{F_1}(u)=0$ by (I1).
+Both bundles have rank $2$, and $\mathrm{ch}_2(V^\vee)=\mathrm{ch}_2(V)=-30[\mathrm{pt}_A]$ (as $c_1(V)=0$, $v(V)=(2,0,-30)$) is that same class. Hence $\mathrm{tr}\,\ev_{V^\vee}(u'_A)=0$, so $\ev_{V^\vee}(u'_A)=0$ and $\ev_{F_2'}(u')=0$.
+Simplicity and the construction of $F_2$ and $\mathcal B$ are Sections 6.2--6.5 of paper 51.
+
+\emph{(J3) and the rest.} The first part of (J3) holds for every $N$ in (22) of paper 51, by an exact
+computation in $H^*(Y,\mathbf Q)$ (\texttt{q\_p51\_gaps.py}, Part~3): the condition is polynomial of degree at most $4$ in $N$; it holds identically for $N_a+N_b$, and for $N_a$ alone the coefficient
+$-24300000-108000N^4$ has no real zero. It rests on the cohomological transform of \texttt{q\_p51\_sec67\_orlov.py}, which is taken as given. The existence of $\mathcal Y$ is Section 7.4 there, the
+stability used for $F_g$ is Section 6.2, and $\mathcal H$ exists by Gabber's theorem; these are cited, not reproved.
+\item \textbf{Not treated.} The Hodge clauses (2) of Theorems A and B (that the Chern components of $\mathcal B$, resp.\ $\mathrm{ch}(E_t)$, stay of
+Hodge type along $\mathcal Y\to C$, resp.\ $P\to C$), and the existence of the first-order lifts there, are not proved in this note. The weak
+semiregularity assertions (1) are treated in Section~\ref{sec:weak} (31 December 2026), conditionally on (S2), (T1), (T2), (V) and the constructions of paper 51, \S\S6.4--7.5, listed
+there ((S1) is proved there from (S2), and (T2) rests on Perry's Remark~2.5, stated without proof); the non-lifting clauses are conditional on the inputs above.
 \end{enumerate}
 
 \end{document}

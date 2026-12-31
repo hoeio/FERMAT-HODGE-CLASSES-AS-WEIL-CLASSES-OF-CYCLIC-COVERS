@@ -10,7 +10,9 @@ the order-t structure on Homs must be the cup products of the cocycles theta_j =
    arity 1: w nabla_1 g + 1/2 pi^{ij} ( (-1)^|g| (nabla_i g) A_j - A_i nabla_j g )
    arity 0: -w A_1 + 1/2 pi^{ij} A_i A_j.
 Part 2. HH^1 of X x X -> HH^1 of X x X^: v = u - u' has no wedge^2 T component, and xi lies in span(N_a, N_b).
-Part 3. In that span, the xi killing ch(B) form exactly one line, that of the N of paper 51 (32), for every N in (22)."""
+Part 3. In that span, the xi killing ch(B) form exactly one line, that of the N of paper 51 (32), for every N in (22).
+Part 4. Linear algebra of the section "The weak condition": Cayley-Hamilton in rank two, injectivity of Xi^1 for ch(F), ch(V),
+Lefschetz, the kappa-part of ker Xi_F is symmetric, and the kernels for O_S."""
 import io, contextlib
 from fractions import Fraction as Fr
 from itertools import product
@@ -105,8 +107,10 @@ for e1, e2, cB in product((1, -1), (1, -1), (15, -15, 7)):
     # antisymmetric in 1 <-> 2, i.e. xi in span(N_a, N_b)
     val = lambda p, q: xi[(p, q)] if (p, q) in xi else -xi[(q, p)]
     assert val(('Ta', 1), ('OX^', 2)) == -val(('Ta', 2), ('OX^', 1)) and val(('Oa', 1), ('TX^', 2)) == -val(('Oa', 2), ('TX^', 1))
+    # the N_a-coefficient of xi is +-1 (from pi = D_1 ^ D_2), so xi != 0 whatever the signs
+    assert abs(val(('Ta', 1), ('OX^', 2))) == 1
 assert any(T(a) and T(b) for a, b in image(Fr(15), Fr(1), 1, 1, 1))
-print("Part 2: u - u has no wedge^2 T part on X x X^, xi in span(N_a, N_b), for all signs: PASS (u + u fails)")
+print("Part 2: u - u has no wedge^2 T part on X x X^, xi in span(N_a, N_b) with N_a-coefficient +-1, for all signs: PASS (u + u fails)")
 
 # ---------- Part 3 ----------
 with contextlib.redirect_stdout(io.StringIO()):
@@ -138,4 +142,33 @@ assert all(c[5] == c[6] == 0 for c in polys.values())      # degree <= 4, as cla
 pos = [c for c in polys.values() if c[0] and c[1] == c[3] == 0 and c[0]*c[4] > 0 and c[0]*c[2] >= 0]
 assert pos                                                  # a coefficient of P_{N_a} without real zeros
 print("Part 3: for every N, (x N_a + y N_b) kills ch(B) iff x = y; a coefficient of P_{N_a} is", " + ".join("%s N^%d" % (c, i) for i, c in enumerate(pos[0]) if c), ": PASS")
+# ---------- Part 4: linear algebra used in Section "The weak condition" ----------
+# Model of q_weak_rank.py: HH^2 = wedge^2 T (+) T(x)Obar (+) wedge^2 Obar acting by contraction / wedge on ch.
+import sympy as sp
+import q_weak_rank as W
+a_, b_, c_ = sp.symbols('a b c')                      # commuting entries (even forms)
+Mt = sp.Matrix([[a_, b_], [c_, -a_]])                 # traceless 2x2
+assert sp.simplify(Mt*Mt - (Mt*Mt).trace()/2*sp.eye(2)) == sp.zeros(2, 2)   # Cayley-Hamilton, rank two
+def xi1(ch, g):                                       # HH^1 = H^0(T) (+) H^1(O)
+    return [W.contract_dz(ch, i) for i in range(g)] + [W.wedge_dzbar(ch, j) for j in range(g)]
+def rank_forms(fs):
+    keys = sorted(set().union(*[set(f) for f in fs])) if any(fs) else []
+    return sp.Matrix([[f.get(k, 0) for k in keys] for f in fs]).rank() if keys else 0
+def theta(g): return W.oneone([[1 if i == j else 0 for j in range(g)] for i in range(g)], g)
+chF = W.ch_from_coeffs([2, 0, -30, 0, 450], theta(4), 4)     # e^{s theta} + e^{-s theta}, s^2 = -15
+chV = W.ch_from_coeffs([2, 0, -30], theta(2), 2)              # v(V) = (2,0,-30): ch_2 = -15 theta_A^2
+chO = {((), ()): Fr(1)}
+assert rank_forms(xi1(chF, 4)) == 8 and rank_forms(xi1(chV, 2)) == 4      # K_1 for F and V: Xi^1 injective
+assert rank_forms(xi1(chO, 2)) == 2                                         # O_S: ker Xi^1 = H^0(T)
+ims, lab = W.hh2_images(chF, 4)
+t13 = lambda f: {k: v for k, v in f.items() if len(k[0]) == 1 and len(k[1]) == 3}
+assert all(not t13(f) for f, l in zip(ims, lab) if not l.startswith("T1"))   # (1,3)-part sees only kappa
+lef = [W.wedge(theta(4), {((), (i, j)): Fr(1)}) for i in range(4) for j in range(i+1, 4)]
+assert rank_forms(lef) == 6                                                 # theta ^ : H^{0,2} -> H^{1,3} injective
+K = W.kernel(chF, 4)
+T1 = [[v[6 + 4*i + j] for i in range(4) for j in range(4)] for v in K]
+assert len(K) == 16 and sp.Matrix(T1).rank() == 10
+assert all(r[4*i + j] == r[4*j + i] for r in T1 for i in range(4) for j in range(4))   # kappa-part symmetric
+assert W.matrix_of(chO, 2)[0].rank() == 1                                   # O_S: ker Xi^2 = all but H^2(O)
+print("Part 4: Cayley-Hamilton (rank 2), Xi^1 injective for ch(F), ch(V), Lefschetz H^{0,2}->H^{1,3}, kappa-part of ker Xi_F symmetric (16 = 10 + 6), O_S kernels: PASS")
 print("ALL ASSERTIONS PASS")

@@ -1,0 +1,1 @@
+S1-from-S2 contraction identities: PASS (n=4, q=0..2)

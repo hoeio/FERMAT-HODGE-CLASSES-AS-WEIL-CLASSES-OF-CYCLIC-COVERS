@@ -20,6 +20,19 @@ These are subjective. All checks were made by AI instances of one project, so th
 **The three conceptual points (28 Dec 2026).** §5(3), §6.6 and §7.2 were open until 25 December. A proof of each is now written out in
 `p51_comparison_note.tex` (see the last section of this file). One AI instance wrote it and a second one refereed it; no human has checked it.
 
+**Update 30 Dec 2026.** A second AI referee (`p51_referee2.md`) found no error that breaks a proof; all its
+required changes are in the note, which now also proves the non-lifting clause of Theorem B (Prop. `prop:B`, via
+`R pi_*(- (x) O(-1))` on the Brauer-Severi scheme). Its estimates after the fixes: Theorem main ~95%, abstract
+part ~92%, Theorems product/family ~90%, Prop. B ~95% given Theorem family. The symmetry question (does the group behind p act on F_g for the
+dense g of paper 51 §6.2?) was **settled positively on 31 Dec**: Γ⋊S_4 acts on the source E^4 and f = (Sym-product)∘q^4 is
+invariant, so g∘f is invariant for every g and F_g is linearised (note, item 4).
+**Update 31 Dec 2026.** The note (21 pp.) now has a section on the weak condition: clause (1) of Theorems A and B is
+proved given Huang's Theorem A (published), Perry 2604.00511 Remarks 2.3/2.5 (preprint; 2.5 has no proof there; needed only for
+Theorem A's transport through Orlov's equivalence) and paper 51's constructions §§6.4-7.5. (S1) is now derived from Huang
+(`o_scripts/q_p51_s1_from_s2.py`); Theorem B(1) follows from A(1) by a Leray-Hirsch lemma without Perry. Third AI referee:
+no wrong step; its fixes applied. Estimates: W1 ~95%, weak (a) ~92%, (b) ~88%, (c) ~92% given (b). Still not treated: the
+Hodge clauses (2) and the existence of the first-order lifts in A and B. No human check.
+
 **What is open.**
 1. A human check of the note.
 2. The inputs of the note that were reviewed only by AI: §6.3 for general g, stability (§6.2), the existence of the family (§7.4).
@@ -500,7 +513,7 @@ Both are expected to be true. Neither is proved in the paper or in this file, an
 
 ## The four gaps of the note: repaired (28 Dec 2026)
 
-`p51_comparison_note.tex` is the new version (13 pages when compiled); the old text is in the git history.
+`p51_comparison_note.tex` and `.pdf` (13 pages) are the new version; the old text is in the git history.
 
 | gap (24 Dec) | repair |
 |---|---|

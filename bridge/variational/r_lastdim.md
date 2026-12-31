@@ -189,6 +189,34 @@ one. I know of no logarithmic semiregularity theorem of the needed form. The ref
 specific to hypersurfaces, that the "combinatorial limit" is unjustified, and that openness of injectivity
 of `sigma` needs an argument when `h^1` jumps. A research programme, not a step.
 
+## 3b. Feasibility of computing `d` at the anchor (30 December 2026)
+
+**Prop. 3b (unobstructed objects gain nothing).** If `E` is unobstructed on its own fibre (`f = h^0`), then
+`d = k`, so `d = 0` iff all relative curvilinear obstructions vanish, i.e. iff `E` itself deforms along every
+arc of `S`. *Proof:* substitute `f = h^0` in `d = k - (h^0 - f)`. []
+
+So the defect criterion is weaker than semiregularity only for objects that are already obstructed on the
+fixed abelian variety (singular points of their own moduli): the transverse obstruction must be absorbed by
+fibre obstructions.
+
+**Applied to the computable objects on record.**
+- *Paper 51's bundle `F` on `E^4`:* `Ext^1 = 87` is spanned by tangents of an honest smooth family
+  (`q_paper51.md`, item (c), checked independently), so `f = h^0 = 87`, and its second-order obstruction
+  along `u` is non-zero (a curvilinear obstruction). Hence `d >= 1` for it: it fails the criterion, as it
+  must if paper 51 is right.
+- *Markman's section-12 secant objects (fourfolds, `K = Q(sqrt -d)`):* they fail first-order lifting
+  (rStation 37 Cor. G', confirmed in `q_weak_criterion.md`), so `k >= 1`; `d = 0` would need them to be
+  obstructed on the fixed fourfold by at least as much. Their fibre obstructedness is not known. Not our
+  fields and the fourfold case is known by Markman's other methods, so this would be a consistency test only.
+- *Our anchor `s_0` (papers 201/206):* the only cycles with a Weil component come through branched covers of
+  Fermat surfaces with unknown singularities (`q_explicit_Z.md`, `SYNTHESIS.md` last section);
+  semi-homogeneous bundles and everything from curves and divisors are Lefschetz (`anchor_reduction.md`). No
+  object with a Weil component has computable `(h^0, f, k)`.
+
+**Verdict.** `d` is not computable at the anchor with anything on record. The study ends here, negatively,
+with one structural gain (Prop. 3b): any future candidate should be an object that is *obstructed* on the
+fixed eightfold; an unobstructed candidate is equivalent to the old semiregularity question.
+
 ## 4. What is excluded
 
 - **Curve-generated cycles.** Cycles built from curves `C -> A_t^k`, divisors, homomorphisms, Pontryagin and
