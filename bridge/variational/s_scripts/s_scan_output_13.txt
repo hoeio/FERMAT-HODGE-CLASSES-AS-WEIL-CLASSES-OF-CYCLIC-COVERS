@@ -1,0 +1,4 @@
+D=13 principal q=(13+3s)/2         done; lattices so far 711, 16s
+D=13 Psi=x1y1/s+x2y2 q=(13+3s)/2   done; lattices so far 1422, 32s
+D=13 lattices 1422; min X 1/39; twisted classes with chi<=6: 0; undecided: 0
+D=13 exit 0

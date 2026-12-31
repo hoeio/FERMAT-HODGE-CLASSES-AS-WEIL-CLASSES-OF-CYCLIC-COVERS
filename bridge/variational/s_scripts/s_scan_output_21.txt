@@ -1,0 +1,6 @@
+D=21 principal q=3                 done; lattices so far 711, 16s
+D=21 Psi=x1y1/s+x2y2 q=3           done; lattices so far 1422, 31s
+D=21 principal q=eps               done; lattices so far 2133, 57s
+D=21 Psi=x1y1/s+x2y2 q=eps         done; lattices so far 2844, 70s
+D=21 lattices 2844; min X 1/147; twisted classes with chi<=6: 0; undecided: 0
+D=21 exit 0

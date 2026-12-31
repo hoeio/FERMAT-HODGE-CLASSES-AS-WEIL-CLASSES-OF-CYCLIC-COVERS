@@ -1,0 +1,42 @@
+=== s_check_core.py
+D=21: X = I Nm q = 1; invariance, chi formula, kappa form: PASS
+D=33: X = I Nm q = 1; invariance, chi formula, kappa form: PASS
+D=13: X = I Nm q = 13; invariance, chi formula, kappa form: PASS
+ALL PASS
+=== s_lll_test.py
+lattice_points LLL test PASS
+=== s_gamma_test.py
+gamma_exists controls PASS: 40 positive, 40 negative
+=== s_split_control.py
+X = 1 found: [('rank1', (Fraction(0, 1), Fraction(0, 1)), Fraction(0, 1), Fraction(4, 1))] info: {'X': Fraction(1, 1), 'rank0_candidates': 12, 'rank1_candidates': 1, 'undecided': [('rank0', (Fraction(-1, 2), Fraction(1, 2)), Fraction(0, 1), 4, 'degenerate Theta_m'), ('rank0', (Fraction(-1, 2), Fraction(1, 2)), Fraction(1, 2), 5, 'degenerate Theta_m'), ('rank0', (Fraction(-1, 2), Fraction(1, 2)), Fraction(-1, 2), 5, 'degenerate Theta_m'), ('rank0', (Fraction(-1, 2), Fraction(-1, 2)), Fraction(0, 1), 4, 'degenerate Theta_m'), ('rank0', (Fraction(-1, 2), Fraction(-1, 2)), Fraction(1, 2), 5, 'degenerate Theta_m'), ('rank0', (Fraction(-1, 2), Fraction(-1, 2)), Fraction(-1, 2), 5, 'degenerate Theta_m'), ('rank0', (Fraction(1, 2), Fraction(1, 2)), Fraction(0, 1), 4, 'degenerate Theta_m'), ('rank0', (Fraction(1, 2), Fraction(1, 2)), Fraction(1, 2), 5, 'degenerate Theta_m'), ('rank0', (Fraction(1, 2), Fraction(1, 2)), Fraction(-1, 2), 5, 'degenerate Theta_m'), ('rank0', (Fraction(1, 2), Fraction(-1, 2)), Fraction(0, 1), 4, 'degenerate Theta_m'), ('rank0', (Fraction(1, 2), Fraction(-1, 2)), Fraction(1, 2), 5, 'degenerate Theta_m'), ('rank0', (Fraction(1, 2), Fraction(-1, 2)), Fraction(-1, 2), 5, 'degenerate Theta_m')]}
+vv rank1: [(Fraction(1, 2), (Fraction(0, 1), Fraction(0, 1)), Fraction(5, 1)), (Fraction(0, 1), (Fraction(0, 1), Fraction(0, 1)), Fraction(4, 1)), (Fraction(-1, 2), (Fraction(0, 1), Fraction(0, 1)), Fraction(5, 1))]
+=== s_vv_test.py
+6 search rank1: 0  vv rank1: 0  vv rank2: 0  minchi None
+24 search rank1: 0  vv rank1: 0  vv rank2: 0  minchi 20
+40 search rank1: 0  vv rank1: 1  vv rank2: 0  minchi 20
+=== s_d5.py
+q = (Fraction(1, 1), Fraction(0, 1)) X = 1 found: [(8, 'rank0'), (Fraction(8, 1), 'rank1'), (12, 'rank0')] info: {'X': Fraction(1, 1), 'rank0_candidates': 14, 'rank1_candidates': 1} undecided: 0
+q = (Fraction(3, 2), Fraction(1, 2)) X = 1 found: [(8, 'rank0'), (Fraction(8, 1), 'rank1'), (12, 'rank0')] info: {'X': Fraction(1, 1), 'rank0_candidates': 14, 'rank1_candidates': 1} undecided: 0
+=== s_found_detail.py
+D=5 rank0 chi=8 m=(Fraction(-1, 1), Fraction(0, 1)) b=0 untwisted=True
+D=5 rank0 chi=8 m=(Fraction(1, 1), Fraction(0, 1)) b=0 untwisted=True
+D=5 rank1 chi=8 m=(Fraction(0, 1), Fraction(0, 1)) b=-1 untwisted=True
+D=21 rank0 chi=20 m=(Fraction(-1, 1), Fraction(0, 1)) b=0 untwisted=True
+D=21 rank0 chi=20 m=(Fraction(-5, 2), Fraction(-1, 2)) b=0 untwisted=True
+D=21 rank0 chi=20 m=(Fraction(5, 2), Fraction(1, 2)) b=0 untwisted=True
+D=21 rank0 chi=20 m=(Fraction(1, 1), Fraction(0, 1)) b=0 untwisted=True
+D=33 rank0 chi=24 m=(Fraction(-6, 1), Fraction(-1, 1)) b=0 untwisted=True
+D=33 rank0 chi=24 m=(Fraction(6, 1), Fraction(1, 1)) b=0 untwisted=True
+=== s_run_principal.py 21 6
+D=21 principal        q=3       X=9      found(chi<=6)=[] info={'X': Fraction(9, 1), 'rank0_candidates': 0, 'undecided': []}
+D=21 Psi=x1y1/s+x2y2  q=3       X=189    found(chi<=6)=[] info={'X': Fraction(189, 1), 'rank0_candidates': 0, 'undecided': []}
+D=21 principal        q=eps     X=1      found(chi<=6)=[] info={'X': Fraction(1, 1), 'rank0_candidates': 0, 'rank1_candidates': 0, 'undecided': []}
+D=21 Psi=x1y1/s+x2y2  q=eps     X=21     found(chi<=6)=[] info={'X': Fraction(21, 1), 'rank0_candidates': 0, 'undecided': []}
+=== s_run_principal.py 33 6
+D=33 principal        q=3       X=9      found(chi<=6)=[] info={'X': Fraction(9, 1), 'rank0_candidates': 0, 'undecided': []}
+D=33 Psi=x1y1/s+x2y2  q=3       X=297    found(chi<=6)=[] info={'X': Fraction(297, 1), 'rank0_candidates': 0, 'undecided': []}
+D=33 principal        q=eps     X=1      found(chi<=6)=[] info={'X': Fraction(1, 1), 'rank0_candidates': 0, 'rank1_candidates': 0, 'undecided': []}
+D=33 Psi=x1y1/s+x2y2  q=eps     X=33     found(chi<=6)=[] info={'X': Fraction(33, 1), 'rank0_candidates': 0, 'undecided': []}
+=== s_run_principal.py 13 6
+D=13 principal        q=(13+3s)/2 X=13     found(chi<=6)=[] info={'X': Fraction(13, 1), 'rank0_candidates': 0, 'undecided': []}
+D=13 Psi=x1y1/s+x2y2  q=(13+3s)/2 X=169    found(chi<=6)=[] info={'X': Fraction(169, 1), 'rank0_candidates': 0, 'undecided': []}
