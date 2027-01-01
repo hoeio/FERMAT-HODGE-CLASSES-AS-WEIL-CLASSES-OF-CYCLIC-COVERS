@@ -6,6 +6,13 @@ By Huybrechts–Stellari Prop. 1.2, this covers the Mukai vectors of all twisted
 
 The untwisted window, γ = 0, is `p_window_proof.md`. **Caution:** rStation 127 (13 Nov 2026) already proves the untwisted bounds for every lattice. Our untwisted result overlaps with it, so no priority claim.
 
+**Correction (1 Jan 2027, later the same day; see `t_rank0.md`).** The search below fixes q to the values used in
+`p_scan.py`. It does not range over the square class of q. For q = 3/4 on the principal lattice, the rank-0 class
+v = Θ − Θ³/8 ∈ B is twisted-integral with χ = 6, for every field tested (D = 5, 13, 21, 33). For D = 21 this value
+of q lies in 3F^{×2}, the case treated here. The B-field is γ = Θ/2, which is algebraic. The class lies in Q[Θ], so
+r(v) = 12 < χ + 14, and it cannot satisfy Markman's weak criterion. The statements below hold only for the q
+actually searched.
+
 ## Result (computational, not a proof for all lattices)
 
 The fields are D = 21, 33, 13, with the same q and polarisations as `p_scan.py`. The lattices are:
@@ -51,7 +58,7 @@ Lattice points are enumerated after LLL reduction in the box metric. `s_lll_test
 
 ## What this does and does not settle
 
-- It settles: on the same lattice families on which `p_scan.py` tested the untwisted theorem, Brauer twists open no χ ≤ 6 room for these three fields.
+- It settles: on the same lattice families on which `p_scan.py` tested the untwisted theorem, and for the q values used there, Brauer twists open no χ ≤ 6 room. For other q in the same square class this is false (see the correction above).
 - It does not settle:
   - **all lattices.** A uniform proof would need a lattice-free argument. For rank 1 with X = 1 there is one by hand: n₁′ = X + Y + I(Nm m)² is an integer in [1, 1.5625], so m = 0.
   - **other fields.** In particular, small-Nm q cases where 4a²X ≤ 6 allows a ≥ 2. Forum post 67 reports an r = 3, χ = 4 candidate of this kind for Q(√5). It passes the necessary conditions, but exact searches in a bounded range found no actual class on the one lattice treated there.

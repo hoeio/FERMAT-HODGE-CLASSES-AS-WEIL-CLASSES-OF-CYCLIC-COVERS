@@ -1,0 +1,1 @@
+D=5: 76 cases with <= 600 gamma cosets; 276 solution cosets (179 twisted) checked; L1, L2, L3 hold on all

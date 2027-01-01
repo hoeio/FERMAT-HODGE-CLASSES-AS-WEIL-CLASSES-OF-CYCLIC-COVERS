@@ -1,0 +1,132 @@
+=== t_quarter.py
+D=21 theta=(Fraction(1, 4), Fraction(0, 1)) q=(Fraction(1, 4), Fraction(0, 1)) b=0 chi=2 twisted-integral=False (cosets 2)
+D=21 theta=(Fraction(1, 4), Fraction(0, 1)) q=(Fraction(1, 4), Fraction(0, 1)) b=1/2 chi=3 twisted-integral=False (cosets 0)
+D=21 theta=(Fraction(1, 4), Fraction(0, 1)) q=(Fraction(1, 4), Fraction(0, 1)) b=1 chi=6 twisted-integral=False (cosets 0)
+D=21 theta=(Fraction(3, 4), Fraction(0, 1)) q=(Fraction(3, 4), Fraction(0, 1)) b=0 chi=6 twisted-integral=True (cosets 2)
+D=21 theta=(Fraction(3, 4), Fraction(0, 1)) q=(Fraction(3, 4), Fraction(0, 1)) b=1/2 chi=7 twisted-integral=False (cosets 0)
+D=21 theta=(Fraction(3, 4), Fraction(0, 1)) q=(Fraction(3, 4), Fraction(0, 1)) b=1 chi=10 twisted-integral=False (cosets 0)
+D=21 theta=(Fraction(1, 2), Fraction(0, 1)) q=(Fraction(1, 2), Fraction(0, 1)) b=0 chi=4 twisted-integral=False (cosets 2)
+D=21 theta=(Fraction(1, 2), Fraction(0, 1)) q=(Fraction(1, 2), Fraction(0, 1)) b=1/2 chi=5 twisted-integral=False (cosets 0)
+D=21 theta=(Fraction(1, 2), Fraction(0, 1)) q=(Fraction(1, 2), Fraction(0, 1)) b=1 chi=8 twisted-integral=False (cosets 0)
+D=21 theta=(Fraction(5, 4), Fraction(0, 1)) q=(Fraction(5, 4), Fraction(0, 1)) b=0 chi=10 twisted-integral=False (cosets 2)
+D=21 theta=(Fraction(5, 4), Fraction(0, 1)) q=(Fraction(5, 4), Fraction(0, 1)) b=1/2 chi=11 twisted-integral=False (cosets 0)
+D=21 theta=(Fraction(5, 4), Fraction(0, 1)) q=(Fraction(5, 4), Fraction(0, 1)) b=1 chi=14 twisted-integral=False (cosets 0)
+D=21 theta=(Fraction(1, 8), Fraction(0, 1)) q=(Fraction(1, 8), Fraction(0, 1)) b=0 chi=1 twisted-integral=False (cosets 2)
+D=21 theta=(Fraction(1, 8), Fraction(0, 1)) q=(Fraction(1, 8), Fraction(0, 1)) b=1/2 chi=2 twisted-integral=False (cosets 0)
+D=21 theta=(Fraction(1, 8), Fraction(0, 1)) q=(Fraction(1, 8), Fraction(0, 1)) b=1 chi=5 twisted-integral=False (cosets 0)
+D=21 theta=(Fraction(1, 3), Fraction(0, 1)) q=(Fraction(1, 3), Fraction(0, 1)) b=0 chi=8/3 twisted-integral=False (cosets 2)
+D=21 theta=(Fraction(1, 3), Fraction(0, 1)) q=(Fraction(1, 3), Fraction(0, 1)) b=1/2 chi=11/3 twisted-integral=False (cosets 0)
+D=21 theta=(Fraction(1, 3), Fraction(0, 1)) q=(Fraction(1, 3), Fraction(0, 1)) b=1 chi=20/3 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(1, 4), Fraction(0, 1)) q=(Fraction(1, 4), Fraction(0, 1)) b=0 chi=2 twisted-integral=False (cosets 2)
+D=5 theta=(Fraction(1, 4), Fraction(0, 1)) q=(Fraction(1, 4), Fraction(0, 1)) b=1/2 chi=3 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(1, 4), Fraction(0, 1)) q=(Fraction(1, 4), Fraction(0, 1)) b=1 chi=6 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(3, 4), Fraction(0, 1)) q=(Fraction(3, 4), Fraction(0, 1)) b=0 chi=6 twisted-integral=True (cosets 2)
+D=5 theta=(Fraction(3, 4), Fraction(0, 1)) q=(Fraction(3, 4), Fraction(0, 1)) b=1/2 chi=7 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(3, 4), Fraction(0, 1)) q=(Fraction(3, 4), Fraction(0, 1)) b=1 chi=10 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(1, 2), Fraction(0, 1)) q=(Fraction(1, 2), Fraction(0, 1)) b=0 chi=4 twisted-integral=False (cosets 2)
+D=5 theta=(Fraction(1, 2), Fraction(0, 1)) q=(Fraction(1, 2), Fraction(0, 1)) b=1/2 chi=5 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(1, 2), Fraction(0, 1)) q=(Fraction(1, 2), Fraction(0, 1)) b=1 chi=8 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(5, 4), Fraction(0, 1)) q=(Fraction(5, 4), Fraction(0, 1)) b=0 chi=10 twisted-integral=False (cosets 2)
+D=5 theta=(Fraction(5, 4), Fraction(0, 1)) q=(Fraction(5, 4), Fraction(0, 1)) b=1/2 chi=11 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(5, 4), Fraction(0, 1)) q=(Fraction(5, 4), Fraction(0, 1)) b=1 chi=14 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(5, 4), Fraction(1, 2)) q=(Fraction(5, 4), Fraction(-1, 2)) b=0 chi=10 twisted-integral=True (cosets 2)
+D=5 theta=(Fraction(5, 4), Fraction(1, 2)) q=(Fraction(5, 4), Fraction(-1, 2)) b=1/2 chi=11 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(5, 4), Fraction(1, 2)) q=(Fraction(5, 4), Fraction(-1, 2)) b=1 chi=14 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(1, 8), Fraction(0, 1)) q=(Fraction(1, 8), Fraction(0, 1)) b=0 chi=1 twisted-integral=False (cosets 2)
+D=5 theta=(Fraction(1, 8), Fraction(0, 1)) q=(Fraction(1, 8), Fraction(0, 1)) b=1/2 chi=2 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(1, 8), Fraction(0, 1)) q=(Fraction(1, 8), Fraction(0, 1)) b=1 chi=5 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(1, 3), Fraction(0, 1)) q=(Fraction(1, 3), Fraction(0, 1)) b=0 chi=8/3 twisted-integral=False (cosets 2)
+D=5 theta=(Fraction(1, 3), Fraction(0, 1)) q=(Fraction(1, 3), Fraction(0, 1)) b=1/2 chi=11/3 twisted-integral=False (cosets 0)
+D=5 theta=(Fraction(1, 3), Fraction(0, 1)) q=(Fraction(1, 3), Fraction(0, 1)) b=1 chi=20/3 twisted-integral=False (cosets 0)
+D=13 theta=(Fraction(1, 4), Fraction(0, 1)) q=(Fraction(1, 4), Fraction(0, 1)) b=0 chi=2 twisted-integral=False (cosets 2)
+D=13 theta=(Fraction(1, 4), Fraction(0, 1)) q=(Fraction(1, 4), Fraction(0, 1)) b=1/2 chi=3 twisted-integral=False (cosets 0)
+D=13 theta=(Fraction(1, 4), Fraction(0, 1)) q=(Fraction(1, 4), Fraction(0, 1)) b=1 chi=6 twisted-integral=False (cosets 0)
+D=13 theta=(Fraction(3, 4), Fraction(0, 1)) q=(Fraction(3, 4), Fraction(0, 1)) b=0 chi=6 twisted-integral=True (cosets 2)
+D=13 theta=(Fraction(3, 4), Fraction(0, 1)) q=(Fraction(3, 4), Fraction(0, 1)) b=1/2 chi=7 twisted-integral=False (cosets 0)
+D=13 theta=(Fraction(3, 4), Fraction(0, 1)) q=(Fraction(3, 4), Fraction(0, 1)) b=1 chi=10 twisted-integral=False (cosets 0)
+D=13 theta=(Fraction(1, 2), Fraction(0, 1)) q=(Fraction(1, 2), Fraction(0, 1)) b=0 chi=4 twisted-integral=False (cosets 2)
+D=13 theta=(Fraction(1, 2), Fraction(0, 1)) q=(Fraction(1, 2), Fraction(0, 1)) b=1/2 chi=5 twisted-integral=False (cosets 0)
+D=13 theta=(Fraction(1, 2), Fraction(0, 1)) q=(Fraction(1, 2), Fraction(0, 1)) b=1 chi=8 twisted-integral=False (cosets 0)
+D=13 theta=(Fraction(5, 4), Fraction(0, 1)) q=(Fraction(5, 4), Fraction(0, 1)) b=0 chi=10 twisted-integral=False (cosets 2)
+D=13 theta=(Fraction(5, 4), Fraction(0, 1)) q=(Fraction(5, 4), Fraction(0, 1)) b=1/2 chi=11 twisted-integral=False (cosets 0)
+D=13 theta=(Fraction(5, 4), Fraction(0, 1)) q=(Fraction(5, 4), Fraction(0, 1)) b=1 chi=14 twisted-integral=False (cosets 0)
+D=13 theta=(Fraction(1, 8), Fraction(0, 1)) q=(Fraction(1, 8), Fraction(0, 1)) b=0 chi=1 twisted-integral=False (cosets 2)
+D=13 theta=(Fraction(1, 8), Fraction(0, 1)) q=(Fraction(1, 8), Fraction(0, 1)) b=1/2 chi=2 twisted-integral=False (cosets 0)
+D=13 theta=(Fraction(1, 8), Fraction(0, 1)) q=(Fraction(1, 8), Fraction(0, 1)) b=1 chi=5 twisted-integral=False (cosets 0)
+D=13 theta=(Fraction(1, 3), Fraction(0, 1)) q=(Fraction(1, 3), Fraction(0, 1)) b=0 chi=8/3 twisted-integral=False (cosets 2)
+D=13 theta=(Fraction(1, 3), Fraction(0, 1)) q=(Fraction(1, 3), Fraction(0, 1)) b=1/2 chi=11/3 twisted-integral=False (cosets 0)
+D=13 theta=(Fraction(1, 3), Fraction(0, 1)) q=(Fraction(1, 3), Fraction(0, 1)) b=1 chi=20/3 twisted-integral=False (cosets 0)
+D=33 theta=(Fraction(1, 4), Fraction(0, 1)) q=(Fraction(1, 4), Fraction(0, 1)) b=0 chi=2 twisted-integral=False (cosets 2)
+D=33 theta=(Fraction(1, 4), Fraction(0, 1)) q=(Fraction(1, 4), Fraction(0, 1)) b=1/2 chi=3 twisted-integral=False (cosets 0)
+D=33 theta=(Fraction(1, 4), Fraction(0, 1)) q=(Fraction(1, 4), Fraction(0, 1)) b=1 chi=6 twisted-integral=False (cosets 0)
+D=33 theta=(Fraction(3, 4), Fraction(0, 1)) q=(Fraction(3, 4), Fraction(0, 1)) b=0 chi=6 twisted-integral=True (cosets 2)
+D=33 theta=(Fraction(3, 4), Fraction(0, 1)) q=(Fraction(3, 4), Fraction(0, 1)) b=1/2 chi=7 twisted-integral=False (cosets 0)
+D=33 theta=(Fraction(3, 4), Fraction(0, 1)) q=(Fraction(3, 4), Fraction(0, 1)) b=1 chi=10 twisted-integral=False (cosets 0)
+D=33 theta=(Fraction(1, 2), Fraction(0, 1)) q=(Fraction(1, 2), Fraction(0, 1)) b=0 chi=4 twisted-integral=False (cosets 2)
+D=33 theta=(Fraction(1, 2), Fraction(0, 1)) q=(Fraction(1, 2), Fraction(0, 1)) b=1/2 chi=5 twisted-integral=False (cosets 0)
+D=33 theta=(Fraction(1, 2), Fraction(0, 1)) q=(Fraction(1, 2), Fraction(0, 1)) b=1 chi=8 twisted-integral=False (cosets 0)
+D=33 theta=(Fraction(5, 4), Fraction(0, 1)) q=(Fraction(5, 4), Fraction(0, 1)) b=0 chi=10 twisted-integral=False (cosets 2)
+D=33 theta=(Fraction(5, 4), Fraction(0, 1)) q=(Fraction(5, 4), Fraction(0, 1)) b=1/2 chi=11 twisted-integral=False (cosets 0)
+D=33 theta=(Fraction(5, 4), Fraction(0, 1)) q=(Fraction(5, 4), Fraction(0, 1)) b=1 chi=14 twisted-integral=False (cosets 0)
+D=33 theta=(Fraction(1, 8), Fraction(0, 1)) q=(Fraction(1, 8), Fraction(0, 1)) b=0 chi=1 twisted-integral=False (cosets 2)
+D=33 theta=(Fraction(1, 8), Fraction(0, 1)) q=(Fraction(1, 8), Fraction(0, 1)) b=1/2 chi=2 twisted-integral=False (cosets 0)
+D=33 theta=(Fraction(1, 8), Fraction(0, 1)) q=(Fraction(1, 8), Fraction(0, 1)) b=1 chi=5 twisted-integral=False (cosets 0)
+D=33 theta=(Fraction(1, 3), Fraction(0, 1)) q=(Fraction(1, 3), Fraction(0, 1)) b=0 chi=8/3 twisted-integral=False (cosets 2)
+D=33 theta=(Fraction(1, 3), Fraction(0, 1)) q=(Fraction(1, 3), Fraction(0, 1)) b=1/2 chi=11/3 twisted-integral=False (cosets 0)
+D=33 theta=(Fraction(1, 3), Fraction(0, 1)) q=(Fraction(1, 3), Fraction(0, 1)) b=1 chi=20/3 twisted-integral=False (cosets 0)
+=== t_lefschetz.py
+D=21 Lambda(A) = {0: Fraction(4, 1)} ; Lambda(Theta1Theta2) / A = {Fraction(2, 1)}
+   Lambda(g A) - 2 g - <A^-1,g> A = {}
+   Lambda(g A) - 2 g - <A^-1,g> A = {}
+   Lambda(g A) - 2 g - <A^-1,g> A = {}
+   Lambda_A maps H^4(Z) into H^2(Z): True
+D=5 Lambda(A) = {0: Fraction(4, 1)} ; Lambda(Theta1Theta2) / A = {Fraction(2, 1)}
+   Lambda(g A) - 2 g - <A^-1,g> A = {}
+   Lambda(g A) - 2 g - <A^-1,g> A = {}
+   Lambda(g A) - 2 g - <A^-1,g> A = {}
+   Lambda_A maps H^4(Z) into H^2(Z): True
+D=13 Lambda(A) = {0: Fraction(4, 1)} ; Lambda(Theta1Theta2) / A = {Fraction(2, 1)}
+   Lambda(g A) - 2 g - <A^-1,g> A = {}
+   Lambda(g A) - 2 g - <A^-1,g> A = {}
+   Lambda(g A) - 2 g - <A^-1,g> A = {}
+   Lambda_A maps H^4(Z) into H^2(Z): True
+=== t_rank_qtheta.py
+v = omega + 1/8 omega^3 : r(v) = 12
+v = omega + -1/8 omega^3 : r(v) = 12
+v = omega + 1/24 omega^3 : r(v) = 12
+v = omega + 3/7 omega^3 : r(v) = 12
+omega alone: 12 ; omega^3 alone: 12
+=== t_rank_B.py
+rank0, b=0 (odd part only)   r(v) = 20
+rank0 generic b              r(v) = 20
+rank1, m=0                   r(v) = 20
+generic                      r(v) = 20
+=== t_sigma.py
+sigma_v = sigma_{e^g v} = 0 on 6 random classes of B: PASS
+=== t_pieces.py
+b=-1 m=(Fraction(0, 1), Fraction(1, 2)): invariant combinations of (P26, P44, P62): [[1, -1, 1]]
+   value on v: 109/2 diagonal? True  row0: [109/2, 0, 0, 0, 0, 0, 0, 0]
+b=5 m=(Fraction(-1, 2), Fraction(1, 2)): invariant combinations of (P26, P44, P62): [[1, -1, 1]]
+   value on v: 126 diagonal? True  row0: [126, 0, 0, 0, 0, 0, 0, 0]
+b=4 m=(Fraction(2, 1), Fraction(3, 2)): invariant combinations of (P26, P44, P62): [[1, -1, 1]]
+   value on v: 585/2 diagonal? True  row0: [585/2, 0, 0, 0, 0, 0, 0, 0]
+=== t_unimod.py 5
+D=5: 5 unimodular cases; U1, U2, U3 hold (20 q each, 28 twisted-integral positives)
+=== t_b0.py 5 20
+D=5: 610 cases; smallest I*b0^2: [('5/4', '5', '1/2'), ('5/4', '5', '1/2'), ('5/4', '5', '1/2'), ('5/4', '5', '1/2'), ('5/4', '5', '1/2'), ('5/2', '10', '1/2')]
+  unimodular (I=1) cases: 5, min I*b0^2 there: 25/4
+=== t_unimod.py 13
+D=13: 3 unimodular cases; U1, U2, U3 hold (20 q each, 17 twisted-integral positives)
+=== t_b0.py 13 20
+D=13: 610 cases; smallest I*b0^2: [('13/4', '13', '1/2'), ('13/4', '117', '1/6'), ('13/4', '117', '1/6'), ('13/4', '13', '1/2'), ('13/4', '13', '1/2'), ('13/2', '26', '1/2')]
+  unimodular (I=1) cases: 3, min I*b0^2 there: 169/4
+=== t_unimod.py 21
+D=21: 1 unimodular cases; U1, U2, U3 hold (20 q each, 8 twisted-integral positives)
+=== t_b0.py 21 20
+D=21: 610 cases; smallest I*b0^2: [('21/4', '21', '1/2'), ('21/4', '525', '1/10'), ('21/4', '525', '1/10'), ('21/2', '42', '1/2'), ('21/2', '1050', '1/10'), ('21/2', '1050', '1/10')]
+  unimodular (I=1) cases: 1, min I*b0^2 there: 441/4
+=== t_unimod.py 33
+D=33: 1 unimodular cases; U1, U2, U3 hold (20 q each, 6 twisted-integral positives)
+=== t_b0.py 33 20
+D=33: 610 cases; smallest I*b0^2: [('33/8', '66', '1/4'), ('33/8', '4224', '1/32'), ('33/8', '66', '1/4'), ('33/8', '4224', '1/32'), ('33/4', '33', '1/2'), ('33/4', '2112', '1/16')]
+  unimodular (I=1) cases: 1, min I*b0^2 there: 1089/4
