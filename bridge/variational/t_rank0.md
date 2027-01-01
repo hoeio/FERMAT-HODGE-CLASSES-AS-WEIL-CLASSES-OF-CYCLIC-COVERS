@@ -79,15 +79,49 @@ Consequently χ(v,v) ≥ 6, with equality only for θ = 3/4. In that case v = Θ
 
    So χ = 4 Tr θ ≥ 6, with equality only at θ = 3/4. ∎
 
-## 4. What remains open for rank 0
+## 4. Theorem B: b ≠ 0 for unimodular A
 
-- **b ≠ 0.** The admissible b form a lattice b₀Z, with b₀ > 0 minimal such that b₀Θ₁Θ₂ ∈ H⁴(Z) + A∧H²(Q).
-  - Data from 2,440 cases (`t_b0.py`, D = 5, 13, 21, 33, families of `p_scan.py`): I·b₀² is always a multiple of D/8, and ≥ D/8. In the unimodular cases b₀² ≥ 25/4.
-  - If I·b₀² ≥ D/8 holds in general, then b ≠ 0 gives χ ≥ D/2 > 6 for D ≥ 13.
-  - No proof yet. The Lemma 4 / Lemma 3 argument does not transfer directly, because w₄ is not F-structured.
-- **Non-unimodular A at primes p | 2N.** R2 settles all primes p ∤ 2N. At p | 2N the γ-cosets multiply: 32,768 cosets already for Pf = 8. There, only the restricted check of §2 has been done.
+Let p be a prime with v_p(D_F) odd and p ∉ {2, 3}. Such a p exists for every real quadratic F except Q(√2), Q(√3), Q(√6) (D_F = 8, 12, 24).
+
+**(B1) Lattice-free.** If v is twisted-integral and p ∤ 2N, then v_p(b) ≥ 1, so v_p(I b²) ≥ 2.
+
+*Proof.* By R2, s, b ∈ Z_(p) and u = e^{−sA}v is p-integral, so v itself is p-integral, and so is its degree-4 part bΘ₁Θ₂. This is Lemma 4's 4-form with x₁ = x₂ = 0, so n₁ = 0 and n₂ = I b². The proof of (E3) is local at p: T is p-integral, and if p ∤ f(n₂) then P would be p-integral, which Lemma 3 forbids on every lattice. Here f(n₂) = 9n₂³. Since p ≠ 3 and p ∤ I (every prime dividing I divides N), p | b². ∎
+
+**(B2) Unimodular A.** If N = 1, then 2b ∈ Z.
+
+*Proof.* w₄ = bΘ₁Θ₂ − γA is integral, and Λ_A maps H⁴(Z) to H²(Z) (`t_lefschetz.py`). By the two identities of R1,
+
+  A∧Λ_A w₄ = (2b − c)A² − 2γA,   so   2w₄ − A∧Λ_A w₄ = 2bΘ₁Θ₂ − 2eA²,   e := b − c/2.
+
+The B-field has cancelled. With Θᵢ² = 2wᵢ this integral 4-form is −4e(w₁ + w₂) + (2b − 4e)Θ₁Θ₂, of Lemma 4's shape. Its operator T is integral with rational eigenvalues n₁ = 16e² and n₂ = (2b − 4e)² (I = 1), which are therefore integers. So 4e ∈ Z and 2b − 4e ∈ Z, hence 2b ∈ Z. ∎
+
+**Theorem B.** Let A be unimodular and F ≠ Q(√2), Q(√3), Q(√6). If v is twisted-integral with b ≠ 0, then χ(v,v) > 4b² ≥ p² ≥ 25.
+
+*Proof.* N = 1, so B1 applies to every p. With B2, b ∈ (p/2)Z \ {0}. Since θ is totally positive, Tr θ > 0 and χ = 4(b² + Tr θ) > p². ∎
+
+**Corollary.** For unimodular Θ_m and F ≠ Q(√2), Q(√3), Q(√6), the only twisted-integral rank-0 class with χ ≤ 6 is the one of Theorem U: b = 0, θ = 3/4, v ∈ Q[Θ_m], r(v) = 12. So rank 0 with unimodular Θ_m never opens Markman's window.
+
+Check (`t_bneq0.py`, lattice families of `p_scan.py`, five m per lattice, both polarisation types). It computes b₀ (the generator of the admissible b, in the normalisation m = 1) exactly, and asserts:
+- B1 on every case and every usable p;
+- B2 and 2b₀/p ∈ Z on every unimodular case;
+- on every 7th case, an explicit γ for b = b₀, the integrality of 2N w₄ − N A∧Λ_A w₄, and its shape 2N b₀Θ₁Θ₂ − 2N e A².
+
+Result (`t_scripts/t_bneq0_out.txt`): everything passes, on 370 + 130 + 130 + 130 + 40 + 40 + 40 cases (D = 2, 5, 3, 6, 13, 21, 33). The unimodular cases give
+
+| D | 2 | 3 | 5 | 6 | 13 | 21 | 33 |
+|---|---|---|---|---|---|---|---|
+| b₀ | 4 | 6 | 5/2 | 12 | 13/2 | 21/2 | 33/2 |
+
+So on these lattices b₀ = D_F/2 every time. Theorem B proves only the factor p/2. The pattern would give χ > D_F², also for Q(√2), Q(√3), Q(√6); it is not proved.
+
+## 5. What remains open for rank 0
+
+- **Non-unimodular A at primes p | 2N.** R2 and B1 settle all primes p ∤ 2N. At p | 2N the γ-cosets multiply: 32,768 cosets already for Pf = 8. For b, the same argument only gives I N²(2b−4e)² ∈ Z, which allows b of size 1/N. The data show this really happens: I b₀² can be small (for example 25/484 for D = 5 with N = 275, and 16/289 for D = 2 with N = 34), so a bound on χ there must use θ as well. Only the restricted check of §2 has been done.
+- **Q(√2), Q(√3), Q(√6)** for b ≠ 0: no usable prime. B2 still gives 2b ∈ Z for unimodular A, so χ ≥ 1 + 4 Tr θ, but this does not exclude χ ≤ 6. (The data give b₀ = D_F/2 there too; see the table in §4.)
 - **The semiregularity side** (Perry Thm 6.1) is untouched.
 
+An earlier version of this section quoted, from `t_b0.py`, "I·b₀² ≥ D/8". That script did not rescale b to m = 1, so the statement was wrong; it is withdrawn. After rescaling, D = 5 already gives I·b₀² = 25/484, which is not a multiple of 5/8.
+
 So rank 0 is **not** proved for all lattices. What is proved:
-- it is reduced to the primes dividing 2N (R1, R2);
-- it is settled completely for unimodular Θ_m with b = 0 (Theorem U). The only small class there is the Q[Θ] class with χ = 6, which cannot satisfy the weak criterion.
+- it is reduced to the primes dividing 2N (R1, R2, B1);
+- it is settled completely for unimodular Θ_m (Theorems U and B), except b ≠ 0 over Q(√2), Q(√3), Q(√6). The only small class there is the Q[Θ] class with χ = 6, which cannot satisfy the weak criterion.
