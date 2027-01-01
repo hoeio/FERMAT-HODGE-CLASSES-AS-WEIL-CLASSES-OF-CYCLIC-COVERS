@@ -2,6 +2,9 @@
 
 **Written 23 December 2026 (`date`: 2026년 12월 23일 수요일 22시 04분 04초 KST). Research sub-agent report.**
 
+**Prior art (added 1 January 2027).** rStation 127 (13 November 2026) already proves untwisted chi bounds for every
+lattice, and this note overlaps with it substantially. No priority is claimed.
+
 **Main result (PROVED, option (a)).** Let `F` be a real quadratic field, `W = H_1(X,Q)` a 4-dimensional
 `F`-vector space, `Lambda = H_1(X,Z)` ANY full Z-lattice in `W` (so: stable under any order of `F`, maximal
 or not, any polarization type), `q` in `F` totally positive, `B = B_{sqrt(-q)Theta}`. Write
